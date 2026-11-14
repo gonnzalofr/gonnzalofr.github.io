@@ -7,3 +7,9 @@ packages:
 # Denying it explicitly keeps `pnpm install --frozen-lockfile` from failing in CI on an unapproved build script.
 allowBuilds:
   esbuild: false
+
+minimumReleaseAgeExclude:
+  - '@astrojs/markdown-satteri@0.4.5'
+  - '@astrojs/prism@4.1.1'
+  - '@astrojs/telemetry@3.4.1'
+  - astro@7.4.2
