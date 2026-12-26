@@ -17,7 +17,7 @@ Decisions for the owner, each kept as it was for parity (details in the phase 6 
 - [ ] `TU/e` is wrapped in `nc` on the home bands but not in the work-index rows; `.nc` changes nothing visible in "Reel", so it could be removed everywhere.
 - [ ] Venus's and Rock Your Baby's stacks differ between their home band and their work-index row.
 - [ ] The name voice's sizes (`.band__name`, `.row h3`, `.turn a`) are literal `clamp()`s, not tokens; SVG text sizes are literal pixels.
-- [ ] `check_site.py`'s viewBox-width warning never fires (a lower-casing bug), so it is not a guard today.
+- [x] `check_site.py`'s viewBox-width warning never fires (a lower-casing bug), so it is not a guard today. *(Done Dec 2026: fixed to check lowercased `viewbox` while exempting small icon/brand SVGs with `width <= 48`, `class="brand__mark"`, and `aria-hidden="true"` decorative SVGs.)*
 - [ ] `svg-self-close.mjs` could go if the parity tool treated an empty SVG pair like a self-closed element.
 - [ ] Case-study prose as MDX was not done (see the phase 6 notes for why).
 
@@ -49,10 +49,11 @@ what the repo itself exposes, and who or what can push to `main`.
   noreply address. Turn on "Keep my email addresses private" and "Block command line pushes that expose my email"
   (GitHub → Settings → Emails) so it stops. Rewriting history would break PR links and SHAs and cannot remove it from
   forks, caches or scrapers, so plan on treating that address as public.
-- [ ] **[soon]** `.gitignore` has no `.env` entry (no such file exists today). Add `.env`, `.env.*` (keep
-  `.env.example`), `*.pem`, `*.key`, `.secrets`.
+- [x] **[soon]** `.gitignore` has no `.env` entry (no such file exists today). Add `.env`, `.env.*` (keep
+  `.env.example`), `*.pem`, `*.key`, `.secrets`. *(Done Dec 2026.)*
 - [ ] **[later]** When the real photos replace the placeholders (`apps/web/public/assets/work/*`), strip EXIF and GPS
-  first (the current files have none) and add a `check_site.py` rule that fails on GPS data in a shipped JPEG.
+  first (the current files have none) — owner step before committing photos. *(Repo guard done Dec 2026:
+  `tooling/check-site/check_site.py` now fails on JPEG GPS EXIF tag `0x8825` in `dist/assets/work/*.jpg`.)*
 - [x] The CV PDF has clean metadata (Creator Chromium, no author, no file paths). Recheck after every re-print.
 - [x] The old private repo `website-portfolio` is archived again and private with Pages off. Its history was never
   reviewed for publishing: keep it private and never push its branches to the public repo.
@@ -63,9 +64,9 @@ what the repo itself exposes, and who or what can push to `main`.
   `.impeccable.md`, `.github/*`, `.astro` sources, backups and `.DS_Store` all return 404. Pages serves only the
   uploaded `apps/web/dist`.
 - [x] No source maps: none of the 5 live bundles has a `sourceMappingURL`, and every `.map` URL returns 404.
-- [ ] **[soon]** Make the checker enforce it: fail the build if `apps/web/dist` contains `*.map`, a dotfile other than
+- [x] **[soon]** Make the checker enforce it: fail the build if `apps/web/dist` contains `*.map`, a dotfile other than
   `.nojekyll`, `*.bak`/`*.old`/`*.log`/`*.zip`/`*.sql`, an env file, a `sourceMappingURL`, or a `dev/` page (the
-  phase 6 `/dev/kit` page must never ship). File: `tooling/check-site/check_site.py`.
+  phase 6 `/dev/kit` page must never ship). File: `tooling/check-site/check_site.py`. *(Done Dec 2026.)*
 - [ ] **[later]** `README.md`, `docs/` and `.impeccable.md` are public in the repo (not deployed). Read them once as a
   stranger would: they quote design decisions and owner confirmations.
 
@@ -89,10 +90,11 @@ the standard library.
 - [ ] **[soon]** Dependabot is off (alerts and security updates both disabled). Turn on alerts and security updates and
   add `.github/dependabot.yml` for `npm` and `github-actions` (weekly, grouped, with a cooldown so brand-new releases
   are not proposed).
-- [ ] **[soon]** Pin the GitHub Actions to commit SHAs: `actions/checkout@v7`, `pnpm/action-setup@v6`,
-  `actions/setup-node@v7`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5` are tags a maintainer can move.
-  Then restrict allowed actions (now `all`) and turn on "require actions to be pinned to a full-length commit SHA".
-  File: `.github/workflows/deploy.yml`.
+- [x] **[soon]** Pin the GitHub Actions to commit SHAs: `actions/checkout`, `pnpm/action-setup`,
+  `actions/setup-node`, `actions/upload-pages-artifact`, `actions/deploy-pages`, and `actions/download-artifact` are now
+  pinned to verified 40-char commit SHAs in `.github/workflows/deploy.yml` *(done Dec 2026)*. **Owner-only GitHub
+  setting still open:** restrict allowed actions (now `all`) and turn on "require actions to be pinned to a full-length
+  commit SHA" in repo settings.
 - [ ] **[later]** A weekly scheduled workflow that runs `pnpm audit` and opens an issue (separate from the deploy, so a
   dev-only advisory never blocks a publish).
 
@@ -146,11 +148,11 @@ set others. Live check: no CSP, X-Frame-Options, X-Content-Type-Options, Referre
   subdomain-takeover surface today. Only this repo has Pages on (all 17 repos checked; the rest are private or
   archived). No preview deployments: the `github-pages` environment only accepts `main`. No webhooks, deploy keys or
   forks; you are the only collaborator.
-- [ ] **[soon]** `main` has no branch protection or ruleset, and the workflow deploys on every push to it, so a stolen
-  token or session can publish anything. Add a ruleset on `main`: block force-pushes and deletion, require a pull
-  request, require the build to pass (you can allow yourself to bypass). Pull requests run no CI today: add a
-  `pull_request` trigger (not `pull_request_target`) that runs typecheck, test and check without the deploy job, with
-  `permissions: contents: read`.
+- [ ] **[soon]** `main` has no branch protection or ruleset (**owner-only GitHub setting**): add a ruleset on `main`
+  to block force-pushes and deletion, require a pull request, and require the `build` check to pass (you can allow
+  yourself to bypass). *(Repo-side CI done Dec 2026: `.github/workflows/deploy.yml` now runs `build` on `pull_request`
+  to `main` with `permissions: contents: read`, skips `deploy` on PRs, and includes an optional guarded
+  `deploy-cloudflare` sync job gated by `vars.ENABLE_CLOUDFLARE_SYNC == 'true'`.)*
 - [ ] **[soon]** Check the GitHub account itself: two-factor with a passkey or security key, review SSH keys, authorized
   OAuth apps and personal access tokens (give any token a short expiry; the `gh` CLI token used for audits is broad).
   This cannot be checked from the repo.

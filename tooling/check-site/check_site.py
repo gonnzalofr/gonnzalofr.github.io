@@ -1,6 +1,6 @@
 """Mechanical checks for the portfolio site. Usage: python check_site.py <site-root>
 Exit code 1 if any ERROR. Warnings do not fail."""
-import os, re, sys
+import os, re, struct, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -23,6 +23,64 @@ BANNED = [
 # to a regex, locally or as the repository secret the deploy workflow passes in. A match is an ERROR reported without the text.
 PRIVATE = os.environ.get("CHECK_PRIVATE", "").strip()
 
+def has_jpeg_gps_exif(path):
+    """Return True if a JPEG contains an EXIF APP1 block with a GPSInfo IFD tag (0x8825)."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return False
+    pos, n = 2, len(data)
+    while pos < n:
+        while pos < n and data[pos] == 0xFF:
+            pos += 1
+        if pos >= n:
+            break
+        marker = data[pos]
+        pos += 1
+        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+            if marker == 0xD9:
+                break
+            continue
+        if marker == 0xDA:  # Start of Scan (image data follows)
+            break
+        if pos + 2 > n:
+            break
+        seg_len = struct.unpack(">H", data[pos : pos + 2])[0]
+        if seg_len < 2 or pos + seg_len > n:
+            break
+        payload = data[pos + 2 : pos + seg_len]
+        pos += seg_len
+        if marker == 0xE1 and payload.startswith(b"Exif\x00\x00") and len(payload) >= 14:
+            tiff = payload[6:]
+            endian = "<" if tiff[:2] == b"II" else (">" if tiff[:2] == b"MM" else None)
+            if endian is None:
+                continue
+            magic, ifd0_off = struct.unpack(endian + "HI", tiff[2:8])
+            if magic != 42:
+                continue
+            queue, visited = [ifd0_off], set()
+            while queue:
+                off = queue.pop()
+                if off in visited or off < 8 or off + 2 > len(tiff):
+                    continue
+                visited.add(off)
+                count = struct.unpack(endian + "H", tiff[off : off + 2])[0]
+                entries_end = off + 2 + count * 12
+                if entries_end > len(tiff):
+                    continue
+                for idx in range(count):
+                    e_off = off + 2 + idx * 12
+                    tag, _ftype, _num, val = struct.unpack(endian + "HHII", tiff[e_off : e_off + 12])
+                    if tag == 0x8825:
+                        return True
+                    if tag == 0x8769:  # ExifIFD pointer
+                        queue.append(val)
+                if entries_end + 4 <= len(tiff):
+                    next_ifd = struct.unpack(endian + "I", tiff[entries_end : entries_end + 4])[0]
+                    if next_ifd:
+                        queue.append(next_ifd)
+    return False
+
 class Balance(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -30,13 +88,15 @@ class Balance(HTMLParser):
         self.svg_widths, self.ids, self.hrefs, self.srcs, self.imgs = [], [], [], [], []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        in_hidden = any(h for _, _, h in self.stack)
+        is_hidden = in_hidden or a.get("aria-hidden") == "true"
         if tag == "h1": self.h1 += 1
-        if tag == "svg" and "viewBox" in a: self.svg_widths.append((a["viewBox"], a.get("class",""), self.getpos()[0]))
+        if tag == "svg" and "viewbox" in a: self.svg_widths.append((a["viewbox"], a.get("class",""), is_hidden, self.getpos()[0]))
         if "id" in a: self.ids.append(a["id"])
         if tag == "a" and "href" in a: self.hrefs.append((a["href"], self.getpos()[0]))
         if tag in ("link","script","img") and (a.get("href") or a.get("src")): self.srcs.append((a.get("href") or a.get("src"), self.getpos()[0]))
         if tag == "img": self.imgs.append((a, self.getpos()[0]))
-        if tag not in VOID: self.stack.append((tag, self.getpos()[0]))
+        if tag not in VOID: self.stack.append((tag, self.getpos()[0], is_hidden))
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
         if tag not in VOID and self.stack and self.stack[-1][0] == tag: self.stack.pop()
@@ -45,10 +105,10 @@ class Balance(HTMLParser):
         if not self.stack: self.errors.append(f"line {self.getpos()[0]}: stray </{tag}>"); return
         if self.stack[-1][0] == tag: self.stack.pop(); return
         # try to recover: find tag in stack
-        names = [t for t, _ in self.stack]
+        names = [t for t, _, _ in self.stack]
         if tag in names:
             while self.stack and self.stack[-1][0] != tag:
-                t, ln = self.stack.pop(); self.errors.append(f"line {ln}: <{t}> never closed (closed by </{tag}> at line {self.getpos()[0]})")
+                t, ln, _ = self.stack.pop(); self.errors.append(f"line {ln}: <{t}> never closed (closed by </{tag}> at line {self.getpos()[0]})")
             self.stack.pop()
         else:
             self.errors.append(f"line {self.getpos()[0]}: unexpected </{tag}> (open: {names[-3:]})")
@@ -65,7 +125,7 @@ for p in sorted(pages):
     rel = os.path.relpath(p, ROOT).replace("\\", "/")
     src = open(p, encoding="utf-8").read()
     b = Balance(); b.feed(src)
-    for t, ln in b.stack: b.errors.append(f"line {ln}: <{t}> never closed (EOF)")
+    for t, ln, _ in b.stack: b.errors.append(f"line {ln}: <{t}> never closed (EOF)")
     for e in b.errors: errors.append(f"{rel}: {e}")
     if b.h1 != 1: errors.append(f"{rel}: {b.h1} <h1> elements (need exactly 1)")
     if "<html lang=" not in src: errors.append(f"{rel}: missing <html lang>")
@@ -83,10 +143,24 @@ for p in sorted(pages):
     if PRIVATE:
         for m in re.finditer(PRIVATE, src, flags=re.I):
             errors.append(f"{rel}:{src.count(chr(10), 0, m.start()) + 1}: private string (CHECK_PRIVATE); match not shown")
-    for vb, cls, ln in b.svg_widths:
+    for vb, cls, hidden, ln in b.svg_widths:
         parts = vb.split()
-        if len(parts) == 4 and parts[2] != "800" and "chk" not in cls and "scale" not in cls and "favicon" not in rel:
-            warns.append(f"{rel}:{ln}: svg viewBox width {parts[2]} (spec: 800 unless .chk or scale bar)")
+        if len(parts) == 4:
+            try:
+                width = float(parts[2])
+            except ValueError:
+                width = 0.0
+            classes = set(cls.split())
+            exempt = (
+                width <= 48
+                or hidden
+                or "chk" in cls
+                or "scale" in cls
+                or "brand__mark" in classes
+                or "favicon" in rel
+            )
+            if not exempt and parts[2] != "800":
+                warns.append(f"{rel}:{ln}: svg viewBox width {parts[2]} (spec: 800 unless icon/brand, aria-hidden, .chk or scale bar)")
     # links
     for href, ln in b.hrefs + b.srcs:
         if href.startswith(("http:", "https:", "mailto:", "#")): continue
@@ -127,6 +201,35 @@ css = _g.glob(os.path.join(ROOT, "css", "site.css")) + _g.glob(os.path.join(ROOT
 if not css: errors.append("no stylesheet found (css/site.css or _astro/*.css)")
 for f in css:
     if os.path.getsize(f) > 60_000: warns.append(f"{os.path.relpath(f, ROOT)} is {os.path.getsize(f)} bytes (budget 60000)")
+# dist hygiene: fail on source maps, stray dotfiles/dotdirs (except root .nojekyll), backup/log/archive/db/env files,
+# or sourceMappingURL comments in shipped JS/CSS
+FORBIDDEN_EXTS = (".map", ".bak", ".old", ".log", ".zip", ".sql")
+for dp, dn, fn in os.walk(ROOT):
+    rel_dir = os.path.relpath(dp, ROOT)
+    for d in list(dn):
+        if d.startswith("."):
+            rel_d = d if rel_dir == "." else os.path.join(rel_dir, d).replace("\\", "/")
+            errors.append(f"stray dot-directory in dist: {rel_d}")
+    for f in fn:
+        full = os.path.join(dp, f)
+        rel_f = f if rel_dir == "." else os.path.join(rel_dir, f).replace("\\", "/")
+        lower = f.lower()
+        if f.startswith(".") and rel_f != ".nojekyll":
+            errors.append(f"stray dotfile in dist: {rel_f}")
+        elif lower.endswith(FORBIDDEN_EXTS) or lower == ".env" or lower.startswith(".env.") or lower.endswith(".env"):
+            errors.append(f"forbidden file in dist: {rel_f}")
+        if lower.endswith((".js", ".mjs", ".cjs", ".css")):
+            asset_src = open(full, encoding="utf-8", errors="ignore").read()
+            if "sourceMappingURL" in asset_src:
+                errors.append(f"{rel_f}: contains sourceMappingURL")
+# JPEG GPS-EXIF guard: fail if any JPEG under dist/assets/work/ carries GPSInfo tag 0x8825 in APP1
+work_assets = os.path.join(ROOT, "assets", "work")
+if os.path.isdir(work_assets):
+    for f in sorted(os.listdir(work_assets)):
+        if f.lower().endswith((".jpg", ".jpeg")):
+            full = os.path.join(work_assets, f)
+            if os.path.isfile(full) and has_jpeg_gps_exif(full):
+                errors.append(f"assets/work/{f}: JPEG contains GPS EXIF data (tag 0x8825)")
 # the dev kit (/dev/kit, the living style guide) exists under `pnpm dev` only (apps/web/tools/dev-routes.mjs): nothing of it may reach a build
 if os.path.exists(os.path.join(ROOT, "dev")): errors.append("dev/ reached the build: the dev kit is for `pnpm dev` only")
 for f in pages + css:
