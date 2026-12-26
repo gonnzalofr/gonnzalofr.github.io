@@ -1,13 +1,13 @@
 // The derived strings, against what the pages printed when they were written by hand.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { builds, curriculum, cv, project, projects } from '../src/index.ts';
+import { builds, curriculum, cv, person, project, projects, team } from '../src/index.ts';
 import * as v from '../src/views.ts';
 
 test('home and footer study lines', () => {
   assert.equal(v.homeKicker, '<span class="nc">BSc</span> Electrical Engineering · <span class="nc">TU/e</span> · <span class="nb">2025 – 28</span> · Eindhoven');
   assert.equal(v.footerStudy, 'BSc EE · TU/e · <span class="nb">2025 – 28</span>');
-  assert.equal(v.revised, 'October 2026');
+  assert.equal(v.revised, 'December 2026');
 });
 
 test('intro facts: roles are Now or Next by their dates', () => {
@@ -30,10 +30,12 @@ test('project lines', () => {
 test('counts', () => {
   const n = projects.length;
   const running = projects.filter((p) => p.status === 'in progress').length;
-  assert.equal(v.homeWorkKicker, `${n} case studies · 1 team · 5 smaller builds — pick one`);
-  assert.equal(v.workKicker, `${n} case studies · 5 smaller builds · <span class="nb">2025 – present</span>`);
+  const b = builds.length;
+  const bRunning = builds.filter((x) => x.status === 'in progress').length;
+  assert.equal(v.homeWorkKicker, `${n} case studies · 1 team · ${b} smaller builds — pick one`);
+  assert.equal(v.workKicker, `${n} case studies · ${b} smaller builds · <span class="nb">2025 – present</span>`);
   assert.equal(v.projectsReading, `${n} projects · ${running} in progress`);
-  assert.equal(v.buildsReading, '5 builds · 1 in progress');
+  assert.equal(v.buildsReading, `${b} builds · ${bRunning} in progress`);
 });
 
 test('prev/next wraps around in case-study order', () => {
@@ -56,9 +58,27 @@ test('curriculum credits', () => {
 
 test('CV dates and readings', () => {
   assert.equal(v.cvDate(cv.experience[2]!), 'Jan 2026 – <span class="nb">14 Oct 2026</span>');
+  assert.equal(v.cvDate(cv.experience[3]!), 'Dec 2026');
   assert.equal(v.cvDate({ dates: project('hifi-player').dates }), 'May 2026 – Oct 2026');
   assert.equal(v.educationReading, '<span class="nb">2023 – 2028</span> · 3 schools');
   assert.equal(v.cvProjectsReading, '4 projects · <span class="nb">2025 – present</span>');
   assert.equal(v.experienceReading, '<span class="nb">2026 – 2027</span>');
-  assert.equal(v.cvKicker, 'Curriculum vitae · October 2026');
+  assert.equal(v.cvKicker, 'Curriculum vitae · December 2026');
+});
+
+test('factual hygiene invariants', () => {
+  const hifi = project('hifi-player');
+  assert.equal(hifi.status, 'design only');
+  for (const stack of [hifi.band.stack, hifi.row.stack, hifi.case.stack, hifi.notFound.stack]) {
+    assert.doesNotMatch(stack, /(?:^|·\s*)C(?:\s*·|$)/, `HiFi stack must not list C as built: ${stack}`);
+  }
+  assert.doesNotMatch(hifi.row.deck, /\bfirmware\b/i);
+  assert.match(hifi.case.statusNote, /firmware unfinished/i);
+
+  const venus = project('venus-rover');
+  assert.match(venus.cv.text, /teammates wrote the distance and color sensor libraries/i);
+  assert.match(venus.case.role, /Group 10/i);
+
+  const serialized = JSON.stringify({ person, projects, builds, team, cv, curriculum });
+  assert.doesNotMatch(serialized, /\+31\s?6|\+1\s?646|\btel:/i, 'no phone numbers in content');
 });

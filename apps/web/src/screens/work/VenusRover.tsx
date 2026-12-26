@@ -19,7 +19,7 @@ function VenusRover() {
       <Page>
         <ProseBlock>
           <H2 id="task">The task</H2>
-          <Prose>For the 5EID0 “Venus Project” (Group 10, 2026) a PYNQ-Z2 rover has to hunt colored cubes, map terrain, and coordinate with a partner robot over one MQTT link — UART0 to an ESP32 to the broker. The firmware is C, runs from boot, and I also wrote the Python mission-control tool.</Prose>
+          <Prose>For the 5EID0 “Venus Project” (Group 10, 2026 — an eight-contributor TU/e team) a PYNQ-Z2 rover has to hunt colored cubes, map terrain, and coordinate with a partner robot over one MQTT link — UART0 to an ESP32 to the broker. I wrote the consolidated run-on-boot C autopilot firmware and the Python mission-control relay, logger, and live map; teammates wrote the VL53L0X distance and TCS3200 color sensor libraries that the autopilot calls.</Prose>
           <Prose>Two rovers start back to back at the origin of an arena bounded by black tape, with cubes of two sizes, <Nb>3 cm</Nb> and <Nb>6 cm</Nb>, and obstacles we called mountains. The job is to find all six cubes, report each with its position, size, color and the local temperature, and stop. No operator and no keyboard: the firmware starts with no arguments and talks only over MQTT, so the robot has to be sure of what it has seen before it acts on it.</Prose>
           <Prose>The report’s non-functional requirements set the tempo: the distance array had to refresh the obstacle logic at ≥ <Nb>10 Hz</Nb>, a cliff or boundary had to stop forward motion within <Nb>200 ms</Nb>, and the map had to update within <Nb>1 s</Nb> of a packet. The wireless link is an ESP32-C3-WROOM-02 connectivity board on UART, speaking MQTT to the broker; only wireless communication was allowed during the mission (Fig.&nbsp;2).</Prose>
 
@@ -52,7 +52,7 @@ function VenusRover() {
           <H2 id="mission-control">Mission control</H2>
           <Prose>The Python mission-control tool is an MQTT relay between the two robots, a JSON message logger, and a live matplotlib map of both robots’ paths, headings and every cube, drawn to scale — <Nb>3 cm</Nb> against <Nb>6 cm</Nb>.</Prose>
           <H2 id="revisions">Six revisions</H2>
-          <Prose>The firmware went through six revisions. The third is the structural one: the sensor code, the ToF driver and the MQTT framing that had lived in separate files were consolidated into a single <Mono>main.c</Mono> of about <Nb>2,600</Nb> lines that links against only libpynq and libm, so deployment is one <Mono>gcc</Mono> command and a copy.</Prose>
+          <Prose>The autopilot firmware went through six revisions. The third is the structural one: the teammates’ VL53L0X and TCS3200 sensor libraries, the ToF setup, and the MQTT framing that had lived in separate files in the Group 10 repository were consolidated into a single <Mono>main.c</Mono> of about <Nb>2,600</Nb> lines that links against only libpynq and libm, so deployment is one <Mono>gcc</Mono> command and a copy.</Prose>
 
           {shown && <BenchSide />}
         </ProseBlock>

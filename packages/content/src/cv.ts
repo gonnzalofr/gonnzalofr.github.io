@@ -61,6 +61,11 @@ export const cv = Cv.parse({
       role: `Electrical Engineer, ${team.name}`,
       text: `<a href="~/${team.path}">${team.name}</a>, ${team.school} — a solar-powered autonomous aircraft for wildfire surveillance. PCB design, embedded programming and bench verification of the aircraft’s electronics, in the ${team.department} department.`,
     },
+    {
+      dates: { from: '2026-12' },
+      role: 'Participant, Benelux Robotics Hackathon',
+      text: 'Eindhoven — team of four building a rough desktop robot-arm touchscreen-tapping prototype (Python); contributed browser simulation, calibration, and benchmark code.',
+    },
   ],
   skills: {
     reading: 'HDL, code, tools, hardware',

@@ -47,4 +47,10 @@ export const builds = z.array(Build).parse([
     tags: ['C', '<span class="nc">libpynq</span>'],
     body: 'A tick-based game loop: the snake moves every <span class="nb">200 ms</span>, but the loop polls the buttons every <span class="nb">10 ms</span>, keeps the last valid direction and rejects a <span class="nb">180°</span> reversal, so input feels instant.',
   },
+  {
+    id: 'benelux-robotics',
+    title: 'Benelux Robotics Hackathon',
+    tags: ['Python', 'Robotics'],
+    body: 'A two-day robotics hackathon in Eindhoven (<span class="nb">Dec 2026</span>) with a team of four, getting a desktop robot arm to tap targets on a tablet as a rough prototype. I contributed browser simulation, calibration, and benchmark code — hands-on experience in robotics alongside my hardware and embedded work.',
+  },
 ]);

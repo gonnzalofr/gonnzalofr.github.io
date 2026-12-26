@@ -20,7 +20,7 @@ function Cv() {
   ];
   return (
     <main id="main" className="cv">
-      <PageHeader kicker={views.cvKicker} title={<Name {...person.name} />} deck="Electrical Engineering student — hardware and software.">
+      <PageHeader kicker={views.cvKicker} title={<Name {...person.name} />} deck="BSc Electrical Engineering student (TU/e) — hardware, FPGA/Verilog, embedded systems, robotics, AI, and software.">
         <Col span="prose" hook="cv__pdf"><a href={person.cvPdf.path}>Download the PDF — one A4 page</a></Col>
         <MetaRow items={[
           { label: 'Email', value: <a href={`mailto:${person.email}`}>{person.email}</a> },

@@ -42,8 +42,8 @@ export const person = Person.parse({
   city: 'Eindhoven',
   based: 'Eindhoven · NL',
   contact:
-    'Email is the quickest way to reach me; the code is on GitHub. EU citizen (Spanish and French), authorized to work in the US through 2028. Open to engineering internships in hardware, embedded systems, and FPGA work.',
-  revised: '2026-10',
+    'Email is the quickest way to reach me; the code is on GitHub. EU citizen (Spanish and French), authorized to work in the US through 2028. Open to engineering internships across hardware, FPGA, embedded systems, robotics, AI, and software.',
+  revised: '2026-12',
   facts: [
     { label: 'Languages', value: 'Spanish · English · French (B1)' },
     { label: 'Work auth', value: 'EU citizen · US to 2028' },

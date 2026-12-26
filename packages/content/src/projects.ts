@@ -107,7 +107,7 @@ export const projects = z.array(Project).parse([
     case: {
       context: '<span class="nc">TU/e</span> 5EID0 · Group 10',
       deck: 'Run-on-boot firmware for a rover that hunts colored cubes, maps terrain, and shares every find with its partner.',
-      role: 'Firmware + mission-control tooling · 5EID0 · Group 10',
+      role: 'Autopilot firmware &amp; mission-control tooling · 5EID0 Group 10 (8-person team)',
       stack: 'C · Python · MQTT · ESP32-C3',
       board: 'PYNQ-Z2 + ESP32',
       statusNote: 'course project · 2026',
@@ -115,7 +115,7 @@ export const projects = z.array(Project).parse([
     notFound: { stack: 'C · Python · MQTT' },
     cv: {
       role: 'Venus rover — autonomous dual-robot firmware, TU/e 5EID0',
-      text: 'Run-on-boot C firmware for a PYNQ-Z2 rover: hunts colored cubes with three VL53L0X ToF sensors, dead-reckons its position, shares finds with a partner robot over MQTT (UART → ESP32 → broker); four-state autopilot, boundary-evade interrupt, <span class="nb">6</span>-read burst vote on every detection. Also the Python mission-control relay, logger and live map.',
+      text: 'Eight-contributor <span class="nc">TU/e</span> Group 10 project. Wrote the consolidated run-on-boot C autopilot firmware for a PYNQ-Z2 rover (four-state autopilot, boundary-evade interrupt, <span class="nb">6</span>-read burst vote on three VL53L0X ToF sensors, dead-reckoning, dual-robot MQTT sync) and the Python mission-control relay, logger and live map; teammates wrote the distance and color sensor libraries.',
     },
   },
   {
@@ -125,30 +125,30 @@ export const projects = z.array(Project).parse([
     ground: 'paper',
     name: 'Battery-powered HiFi player',
     shortName: 'HiFi player',
-    description: 'A battery-powered HiFi player on a 4-layer PCB: ESP32-S3R8, Bluetooth or microSD source, I2S DAC. A design study: schematic and three layout revisions, never built or bench-tested.',
+    description: 'A battery-powered HiFi player on a 4-layer PCB: ESP32-S3R8, Bluetooth or microSD source, I2S DAC. A design study: schematic and three layout revisions; never built, firmware unfinished.',
     dates: { from: '2026-05', to: '2026-10' },
     status: 'design only',
     band: {
-      line: 'A battery-powered music player: schematic, 4-layer PCB, power path and ESP32-S3R8 firmware; Bluetooth or microSD into an I2S DAC. A design study, stopped before any board was built or bench-tested.',
-      stack: 'PCB layout · C · ESP32-S3R8',
+      line: 'A battery-powered music player: schematic, 4-layer PCB in three revisions, and battery power path around an ESP32-S3R8; Bluetooth or microSD into an I2S DAC. A design study, stopped before fabrication or bench testing; firmware unfinished.',
+      stack: '4-layer PCB · Schematic · ESP32-S3R8',
     },
     row: {
-      deck: 'Schematic, 4-layer PCB, power path and ESP32-S3R8 firmware; Bluetooth or microSD into an I2S DAC.',
-      notice: 'A design study, stopped before any board was built or bench-tested.',
-      stack: 'PCB layout · C · ESP32-S3R8',
+      deck: 'Schematic, 4-layer PCB (three revisions) and battery power path around an ESP32-S3R8; Bluetooth or microSD into an I2S DAC.',
+      notice: 'A design study, stopped before fabrication or bench testing; firmware unfinished.',
+      stack: '4-layer PCB · Schematic · ESP32-S3R8',
     },
     case: {
       context: 'Personal design study',
-      deck: 'A battery-powered music player designed end to end: schematic, four-layer board, power path, firmware.',
+      deck: 'A battery-powered music player taken through schematic capture, three revisions of a four-layer PCB, and the battery power path — stopped before fabrication, with firmware left unfinished.',
       role: 'Everything — personal project',
-      stack: 'PCB layout · C · ESP32-S3R8',
+      stack: '4-layer PCB · Schematic · ESP32-S3R8',
       board: 'ESP32-S3R8 · 4-layer PCB',
-      statusNote: 'not built or bench-tested',
+      statusNote: 'not built or bench-tested; firmware unfinished',
     },
     notFound: { stack: 'PCB layout · ESP32-S3R8' },
     cv: {
       role: 'Battery-powered HiFi music player — PCB design',
-      text: 'Personal design study, not built. Schematic capture, 4-layer PCB layout in three revisions and power path around an ESP32-S3R8; audio from Bluetooth or microSD through a MUX into an I2S DAC.',
+      text: 'Personal design study, stopped before fabrication or bench testing (firmware unfinished). Schematic capture, 4-layer PCB layout in three revisions, and battery power path around an ESP32-S3R8; audio from Bluetooth or microSD through a MUX into an I2S DAC.',
     },
   },
   {

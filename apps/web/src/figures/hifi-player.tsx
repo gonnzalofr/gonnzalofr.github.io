@@ -6,13 +6,13 @@ import type { BoardViewerProps } from '@portfolio/ui/islands/board-viewer';
 export function AudioPath() {
   return (
     <Figure placement="bleed" caption="Audio path: Bluetooth or microSD, selected by a MUX, into an I2S DAC.">
-      <Diagram viewBox="0 0 800 130" fit="start" overflow="visible" title="Audio path block diagram: a Bluetooth source and a microSD source, both under ESP32-S3R8 firmware, feed a MUX, which feeds an I2S DAC, which feeds the output.">
+      <Diagram viewBox="0 0 800 130" fit="start" overflow="visible" title="Audio path block diagram: a Bluetooth source and a microSD source, both controlled by the ESP32-S3R8 MCU, feed a MUX, which feeds an I2S DAC, which feeds the output.">
         <defs>
           <ArrowMarker />
         </defs>
         {/* bracket over the two sources: y=22, x 0–140, 6px end ticks down */}
         <path className="crisp" d="M0 28 V22 H140 V28" />
-        <text x="0" y="14">ESP32-S3R8 firmware</text>
+        <text x="0" y="14">ESP32-S3R8 (MCU)</text>
         {/* boxes */}
         <rect className="crisp" x="0" y="32" width="140" height="36" />
         <rect className="crisp" x="0" y="82" width="140" height="36" />
