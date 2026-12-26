@@ -26,7 +26,7 @@
 }
 @media (max-width: 599.98px) {
   :root { --s6: 3.5rem; --s7: 5rem; --s5: 2.5rem; --head-h: 0px; }
-  .head { position: static; }
+  .head { position: relative; }
   .page { grid-template-columns: minmax(0, 1fr); }
   @supports not (grid-template-columns: subgrid) { .prose-block, .row, .meta { grid-template-columns: minmax(0, 1fr); } }
   .meta__cell:nth-child(odd), .meta__cell:nth-child(even) { grid-column: 1 / -1; }
