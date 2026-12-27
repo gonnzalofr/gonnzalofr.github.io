@@ -4,57 +4,189 @@
 <meta charset="utf-8">
 <title>Share card — Gonzalo Ferrero Martín</title>
 <!--
-  The share card: the og:image of every page (Base.astro), 1200 × 630, rendered from this file to public/assets/share-card.png.
-  It is a home band with the person in it: kicker, the name set wide, one line, and the XSIM frame in its 800×525 envelope.
-  Re-render it after any change here (README, "Share card"). Add ?ground=paper to the address to try it on paper.
-  Not part of the site: nothing in src/ or public/ links to this file, and it is not copied to dist/.
+  The share card: og:image of every page (Document.astro), 1200 × 630, rendered from this file to
+  apps/web/public/assets/share-card.png. Stark Gallery White primary identity enriched with a Dual-Polarity
+  perspective horizon rule and obsidian XSIM 640×480 proof plate, set in self-hosted Geist & Geist Mono.
+  Not copied to dist/.
 -->
 <style>
 @font-face {
-  font-family: 'Anybody'; font-style: normal; font-weight: 100 900; font-stretch: 50% 150%;
-  src: url('../public/fonts/anybody-var.woff2') format('woff2');
-  unicode-range: U+0000-00D6, U+00D8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: 'Geist'; font-style: normal; font-weight: 100 900;
+  src: url('../public/fonts/geist-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Anybody'; font-style: normal; font-weight: 100 900; font-stretch: 50% 150%;
-  src: url('../public/fonts/azeretmono-var.woff2') format('woff2');
-  unicode-range: U+00D7;
+  font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900;
+  src: url('../public/fonts/geistmono-var.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'Azeret Mono'; font-style: normal; font-weight: 100 900;
-  src: url('../public/fonts/azeretmono-var.woff2') format('woff2');
+:root {
+  --white: #FFFFFF;
+  --plate: #F5F5F5;
+  --obsidian: #0A0B0B;
+  --ink: #09090B;
+  --dim: #5C5C66;
+  --line: #E4E4E7;
+  --obs-ink: #F5F6F6;
+  --obs-dim: #8A8F98;
+  --obs-line: #232628;
+  --signal: #F04839;
 }
-/* the HDMI band's ground and inks (packages/tokens/src/tokens.ts); ?ground=paper swaps in the intro's */
-:root { --g: #120E0B; --ink: #F4ECDF; --dim: #B3A796; }
-:root.paper { --g: #F3EEE4; --ink: #1C150F; --dim: #5E5244; }
 * { box-sizing: border-box; font-feature-settings: "calt" 0, "liga" 0; }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-body { background: var(--g); color: var(--ink); font: 400 28px/1.35 "Anybody", sans-serif; font-stretch: 100%; -webkit-font-smoothing: antialiased; }
-.card { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 56px; align-items: center; height: 100%; padding: 56px 64px; }
-.kicker, .url, figcaption { font-family: "Azeret Mono", monospace; color: var(--dim); }
-.kicker { font-size: 20px; line-height: 1.4; margin: 0 0 22px; }
-h1 { font: 800 84px/.9 "Anybody", sans-serif; font-stretch: 150%; letter-spacing: -.02em; margin: 0; }
-.line { margin: 32px 0 0; max-width: 22em; letter-spacing: -.005em; }
-.url { font-size: 20px; line-height: 1.4; margin: 26px 0 0; }
-figure { margin: 0; }
-.envelope { position: relative; aspect-ratio: 800 / 525; border: 1px solid var(--dim); background: repeating-linear-gradient(45deg, transparent 0 10px, var(--dim) 10px 11px); }
-.envelope img { position: absolute; left: 0; top: 0; width: 80%; height: calc(480 / 525 * 100%); image-rendering: pixelated; }
-figcaption { font-size: 16px; line-height: 1.4; margin-top: 14px; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 400 22px/1.45 "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  height: 56px;
+  padding: 0 56px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-family: "Geist", sans-serif; font-weight: 500; font-size: 15px; letter-spacing: -.01em; text-transform: none; }
+.card {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) 456px;
+  column-gap: 48px;
+  align-items: center;
+  padding: 36px 56px 28px;
+}
+.kicker {
+  margin: 0 0 18px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 14px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+h1 {
+  margin: 0;
+  font: 500 66px/.98 "Geist", system-ui, sans-serif;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.line {
+  margin: 24px 0 0;
+  max-width: 30ch;
+  font-size: 21px;
+  line-height: 1.48;
+  color: var(--dim);
+}
+.url {
+  margin: 26px 0 0;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.plate {
+  background: var(--obsidian);
+  border: 1px solid var(--obs-line);
+  color: var(--obs-ink);
+}
+.plate__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--obs-line);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--obs-dim);
+}
+.dot { display: inline-block; width: 6px; height: 6px; background: var(--signal); margin-right: 8px; vertical-align: 1px; }
+.plate__body { padding: 18px; }
+.envelope {
+  position: relative;
+  aspect-ratio: 800 / 525;
+  border: 1px solid var(--obs-dim);
+  background: repeating-linear-gradient(45deg, transparent 0 9px, #363A3E 9px 10px);
+}
+.envelope img {
+  position: absolute; left: 0; top: 0;
+  width: 80%; height: calc(480 / 525 * 100%);
+  image-rendering: pixelated;
+}
+.plate__foot {
+  padding: 10px 14px;
+  border-top: 1px solid var(--obs-line);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: var(--obs-dim);
+  display: flex;
+  justify-content: space-between;
+}
+.horizon {
+  height: 52px;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #E7E7E9 42%, #686A6D 76%, #0A0B0B 100%);
+}
+.horizon svg { display: block; width: 100%; height: 100%; }
 </style>
-<script>if (/[?&]ground=paper\b/.test(location.search)) document.documentElement.className = 'paper';</script>
 </head>
 <body>
-<div class="card">
-  <div>
-    <p class="kicker">BSc Electrical Engineering · TU/e · Eindhoven</p>
-    <h1>Gonzalo<br>Ferrero<br>Martín</h1>
-    <p class="line">PCB design, Verilog on FPGAs, embedded C, and the testbenches that check the result.</p>
-    <p class="url">gonnzalofr.github.io</p>
+  <div class="topbar">
+    <span class="brand">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3">
+        <rect x="1.25" y="1.25" width="17.5" height="17.5"/>
+        <line x1="1.25" y1="10" x2="18.75" y2="10"/>
+        <path d="M4.2 13.8 C7 6.2, 13 6.2, 15.8 13.8"/>
+      </svg>
+      Gonzalo Ferrero Martín
+    </span>
+    <span>BSc Electrical Engineering · TU/e · Eindhoven</span>
   </div>
-  <figure>
-    <div class="envelope"><img src="../public/assets/hdmi-frame-640x480.png" width="640" height="480" alt=""></div>
-    <figcaption>640×480 frame from the XSIM testbench</figcaption>
-  </figure>
-</div>
+
+  <div class="card">
+    <div>
+      <p class="kicker">Hardware · FPGA · Embedded · Robotics · Software</p>
+      <h1>Systems engineered<br>end to end.</h1>
+      <p class="line">FPGA gateware, 4-layer PCBs, autonomous rovers, AI, and verification software — with the testbenches that check them.</p>
+      <p class="url">gonnzalofr.github.io</p>
+    </div>
+
+    <div class="plate">
+      <div class="plate__bar">
+        <span><span class="dot"></span>XSIM 640×480 INSIDE 800×525</span>
+        <span>RED = X MOD 256</span>
+      </div>
+      <div class="plate__body">
+        <div class="envelope">
+          <img src="../public/assets/hdmi-frame-640x480.png" width="640" height="480" alt="">
+        </div>
+      </div>
+      <div class="plate__foot">
+        <span>25.175 MHZ · TMDS 8B/10B</span>
+        <span>SIMULATION PROOF</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1200 52" preserveAspectRatio="none">
+      <line x1="0" x2="1200" y1="4" y2="4" stroke="#0A0B0B" stroke-width="0.7" stroke-opacity="0.22"/>
+      <line x1="0" x2="1200" y1="12" y2="12" stroke="#0A0B0B" stroke-width="0.9" stroke-opacity="0.32"/>
+      <line x1="0" x2="1200" y1="20" y2="20" stroke="#0A0B0B" stroke-width="1.1" stroke-opacity="0.44"/>
+      <line x1="0" x2="1200" y1="27" y2="27" stroke="#0A0B0B" stroke-width="1.35" stroke-opacity="0.58"/>
+      <line x1="0" x2="1200" y1="33" y2="33" stroke="#0A0B0B" stroke-width="1.7" stroke-opacity="0.72"/>
+      <line x1="0" x2="1200" y1="38.5" y2="38.5" stroke="#0A0B0B" stroke-width="2.1" stroke-opacity="0.82"/>
+      <line x1="0" x2="1200" y1="43" y2="43" stroke="#0A0B0B" stroke-width="2.6" stroke-opacity="0.9"/>
+      <line x1="0" x2="1200" y1="47" y2="47" stroke="#0A0B0B" stroke-width="3.2" stroke-opacity="0.96"/>
+      <line x1="0" x2="1200" y1="50.5" y2="50.5" stroke="#0A0B0B" stroke-width="3.8" stroke-opacity="1"/>
+    </svg>
+  </div>
 </body>
 </html>

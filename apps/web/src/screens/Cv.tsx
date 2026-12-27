@@ -1,48 +1,63 @@
-// The CV: one page on screen in the site's typography, and one A4 page when printed (packages/ui/src/global/print.css
-// hides the running head and footer and compacts the entries). public/assets/Gonzalo-Ferrero-Martin-CV.pdf is printed
-// from this page with headless Edge after a build; regenerate it whenever the CV's content changes.
+// Single-screen 2-column Stark Gallery White CV (~1.25 screens desktop) that prints cleanly onto 1 A4 page.
+// Regenerate public/assets/Gonzalo-Ferrero-Martin-CV.pdf whenever content here changes.
 import { Fragment } from 'react';
-import { Col, Inline, KeyValueRows, MetaRow, Name, PageHeader, Section, Timeline } from '@portfolio/ui';
-import { cv, person, views, type CvEntry } from '@portfolio/content';
+import { CvSheet, Inline, Name } from '@portfolio/ui';
+import { cv, person, views } from '@portfolio/content';
 import { screen } from './screen';
 
-const timeline = (entries: Pick<CvEntry, 'dates' | 'role' | 'text'>[]) =>
-  entries.map((e) => ({ date: <Inline html={views.cvDate(e)} />, role: <Inline html={e.role} />, text: <Inline html={e.text} /> }));
-const rows = (rs: { label: string; text: string }[]) => rs.map((r) => ({ label: <Inline html={r.label} />, text: <Inline html={r.text} /> }));
-
 function Cv() {
-  // the Projects section: each project's CV entry, dated by the project's own dates
-  const projectEntries = views.cvProjects.map((p) => ({ dates: p.dates, role: p.cv.role, text: p.cv.text }));
-  const sections = [
-    { id: 'education', reading: views.educationReading, title: 'Education', entries: cv.education },
-    { id: 'projects', reading: views.cvProjectsReading, title: 'Projects', entries: projectEntries },
-    { id: 'experience', reading: views.experienceReading, title: 'Experience', entries: cv.experience },
-  ];
   return (
-    <main id="main" className="cv">
-      <PageHeader kicker={views.cvKicker} title={<Name {...person.name} />} deck="Electrical Engineering student — hardware and software.">
-        <Col span="prose" hook="cv__pdf"><a href={person.cvPdf.path}>Download the PDF — one A4 page</a></Col>
-        <MetaRow items={[
+    <main id="main">
+      <CvSheet
+        kicker={`${views.cvKicker} · ${person.based}`}
+        name={<Name {...person.name} />}
+        deck="BSc Electrical Engineering student (TU/e) — hardware, FPGA/Verilog, embedded systems, robotics, AI, and software."
+        pdfHref={person.cvPdf.path}
+        contacts={[
           { label: 'Email', value: <a href={`mailto:${person.email}`}>{person.email}</a> },
-          { label: 'Portfolio', value: <a href={person.site.url}>{person.site.label}</a> },
-          { label: 'Links', value: person.links.map((l, i) => <Fragment key={l.href}>{i > 0 && <br />}<a href={l.href} rel="noopener">{l.label}</a></Fragment>) },
-          { label: 'Based', value: person.based },
-        ]} />
-      </PageHeader>
-
-      {sections.map((s) => (
-        <Section key={s.id} id={s.id} reading={<Inline html={s.reading} />} title={s.title}>
-          <Timeline entries={timeline(s.entries)} />
-        </Section>
-      ))}
-
-      <Section id="skills" reading={cv.skills.reading} title="Skills">
-        <KeyValueRows rows={rows(cv.skills.rows)} parts={cv.skills.parts} />
-      </Section>
-
-      <Section id="languages" reading={cv.languages.reading} title="Languages">
-        <KeyValueRows rows={rows(cv.languages.rows)} />
-      </Section>
+          {
+            label: 'Portfolio & Code',
+            value: (
+              <>
+                <a href={person.site.url}>{person.site.label}</a>
+                {person.links.map((l) => (
+                  <Fragment key={l.href}>
+                    {' · '}
+                    <a href={l.href} rel="noopener">{l.label.includes('github') ? 'GitHub' : 'LinkedIn'}</a>
+                  </Fragment>
+                ))}
+              </>
+            ),
+          },
+          { label: 'Based', value: `${person.city}, Netherlands` },
+          { label: 'Work Auth', value: 'EU citizen (ES/FR) · US auth through 2028' },
+        ]}
+        experienceReading={<Inline html={views.experienceReading} />}
+        experience={cv.experience.map((e) => ({
+          date: <Inline html={views.cvDate(e)} />,
+          role: <Inline html={e.role} />,
+          text: <Inline html={e.text} />,
+        }))}
+        projectsReading={<Inline html={views.cvProjectsReading} />}
+        projects={views.cvProjects.map((p) => ({
+          date: <Inline html={views.cvDate({ dates: p.dates })} />,
+          role: p.name,
+          href: `work/${p.slug}.html`,
+          tag: `${p.notFound.stack} · ${p.status}`,
+          text: <Inline html={p.cv.text} />,
+        }))}
+        educationReading={<Inline html={views.educationReading} />}
+        education={cv.education.map((ed) => ({
+          school: <Inline html={ed.role} />,
+          date: <Inline html={views.cvDate(ed)} />,
+          text: <Inline html={ed.text} />,
+        }))}
+        skillsReading={cv.skills.reading}
+        skills={cv.skills.rows.map((r) => ({ label: <Inline html={r.label} />, text: <Inline html={r.text} /> }))}
+        parts={cv.skills.parts}
+        languagesReading={cv.languages.reading}
+        languages={cv.languages.rows.map((r) => ({ label: <Inline html={r.label} />, text: <Inline html={r.text} /> }))}
+      />
     </main>
   );
 }

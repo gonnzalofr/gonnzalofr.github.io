@@ -109,8 +109,8 @@ export const cssRules = {
   ),
 
   'no-literal-color': cssRule(
-    "A component's colors follow its ground: var(--g), var(--ink), var(--dim), var(--hair).",
-    { color: 'Hard-coded color `{{ text }}`. Use var(--g), var(--ink), var(--dim) or var(--hair), so the component follows its ground.' },
+    "A component's colors follow its ground: var(--g), the surfaces, the inks and the lines.",
+    { color: 'Hard-coded color `{{ text }}`. Use var(--g), var(--surface-1), var(--ink), var(--dim), var(--line) or another color of the ground (packages/tokens), so the component follows its ground.' },
     (context) => ({
       Declaration(node) {
         const value = context.sourceCode.getText(node.value);
@@ -121,11 +121,11 @@ export const cssRules = {
   ),
 
   'font-family-tokens': cssRule(
-    'Two families only: var(--f-sans) and var(--f-mono).',
-    { family: 'The family is var(--f-sans) or var(--f-mono) (the two families in packages/tokens), not `{{ text }}`.' },
+    'Three voices in two families: var(--f-display), var(--f-sans) and var(--f-mono).',
+    { family: 'The family is var(--f-display), var(--f-sans) or var(--f-mono) (the voices in packages/tokens), not `{{ text }}`.' },
     (context) => {
       let inFontFace = 0;
-      const FAMILY = /var\(--f-(?:sans|mono)\)/;
+      const FAMILY = /var\(--f-(?:display|sans|mono)\)/;
       return {
         Atrule(node) { if (node.name === 'font-face') inFontFace++; },
         'Atrule:exit'(node) { if (node.name === 'font-face') inFontFace--; },

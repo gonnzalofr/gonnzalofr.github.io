@@ -26,7 +26,7 @@ const Team = z.object({
 export const team = Team.parse({
   name: 'Student Team Daedalus',
   path: 'notes.html#daedalus',
-  ground: 'dusk',
+  ground: 'plate',
   url: 'https://www.teamdaedalus.eu/',
   urlLabel: 'teamdaedalus.eu',
   school: 'TU/e',

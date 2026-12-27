@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <style>path{stroke:#111111}@media (prefers-color-scheme:dark){path{stroke:#FAFAFA}}</style>
-  <path d="M0 5.5 H8 V10.5 H14 V5.5 H16" fill="none" stroke-width="1" shape-rendering="crispEdges"/>
+  <!-- The horizon: obsidian above, gallery white below, and a disc that takes the other ground's color on each side of it.
+       It carries both polarities, so it looks the same on a light and on a dark tab. Every straight edge is a whole pixel. -->
+  <path fill="#0A0B0B" d="M0 0H16V16H0Z"/>
+  <path fill="#FFFFFF" d="M1 8H15V15H1ZM3 8A5 5 0 0 1 13 8Z"/>
+  <path fill="#0A0B0B" d="M3 8A5 5 0 0 0 13 8Z"/>
 </svg>

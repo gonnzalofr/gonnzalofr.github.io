@@ -2,9 +2,12 @@
 // all follow this order). Each project is described once: its facts as data, and the copy each place on the site
 // shows, side by side, so a change to a project is made in one file.
 //
-// Fact rules (from the dossier; check before changing): the HDMI serializer is a stub, so never say it drives a
-// monitor; the frame testbench dumps a PPM and checks seven timing counts, it does not diff pixels; the HiFi player is
-// a design study, stopped before any board was built; Rock Your Baby's heartbeat uses an adaptive exponential filter.
+// Fact rules (from the dossier; check before changing): the HDMI serializer is a port-list stub, so never say it drives
+// a monitor; the frame testbench dumps a PPM and checks seven timing counts, it does not diff pixels; the HiFi player is
+// a matte-black design study, never manufactured or bench-tested (firmware skeleton only), matching the EasyEDA Pro
+// Rev 3 CAD export (underside microSD slot, four electrolytic capacitors); Venus Rover ran robotv3 (6-read ToF burst
+// vote, >=2 of 6 within 5 cm) with TU/e 5EID0 Group 10 teammates writing the VL53L0X and TCS3200 sensor libraries; Rock
+// Your Baby's heartbeat uses an adaptive exponential filter.
 import { z } from 'zod';
 import { groundNames, type Ground } from '@portfolio/tokens';
 import { range } from './dates.ts';
@@ -55,18 +58,18 @@ export const projects = z.array(Project).parse([
     slug: 'hdmi-dvi-transmitter',
     anchor: 'hdmi',
     no: '01',
-    ground: 'black',
+    ground: 'obsidian',
     name: 'HDMI / DVI transmitter',
     shortName: 'HDMI / DVI transmitter',
     description: 'A DVI video pipeline written from scratch in Verilog for the PYNQ-Z2: 640×480 timing, TMDS encoder, and self-checking XSIM testbenches.',
     dates: { from: '2026-07', to: 'present' },
     status: 'in progress',
     band: {
-      line: 'A DVI video pipeline in Verilog: timing, pattern and TMDS encoder verified in simulation; the 10:1 serializer is being written.',
+      line: 'A DVI video pipeline in Verilog: timing, pattern and TMDS encoder verified in simulation; the 10:1 serializer is a port-list stub in progress.',
       stack: 'Verilog · XSIM · PYNQ-Z2',
     },
     row: {
-      deck: 'A DVI video pipeline in Verilog: timing, pattern, TMDS encoder; serializer in progress.',
+      deck: 'A DVI video pipeline in Verilog: timing, pattern, TMDS encoder; 10:1 serializer is a port-list stub in progress.',
       notice: '<span class="mono">decode(encode(d)) == d</span> on every symbol, against an independent decoder.',
       stack: 'Verilog · XSIM · PYNQ-Z2',
     },
@@ -76,86 +79,86 @@ export const projects = z.array(Project).parse([
       role: 'Everything — personal project',
       stack: 'Verilog · XSIM · Vivado',
       board: 'PYNQ-Z2 (Zynq-7020)',
-      statusNote: 'timing · pattern and encoder verified in simulation; serializer and board bring-up in progress',
+      statusNote: 'timing, pattern and encoder verified in simulation; 10:1 serializer (port-list stub) and board bring-up in progress',
     },
     notFound: { stack: 'Verilog · XSIM' },
     cv: {
       role: 'HDMI / DVI transmitter — Verilog on PYNQ-Z2 (Zynq-7020)',
-      text: 'Personal project. A DVI pipeline from scratch: <span class="nb">640×480</span> timing, pattern generator and TMDS 8b/10b encoder, verified by self-checking XSIM testbenches — an independent decoder on every symbol, a full frame dumped to a PPM file and seven timing counts checked against constants. Serializer and board bring-up in progress.',
+      text: 'Personal project. A DVI pipeline from scratch: <span class="nb">640×480</span> timing, pattern generator and TMDS 8b/10b encoder, verified by self-checking XSIM testbenches — an independent decoder on every symbol, a full frame dumped to a PPM file and seven timing counts checked against constants. The 10:1 serializer is a port-list stub in progress; board bring-up pending.',
     },
   },
   {
     slug: 'venus-rover',
     anchor: 'venus',
     no: '02',
-    ground: 'sand',
+    ground: 'plate',
     name: 'Venus rover',
     shortName: 'Venus rover',
-    description: 'Run-on-boot C firmware for a PYNQ-Z2 rover that hunts colored cubes with three ToF sensors and shares finds with a partner robot over MQTT.',
+    description: 'Run-on-boot C autopilot firmware (robotv3) for a PYNQ-Z2 rover that hunts colored cubes with a 6-read ToF burst vote and shares finds with a partner robot over MQTT. Eight-contributor TU/e 5EID0 Group 10 project.',
     dates: { from: '2026' },
     status: 'complete',
     course: '5EID0',
     band: {
-      line: 'Run-on-boot C firmware for a PYNQ-Z2 rover that hunts colored cubes and shares every find with a partner over MQTT; a cube counts only after two of six reads agree within <span class="nb">5 cm</span>.',
+      line: 'Run-on-boot C autopilot (<span class="mono">robotv3</span>) for a PYNQ-Z2 rover that hunts colored cubes and shares every find over MQTT; the final arena demo counted a cube only when at least two of six ToF reads agreed within <span class="nb">5 cm</span>.',
       stack: 'C · Python · PYNQ-Z2 · MQTT',
     },
     row: {
-      deck: 'Run-on-boot C firmware for a PYNQ-Z2 rover that hunts colored cubes and coordinates with a partner over MQTT.',
-      notice: 'Cubes confirmed by a 6-read burst vote, <span class="nb">≥2 within 5 cm</span>.',
+      deck: 'Consolidated run-on-boot C autopilot (<span class="mono">robotv3</span>) and Python MQTT mission-control tooling for an eight-contributor TU/e Group 10 rover.',
+      notice: 'Final arena demo ran <span class="mono">robotv3</span>: 6-read ToF burst vote, <span class="nb">≥2 of 6 within 5 cm</span>.',
       stack: 'C · Python · PYNQ-Z2 · ESP32',
     },
     case: {
       context: '<span class="nc">TU/e</span> 5EID0 · Group 10',
-      deck: 'Run-on-boot firmware for a rover that hunts colored cubes, maps terrain, and shares every find with its partner.',
-      role: 'Firmware + mission-control tooling · 5EID0 · Group 10',
+      deck: 'Run-on-boot autopilot (<span class="mono">robotv3</span>) and Python MQTT mission-control tooling for a dual-rover arena demo — part of an eight-contributor TU/e Group 10 project.',
+      role: 'Consolidated <span class="mono">main.c</span> autopilot &amp; Python MQTT relay/logger/live map · 5EID0 Group 10 (8 contributors; teammates wrote VL53L0X &amp; TCS3200 sensor libraries)',
       stack: 'C · Python · MQTT · ESP32-C3',
       board: 'PYNQ-Z2 + ESP32',
-      statusNote: 'course project · 2026',
+      statusNote: 'course project · 2026 · final arena demo ran <span class="mono">robotv3</span>',
     },
     notFound: { stack: 'C · Python · MQTT' },
     cv: {
       role: 'Venus rover — autonomous dual-robot firmware, TU/e 5EID0',
-      text: 'Run-on-boot C firmware for a PYNQ-Z2 rover: hunts colored cubes with three VL53L0X ToF sensors, dead-reckons its position, shares finds with a partner robot over MQTT (UART → ESP32 → broker); four-state autopilot, boundary-evade interrupt, <span class="nb">6</span>-read burst vote on every detection. Also the Python mission-control relay, logger and live map.',
+      text: 'Eight-contributor <span class="nc">TU/e</span> 5EID0 Group 10 project. Wrote the consolidated run-on-boot C autopilot (<span class="mono">main.c</span>; <span class="mono">robotv3</span> ran on the final arena demo: four-state autopilot, boundary-evade interrupt, <span class="nb">6</span>-read ToF burst vote <span class="nb">≥2 of 6 within 5 cm</span>, dead-reckoning, dual-robot MQTT sync) and the Python MQTT relay, logger, and live map; Group 10 teammates wrote the VL53L0X distance and TCS3200 color sensor libraries.',
     },
   },
   {
     slug: 'hifi-player',
     anchor: 'hifi',
     no: '03',
-    ground: 'paper',
+    ground: 'obsidian',
     name: 'Battery-powered HiFi player',
     shortName: 'HiFi player',
-    description: 'A battery-powered HiFi player on a 4-layer PCB: ESP32-S3R8, Bluetooth or microSD source, I2S DAC. A design study: schematic and three layout revisions, never built or bench-tested.',
+    description: 'A battery-powered HiFi player on a matte-black 4-layer PCB: ESP32-S3R8, Bluetooth or underside microSD source, four electrolytic capacitors, I2S DAC. A design study: schematic and three layout revisions; never manufactured or bench-tested, firmware skeleton only.',
     dates: { from: '2026-05', to: '2026-10' },
     status: 'design only',
     band: {
-      line: 'A battery-powered music player: schematic, 4-layer PCB, power path and ESP32-S3R8 firmware; Bluetooth or microSD into an I2S DAC. A design study, stopped before any board was built or bench-tested.',
-      stack: 'PCB layout · C · ESP32-S3R8',
+      line: 'A matte-black battery-powered music player design study: schematic, 4-layer PCB across three revisions (underside microSD slot, four electrolytic capacitors), and battery power path around an ESP32-S3R8. Never manufactured or bench-tested; firmware skeleton only.',
+      stack: '4-layer PCB · Schematic · ESP32-S3R8',
     },
     row: {
-      deck: 'Schematic, 4-layer PCB, power path and ESP32-S3R8 firmware; Bluetooth or microSD into an I2S DAC.',
-      notice: 'A design study, stopped before any board was built or bench-tested.',
-      stack: 'PCB layout · C · ESP32-S3R8',
+      deck: 'Schematic, matte-black 4-layer PCB (three revisions, underside microSD slot, four electrolytic capacitors), and battery power path around an ESP32-S3R8; Bluetooth or microSD into an I2S DAC.',
+      notice: 'Design study only — never manufactured or bench-tested; firmware skeleton only.',
+      stack: '4-layer PCB · Schematic · ESP32-S3R8',
     },
     case: {
       context: 'Personal design study',
-      deck: 'A battery-powered music player designed end to end: schematic, four-layer board, power path, firmware.',
-      role: 'Everything — personal project',
-      stack: 'PCB layout · C · ESP32-S3R8',
-      board: 'ESP32-S3R8 · 4-layer PCB',
-      statusNote: 'not built or bench-tested',
+      deck: 'A matte-black battery-powered music player taken through schematic capture, three revisions of a four-layer PCB (EasyEDA Pro Rev 3: underside microSD slot, four electrolytic capacitors), and the battery power path — never manufactured or bench-tested, with firmware left as a skeleton only.',
+      role: 'Everything — personal design study',
+      stack: '4-layer PCB · Schematic · ESP32-S3R8',
+      board: 'ESP32-S3R8 · matte-black 4-layer PCB',
+      statusNote: 'never manufactured or bench-tested; firmware skeleton only',
     },
-    notFound: { stack: 'PCB layout · ESP32-S3R8' },
+    notFound: { stack: '4-layer PCB · Schematic · ESP32-S3R8' },
     cv: {
-      role: 'Battery-powered HiFi music player — PCB design',
-      text: 'Personal design study, not built. Schematic capture, 4-layer PCB layout in three revisions and power path around an ESP32-S3R8; audio from Bluetooth or microSD through a MUX into an I2S DAC.',
+      role: 'Battery-powered HiFi music player — matte-black 4-layer PCB design study',
+      text: 'Personal design study, never manufactured or bench-tested (firmware skeleton only). Schematic capture, matte-black 4-layer PCB layout in three revisions (EasyEDA Pro Rev 3 export: underside microSD slot, four electrolytic capacitors), and battery power path around an ESP32-S3R8; audio from Bluetooth or microSD through a MUX into an I2S DAC.',
     },
   },
   {
     slug: 'rock-your-baby',
     anchor: 'ryb',
     no: '04',
-    ground: 'walnut',
+    ground: 'white',
     name: 'Rock Your Baby',
     shortName: 'Rock Your Baby',
     description: 'A four-board baby-monitoring cradle on PYNQ-Z2s: heartbeat, crying, decision-making and actuator subsystems talking over UART, in C.',

@@ -1,4 +1,5 @@
-// Every ink on every ground it is set on must pass WCAG 2.2 AA, so a palette change that breaks it fails `pnpm test`.
+// Every ink on every ground and surface it can be set on must pass WCAG 2.2 AA, so a palette change that breaks it fails
+// `pnpm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AA, contrast, luminance } from '../src/contrast.ts';
@@ -11,21 +12,31 @@ test('the contrast formula matches the WCAG reference values', () => {
   assert.throws(() => luminance('#FFF'));
 });
 
-for (const g of groundNames) {
-  const { ink, dim } = inks[grounds[g].ink];
-  test(`${g}: the ink reads as body text (AA ${AA.text}:1)`, () => {
-    const r = contrast(ink, grounds[g].g);
-    assert.ok(r >= AA.text, `ink ${ink} on ${grounds[g].g} is ${r.toFixed(2)}:1`);
-  });
-  test(`${g}: the dim ink reads as body text too (it sets captions and labels; AA ${AA.text}:1)`, () => {
-    const r = contrast(dim, grounds[g].g);
-    assert.ok(r >= AA.text, `dim ${dim} on ${grounds[g].g} is ${r.toFixed(2)}:1`);
-  });
+// dim sets captions and labels, signal sets readings and states: both are text, so both are held to the text threshold
+for (const name of groundNames) {
+  const { g, surface1, surface2, ink } = grounds[name];
+  for (const [voice, color] of Object.entries(inks[ink])) {
+    test(`${name}: --${voice} reads as body text on the ground and both surfaces (AA ${AA.text}:1)`, () => {
+      for (const [where, under] of Object.entries({ ground: g, 'surface-1': surface1, 'surface-2': surface2 })) {
+        const r = contrast(color, under);
+        assert.ok(r >= AA.text, `--${voice} ${color} on the ${where} ${under} is ${r.toFixed(2)}:1`);
+      }
+    });
+  }
 }
 
-test('the dark inks sit on light grounds and the light inks on dark grounds', () => {
-  for (const g of groundNames) {
-    const lightGround = luminance(grounds[g].g) > 0.18;
-    assert.equal(grounds[g].ink, lightGround ? 'dark' : 'light', g);
+test('the dark inks sit on light grounds and the light inks on dark grounds, surfaces included', () => {
+  for (const name of groundNames) {
+    const { g, surface1, surface2, ink } = grounds[name];
+    for (const under of [g, surface1, surface2]) {
+      assert.equal(ink, luminance(under) > 0.18 ? 'dark' : 'light', `${name} ${under}`);
+    }
+  }
+});
+
+test('the edge of a control is stronger than a hairline on every ground', () => {
+  for (const name of groundNames) {
+    const { g, line, edge } = grounds[name];
+    assert.ok(contrast(edge, g) > contrast(line, g), `${name}: edge ${edge}, line ${line}`);
   }
 });

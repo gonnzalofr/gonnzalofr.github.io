@@ -1,10 +1,10 @@
 # gonzaloferrero — portfolio
 
-A static site: React components rendered to HTML by Astro at build time, one stylesheet, a small site script, and two islands, the only components that run in the browser: the TMDS encoder demo (HDMI page) and the 3D board (HiFi page), hydrated on preact/compat. The build writes plain HTML to `apps/web/dist/`; the other eight pages ship no JavaScript but the site script, and the site works with JavaScript disabled.
+A static site: React components rendered to HTML by Astro at build time, one stylesheet, a small site script, and five interactive islands hydrated on preact/compat (`SignalRibbon`, `PcbSculpture`, `TmdsEncoder`, `VenusArena`, and `BoardViewer`). The build writes plain HTML to `apps/web/dist/`; non-island pages ship no JavaScript beyond `site.js`, and every page works with JavaScript disabled (including CSS-only `Short / Full` reading depth on case studies).
 
 The repository is a pnpm + Turborepo workspace. The site is the app in `apps/web/`, and the paths below under `src/`, `public/` and `tools/` are relative to it. The move to Turborepo and React is done (`docs/migration-plan.md`, all six phases): every page renders from React components, the two interactive figures are React islands, and the design system is enforced by lint rules and shown by a dev-only style guide at `/dev/kit`. To add a project, follow `docs/add-a-project.md`.
 
-The design is "Reel" (design context: `.impeccable.md`; references and direction studies are in `.design/`, which is kept out of git). It was developed on the `creative` branch and merged into `main` on 4 October 2026; the earlier monochrome monograph design is in the history before that merge (`3655a10`). `main` is the branch the deploy workflow publishes.
+The design is **Stark Gallery White Primary + Dual-Polarity Horizon** (design context: `.impeccable.md`): pages open cleanly on Stark Gallery White (`#FFFFFF`) set in self-hosted **Geist** and **Geist Mono**, with matte **Obsidian** (`#0A0B0B`) hardware spotlight and proof bands framed by perspective-compressed horizon transitions and `#F5F5F5` gallery print mats. `main` is the branch the deploy workflow publishes.
 
 ```
 src/pages/                            the routes, one thin .astro file each: its title, description and ground, the page component it renders, and its island;
@@ -88,7 +88,7 @@ Strings that must never ship but must not be written in the repository either (y
 
 ## Editing
 
-- Grounds: every route passes `ground` to `Document` (`black`, `paper`, `sand`, `walnut`, `dusk`); one ground per project (HDMI black, HiFi paper, Venus sand, Rock Your Baby walnut, Daedalus/Notes dusk). The ink and the quieter ink follow automatically, and each pair is contrast-checked in the header of the generated `tokens.css` (and asserted by `pnpm test`). The prev/next links at the end of a case study carry `data-ground` so they show the next project's ground. The page's scroll bar follows the page's ground too (dim thumb on the ground; the dark grounds switch the browser to its dark scheme), from rules generated with the grounds.
+- Grounds: pages use the three Dual-Polarity grounds (`white`, `plate`, `obsidian`) defined in `packages/tokens/src/tokens.ts`. Every page opens on `white` (`404.astro` uses `obsidian`), while hardware spotlight and proof bands set `data-ground="obsidian"` framed by `<HorizonBand />` transitions, and recessed mats set `data-ground="plate"`. Every ink pair is contrast-checked in the header of the generated `tokens.css` (and asserted by `pnpm test`).
 - A new project is three files: one entry in `packages/content/src/projects.ts` (its ground, dates, status, and the copy each place shows), a glimpse in `src/figures/glimpses.tsx` registered there by its slug, and its case study (a page component in `src/screens/work/` that exports its slug, with its drawings in `src/figures/`; the route is `src/pages/work/[slug].astro`, for every project). The home band, the work-index row, the 404 link, the prev/next cycle and every count ("5 case studies · …") follow from the data. The steps, with what to check by hand (the work index's description, the CV), are in `docs/add-a-project.md`.
 - The dev kit: `pnpm dev` also serves `/dev/kit`, every component of `packages/ui` on every ground, with the tweaks bar. It is made from `packages/ui/src/kit/examples.tsx`, one example per component: a test fails while an exported component has none, so a new component shows up there with a few lines. The route is injected by `tools/dev-routes.mjs` under `pnpm dev` only, so a build has no such page, and the checker fails the build if one appears.
 - Lint (`pnpm lint`, run by CI before the build): `tooling/eslint-config` holds the rules, each with a message that says what to write instead, tested in `tooling/eslint-config/test/`. In the site's source and in `packages/ui`: no `style` prop or `<style>` element; no `font-family` or `font-size` and no hard-coded color or bare size (`#fff`, `rgb(…)`, `'12px'`) in TypeScript, JSX or Astro; no `grid-column` or its relatives outside `packages/ui/src/layout`; no placement class (`col-prose`, `fig--right`, `prose-block`) written in a page (use `<Col span>`); no `dangerouslySetInnerHTML` outside `EntryBody`; no animation library, imported or listed in any `package.json`. In CSS: all of it in `packages/ui/src`, no literal color there (print is the exception), the two families only (`var(--f-sans)`, `var(--f-mono)`), no `!important` (reduced motion is the exception). An exception is a file named in `tooling/eslint-config/src/index.js` with its reason; the Tweaks bar, a development tool, is one.
@@ -100,7 +100,7 @@ Strings that must never ship but must not be written in the repository either (y
 - The TMDS demo's `<output>` is the one implicit status region on the site (written per change, never per tick); the checker still bans the `aria-live` attribute.
 - JavaScript only in islands: a component runs in the browser only if its route gives it a `client:*` directive (see "Islands" below). Everything else renders to HTML once, at build time.
 - Placeholder images never ship: `src/lib/placeholder.ts` recognizes the five labeled placeholders, `<PhotoFigure>` (and `usePublished()`) leave out every figure whose file is still one of them, and a log entry stays unpublished until its images are real. Saving the real file is the only step; the next build shows it. The checker fails the build if a placeholder reaches a page.
-- Type: Anybody (variable width and weight) for everything you read — build names and section heads at weight 800 and width 150, prose at 400 and width 100 — and Azeret Mono for specs, labels, captions and figure text. Both are self-hosted latin subsets in `public/fonts/`; Anybody borrows Azeret Mono's × (its own is dot-sized).
+- Type: self-hosted variable **Geist** (display & prose) and **Geist Mono** (specs, labels, captions, and figure text) latin subsets in `public/fonts/` (`OFL-Geist.txt`).
 - Layout uses a fixed set of placement classes (`.col-margin`, `.col-head`, `.col-prose`, `.fig--right`, `.fig--bleed`, …). Don't set `grid-column` anywhere else.
 - Styles: a new component's CSS goes in its own file under `packages/ui/src/` and is imported in `styles.css` at the place its rules belong in the cascade (the list there is in cascade order, not alphabetical). Token values (colors, sizes, spacing) live only in `packages/tokens/src/tokens.ts`.
 
@@ -144,13 +144,13 @@ Then replace `hifi-board.webp` with a 1600 × 800 still of the new model (a scre
 
 ## Share card
 
-`public/assets/share-card.png` (1200 × 630) is every page's `og:image`: the preview LinkedIn and other sites show for a shared link. It is rendered from `tools/share-card.html`, the name beside the XSIM frame on the HDMI band's warm black (add `?ground=paper` to the file's address to see it on paper). After changing the template, re-render it from `apps/web/` with headless Edge (Chrome takes the same flags):
+`public/assets/share-card.png` (1200 × 630) is every page's `og:image`: the preview LinkedIn and other sites show for a shared link. It is rendered from `tools/share-card.html` on Stark Gallery White with the Dual-Polarity horizon and obsidian XSIM frame. After changing the template, re-render it from `apps/web/` with headless Chromium/Edge:
 
 ```powershell
 & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --hide-scrollbars --window-size=1200,630 --screenshot="$PWD\public\assets\share-card.png" "$PWD\tools\share-card.html"
 ```
 
-Check that the PNG is 1200 × 630 and set in Anybody and Azeret Mono, not a system face. LinkedIn caches link previews: after deploying a new card, refresh it with the Post Inspector (<https://www.linkedin.com/post-inspector/>).
+Check that the PNG is 1200 × 630 and set in Geist and Geist Mono, not a system face. LinkedIn caches link previews: after deploying a new card, refresh it with the Post Inspector (<https://www.linkedin.com/post-inspector/>).
 
 ## Bench log
 

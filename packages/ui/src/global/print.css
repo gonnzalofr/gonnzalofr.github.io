@@ -1,43 +1,38 @@
-/* ---------- 20. Print: ink on white, whatever the ground ---------- */
+@page { size: A4 portrait; margin: 10mm 11mm; }
 @media print {
-  :root, [data-ground] { --g: #fff; --ink: #000; --dim: #444; }
-  body { background: #fff; color: #000; }
-  .head { position: static; }
-  .head::after, .skip, .head__nav { display: none; }
+  :root, [data-ground] { --g: #fff; --ink: #09090b; --dim: #444; --surface-1: #fff; --surface-2: #f5f5f5; --line: #d4d4d8; --edge: #999; }
+  body { background: #fff; color: #09090b; }
+  .head { position: static; border-bottom: 1px solid #d4d4d8; }
+  .skip, .head__nav, .horizon, .depth-ctrl, .depth-banner, .turn, .tmds__ctl, .board__bar, .board__stage canvas { display: none; }
   .fig__scroll { overflow: visible; }
   .fig svg { min-width: 0; }
   a { color: inherit; text-decoration: none; }
-  .fig, .row, .rec__entry, .meta, .pull { break-inside: avoid; }
+  .fig, .row, .meta, .pull, .rev-card, .cv__entry, .cv__edu, .cv__kv li { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
-  .turn, .tmds__ctl, .board__bar { display: none; }
   .envelope, .status::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .head__name::after { content: " · gonnzalofr.github.io"; }
+  .head__brand::after { content: " · gonnzalofr.github.io"; font: 400 8pt/1 var(--f-mono); color: #444; }
   .col-prose a[href^="http"]::after { content: " (" attr(href) ")"; font: 400 8pt/1 var(--f-mono); color: #444; }
-  .board__stage.is-live .board__poster { visibility: visible; } .board__stage canvas { display: none; }
-}
-/* CV print (cv.html): no chrome or footer, A4 with 12mm margins, one page at 10pt */
-@page { size: A4; margin: 12mm; }
-@media print {
-  body:has(.cv) .head, body:has(.cv) .foot, .cv__pdf, .cv .sec__reading { display: none; }
-  .cv { font-size: 10pt; line-height: 1.22; }
-  .cv .page { display: block; max-width: none; padding-inline: 0; }
-  .cv .col-prose { max-width: none; }
-  .cv .cs { padding-top: 0; }
-  .cv .kicker { font-size: 7.5pt; margin: 0; }
-  .cv h1 { font-size: 20pt; margin: 2pt 0 3pt; }
-  .cv .deck { font-size: 10pt; margin: 0; }
-  .cv .meta { display: flex; flex-wrap: wrap; gap: 2pt 14pt; margin-top: 3pt; padding-block: 3pt; font-size: 7.5pt; line-height: 1.3; border-bottom: 1px solid #999; }
-  .cv .meta dt { font-size: 7pt; margin-bottom: 0; }
-  .cv .sec { margin-top: 3pt; }
-  .cv .sec__rule { display: none; }
-  .cv h2 { font-size: 11pt; margin: 3pt 0 0; }
-  .cv .rec { margin-bottom: 0; }
-  .cv .rec__entry { grid-template-columns: 100pt 1fr; padding-block: 1pt; border-top: 0; }
-  .cv .rec__date { font-size: 7.5pt; padding: 1pt 6pt 0 0; }
-  .cv .rec__role { font-size: 10pt; line-height: 1.2; }
-  .cv .rec__org { margin-top: 0; }
-  .cv .kit { margin-bottom: 0; }
-  .cv .kit__row { grid-template-columns: 100pt 1fr; padding-block: 1pt; border: 0; }
-  .cv .kit__label { font-size: 7pt; padding-top: 2pt; }
-  .cv .kit__parts { font-size: 7.5pt; line-height: 1.3; margin-top: 2pt; }
+  .board__stage.is-live .board__poster { visibility: visible; }
+  body:has(.cv) .head, body:has(.cv) .foot, .cv .cv__actions { display: none; }
+  body:has(.cv) { font-size: 9pt; line-height: 1.28; min-height: 0; }
+  .cv .wrap { max-width: none; padding-inline: 0; }
+  .cv .cv__hero { border-bottom: 1.5px solid #09090b; }
+  .cv .cv__masthead { padding: 0 0 7pt; }
+  .cv .cv__mgrid { grid-template-columns: .92fr 1.08fr; gap: 7pt 14pt; }
+  .cv .cv__cgrid { grid-template-columns: 1.18fr .82fr; }
+  .cv .cv__kicker, .cv .cv__date, .cv .cv__meta, .cv .cv__edudate, .cv .cv__kvv--dim { font-size: 6.8pt; }
+  .cv .cv__name { font-size: 19pt; line-height: 1; margin-bottom: 3pt; }
+  .cv .cv__sub { font-size: 8.2pt; line-height: 1.3; color: #333; }
+  .cv .cv__citem { padding: 2.5pt 5pt; background: #fff; }
+  .cv .cv__ck, .cv .cv__kvk, .cv .cv__stag { font-size: 6pt; }
+  .cv .cv__cv, .cv .cv__text, .cv .cv__kvv { font-size: 7.6pt; line-height: 1.3; }
+  .cv .cv__text, .cv .cv__kvv--dim { color: #333; }
+  .cv .cv__sheet { padding: 8pt 0 0; }
+  .cv .cv__cols { grid-template-columns: 1.42fr .84fr; gap: 9pt 16pt; }
+  .cv .cv__main, .cv .cv__aside { gap: 8pt; }
+  .cv .cv__shead { padding-bottom: 2.5pt; margin-bottom: 4pt; }
+  .cv .cv__stitle { font-size: 10pt; }
+  .cv .cv__entry { grid-template-columns: 64pt minmax(0, 1fr); gap: 3pt 7pt; padding-block: 3.5pt; }
+  .cv .cv__role, .cv .cv__school { font-size: 8.3pt; line-height: 1.22; margin-bottom: 1pt; }
+  .cv .cv__edu, .cv .cv__kv li { padding-block: 3pt; }
 }

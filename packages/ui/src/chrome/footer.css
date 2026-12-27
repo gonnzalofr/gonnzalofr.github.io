@@ -1,7 +1,12 @@
-/* ---------- 16. Contact (the footer of every page) ---------- */
-.foot { margin-top: var(--s6); padding-block: 0 var(--s4); }
-main:has(.turn) ~ .foot { margin-top: 0; }
-.foot__h { font-size: var(--t-h2); line-height: 1; margin: var(--s2) 0 var(--s3); grid-column: 1 / 13; }
-.foot .meta { margin-top: var(--s4); }
-.foot .meta a { text-decoration-color: var(--dim); }
-.foot__colophon { grid-column: 1 / 13; display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s2); font: 400 var(--t-mono)/1.5 var(--f-mono); color: var(--dim); margin: var(--s5) 0 0; }
+.foot { margin-top: var(--s6); padding-block: var(--s5) var(--s4); border-top: 1px solid var(--ink); background: var(--g); }
+main:has(.turn) ~ .foot { margin-top: 0; border-top-color: var(--line); }
+.foot__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--s4) var(--s5); align-items: start; }
+.foot__kicker { margin-bottom: var(--s1); }
+.foot__h { font-size: var(--t-h2); margin: 0 0 var(--s2); }
+.foot__lead { color: var(--dim); max-width: 48ch; margin: 0 0 var(--s3); }
+.foot__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.foot .sledger { margin-bottom: 0; }
+.foot__colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0 0; padding-top: var(--s2); border-top: 1px solid var(--line); font: 400 var(--t-mono-s)/1.5 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--dim); }
+body:has(.cv) .foot { margin-top: 0; padding-block: var(--s3); border-top-color: var(--line); }
+body:has(.cv) .foot__grid { display: none; }
+body:has(.cv) .foot__colophon { margin-top: 0; padding-top: 0; border-top: 0; }

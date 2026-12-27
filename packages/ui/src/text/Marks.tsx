@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 /** Keeps a quantity or a range on one line ("4.0 m", "2025 – 26"). */
 export const Nb = ({ children }: { children: ReactNode }) => <span className="nb">{children}</span>;
-/** An identifier set in Azeret Mono (hex, signal names, code). */
+/** An identifier set in Geist Mono (hex, signal names, code). */
 export const Mono = ({ children }: { children: ReactNode }) => <span className="mono">{children}</span>;
 /** Read by screen readers only. */
 export const Vh = ({ children }: { children: ReactNode }) => <span className="vh">{children}</span>;

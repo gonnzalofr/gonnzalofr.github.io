@@ -1,5 +1,5 @@
-// The dev kit: every component in examples.tsx, on every ground. Served at /dev/kit by `pnpm dev` only (see
-// apps/web/tools/dev-routes.mjs); a build never contains it. Its CSS (kit.css) is imported by that route alone.
+// The dev kit: every component in examples.tsx on every ground (obsidian, white, plate), plus all five hydrated islands.
+// Served at /dev/kit under `pnpm dev` only (apps/web/tools/dev-routes.mjs); never reaches dist/.
 import type { ReactNode } from 'react';
 import { grounds, groundNames, type Ground } from '@portfolio/tokens';
 import { Figure, Page, Prose, SiteProvider, useSite, type Site } from '../index.ts';
@@ -40,34 +40,61 @@ function GroundSection({ ground, first }: { ground: Ground; first: boolean }) {
   );
 }
 
-/** `encoder` and `board`: the hydrated TmdsEncoder and BoardViewer, passed through named slots by the route. */
-export function Kit({ site, encoder, board }: { site: Site; encoder?: ReactNode; board?: ReactNode }) {
-  return <SiteProvider site={site}><KitPage encoder={encoder} board={board} /></SiteProvider>;
+export interface KitIslands {
+  encoder?: ReactNode;
+  board?: ReactNode;
+  sculpture?: ReactNode;
+  ribbon?: ReactNode;
+  arena?: ReactNode;
 }
 
-function KitPage({ encoder, board }: { encoder?: ReactNode; board?: ReactNode }) {
+export function Kit({ site, ...islands }: { site: Site } & KitIslands) {
+  return <SiteProvider site={site}><KitPage {...islands} /></SiteProvider>;
+}
+
+function KitPage({ encoder, board, sculpture, ribbon, arena }: KitIslands) {
   return (
     <main id="main" className="devkit">
       <Page as="div">
         <h1 className="col-full devkit__title">Dev kit</h1>
         <div className="col-prose">
-          <Prose>Every component of @portfolio/ui on every ground, from the list in packages/ui/src/kit/examples.tsx. This page exists under pnpm dev only. The tweaks bar (bottom left) changes the tokens live.</Prose>
+          <Prose>Every component of @portfolio/ui on every ground, plus all five hydrated islands. Served under pnpm dev only.</Prose>
           <p className="devkit__toc">{groundNames.map((g) => <a key={g} href={`#${g}-h`}>{g}</a>)}<a href="#islands-h">islands</a></p>
         </div>
       </Page>
       {groundNames.map((g, i) => <GroundSection key={g} ground={g} first={i === 0} />)}
-      <section className="devkit__ground" data-ground={islandGrounds.TmdsEncoder} aria-labelledby="islands-h">
+
+      <section className="devkit__ground" data-ground={islandGrounds.SignalRibbon} aria-labelledby="islands-h">
         <Page as="div">
           <h2 className="devkit__ground-name col-full" id="islands-h">islands</h2>
-          <p className="devkit__ground-values col-full">hydrated; their ids are fixed, so each is shown once, on its own page's ground</p>
+          <p className="devkit__ground-values col-full">all five hydrated islands, each on its production ground</p>
         </Page>
         <Page as="div">
-          <Figure placement="bleed" id="fig-tmds" captionId="fig-tmds-cap" caption="TmdsEncoder (HDMI page).">{encoder}</Figure>
+          <Figure placement="bleed" id="fig-ribbon" caption="SignalRibbon (white).">{ribbon}</Figure>
         </Page>
       </section>
+
+      <section className="devkit__ground" data-ground={islandGrounds.TmdsEncoder} aria-label="TmdsEncoder">
+        <Page as="div">
+          <Figure placement="bleed" id="fig-tmds" captionId="fig-tmds-cap" caption="TmdsEncoder (obsidian).">{encoder}</Figure>
+        </Page>
+      </section>
+
+      <section className="devkit__ground" data-ground={islandGrounds.PcbSculpture} aria-label="PcbSculpture">
+        <Page as="div">
+          <Figure placement="bleed" id="fig-pcb" caption="PcbSculpture (obsidian).">{sculpture}</Figure>
+        </Page>
+      </section>
+
+      <section className="devkit__ground" data-ground={islandGrounds.VenusArena} aria-label="VenusArena">
+        <Page as="div">
+          <Figure placement="bleed" id="fig-venus" caption="VenusArena (obsidian).">{arena}</Figure>
+        </Page>
+      </section>
+
       <section className="devkit__ground" data-ground={islandGrounds.BoardViewer} aria-label="BoardViewer">
         <Page as="div">
-          <Figure placement="bleed" id="fig-board" variant="board" caption="BoardViewer (HiFi page).">{board}</Figure>
+          <Figure placement="bleed" id="fig-board" variant="board" caption="BoardViewer (white).">{board}</Figure>
         </Page>
       </section>
     </main>

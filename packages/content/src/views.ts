@@ -66,8 +66,14 @@ export const counts = {
 export const homeWorkKicker = `${counts.projects} case studies · 1 team · ${counts.builds} smaller builds — pick one`;
 export const workKicker = `${counts.projects} case studies · ${counts.builds} smaller builds · ${nb(workSpan)}`;
 export const notFoundAllWork = `${counts.projects} case studies · ${counts.builds} smaller builds`;
-export const projectsReading = `${counts.projects} projects · ${counts.projectsInProgress} in progress`;
-export const buildsReading = `${counts.builds} builds · ${counts.buildsInProgress} in progress`;
+export const projectsReading =
+  counts.projectsInProgress > 0
+    ? `${counts.projects} projects · ${counts.projectsInProgress} in progress`
+    : `${counts.projects} projects`;
+export const buildsReading =
+  counts.buildsInProgress > 0
+    ? `${counts.builds} builds · ${counts.buildsInProgress} in progress`
+    : `${counts.builds} builds`;
 
 /** Inline copy without its marks, for places that set it as plain text. */
 export const plain = (s: string) => s.replace(/<[^>]+>/g, '');

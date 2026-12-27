@@ -1,32 +1,31 @@
 // Dev-only tweaks bar: a client:only island (components/DevTweaks.astro) that Document.astro renders only under
-// `pnpm dev`, so it never reaches dist/. Each control writes one custom property on :root that the stylesheet already
-// reads; "Copy values" gives the settings as CSS; the values belong in packages/tokens/src/tokens.ts. Settings persist
-// in localStorage for this browser only.
+// `pnpm dev`, so it never reaches dist/. Each control starts at its value in packages/tokens/src/tokens.ts and writes one
+// custom property on :root that the stylesheet already reads; "Copy values" gives the settings as CSS; the values belong
+// in that file. Settings persist in localStorage for this browser only.
 import { useEffect, useState } from 'react';
-import { grounds, inks } from '@portfolio/tokens';
+import { fit, grounds, knobs, motion } from '@portfolio/tokens';
 
-// warmth 1 = E2, the owner's pick: the current tokens
-const warm: Record<string, string> = {
-  ...Object.fromEntries(Object.entries(grounds).map(([name, { g }]) => [`--g-${name}`, g])),
-  '--ink-light': inks.light.ink, '--ink-dark': inks.dark.ink, '--dim-light': inks.light.dim, '--dim-dark': inks.dark.dim,
-};
-// warmth 0 = the neutral grounds of the first E (kept here only as the slider's other end)
-const neutral: Record<string, string> = { '--g-black': '#0A0A0A', '--g-paper': '#FAFAFA', '--g-sand': '#E6E2D6', '--g-walnut': '#16181A', '--g-dusk': '#D5DDE0', '--ink-light': '#F2F2EE', '--ink-dark': '#121212', '--dim-light': '#A3A39C', '--dim-dark': '#53534E' };
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a: string, b: string, t: number) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i]! - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
 
-/** One slider: a custom property (or the warmth, which mixes every ground and ink). */
-const controls = [
-  { label: 'name size', v: '--k-name', min: 0.6, max: 1.6, step: 0.02, value: 1 },
-  { label: 'name width', v: '--name-wdth', min: 100, max: 150, step: 1, value: 150 },
-  { label: 'name weight', v: '--name-wght', min: 500, max: 900, step: 10, value: 800 },
-  { label: 'text size', v: '--k-text', min: 0.85, max: 1.25, step: 0.01, value: 1 },
-  { label: 'density', v: '--k-space', min: 0.6, max: 1.5, step: 0.02, value: 1 },
-  { label: 'motion', v: '--k-motion', min: 0, max: 3, step: 0.25, value: 1 },
-  { label: 'warmth', v: null, min: 0, max: 1, step: 0.05, value: 1 },
-] as const;
+/** Every ground between black or white and its token. matte 1 = the tokens: obsidian stops short of black, and the plate
+ *  is set back from the white around it. matte 0 = pure black and pure white, and the plate is gone. */
+const groundsAt = (matte: number) => Object.entries(grounds).map(([name, { g, ink }]) => [`--g-${name}`, mix(ink === 'light' ? '#000000' : '#FFFFFF', g, matte)] as const);
+
+/** One slider: a custom property and its unit (or no property: the matte, which writes every ground). */
+interface Control { label: string; v?: string; unit?: string; min: number; max: number; step: number; value: number }
+const controls: Control[] = [
+  { label: 'name size', v: '--k-name', min: 0.6, max: 1.6, step: 0.02, value: +knobs['k-name'] },
+  { label: 'name weight', v: '--name-wght', min: 300, max: 700, step: 10, value: +knobs['name-wght'] },
+  { label: 'name tracking', v: '--head-track', unit: 'em', min: -0.07, max: 0, step: 0.002, value: parseFloat(fit['head-track']) },
+  { label: 'title tracking', v: '--title-track', unit: 'em', min: -0.07, max: 0, step: 0.002, value: parseFloat(fit['title-track']) },
+  { label: 'text size', v: '--k-text', min: 0.85, max: 1.25, step: 0.01, value: +knobs['k-text'] },
+  { label: 'density', v: '--k-space', min: 0.6, max: 1.5, step: 0.02, value: +knobs['k-space'] },
+  { label: 'motion', v: '--k-motion', min: 0, max: 3, step: 0.25, value: +motion['k-motion'] },
+  { label: 'matte', min: 0, max: 1, step: 0.05, value: 1 },
+];
 const defaults = controls.map((c) => String(c.value));
-const KEY = 'tweaks-v1';
+const KEY = 'tweaks-v2'; // the settings are saved by position: a new list of controls takes a new key
 
 function saved() {
   try {
@@ -43,8 +42,8 @@ export default function Tweaks() {
   const vals: Record<string, string> = {};
   controls.forEach((c, k) => {
     const value = values[k]!;
-    if (c.v) vals[c.v] = value;
-    else for (const key of Object.keys(warm)) vals[key] = mix(neutral[key]!, warm[key]!, +value);
+    if (c.v) vals[c.v] = value + (c.unit ?? '');
+    else for (const [name, g] of groundsAt(+value)) vals[name] = g;
   });
   const css = ':root {\n' + Object.entries(vals).map(([k, v]) => `  ${k}: ${v};`).join('\n') + '\n}';
 
@@ -57,11 +56,11 @@ export default function Tweaks() {
   return (
     <aside className="tw" aria-label="Design tweaks (development only)">
       <style>{`
-  .tw { position: fixed; left: 12px; bottom: 12px; z-index: 100; font: 12px/1.3 ui-monospace, Consolas, monospace; color: #111; }
+  .tw { position: fixed; left: 12px; bottom: 12px; z-index: 100; font: 12px/1.3 ui-monospace, Consolas, monospace; color: #111; color-scheme: light; }
   .tw__toggle { font: inherit; background: #fff; color: #111; border: 1px solid #111; padding: 6px 10px; cursor: pointer; }
-  .tw__panel { margin-top: 6px; background: #fff; border: 1px solid #111; padding: 10px; width: 280px; display: grid; gap: 6px; }
+  .tw__panel { margin-top: 6px; background: #fff; border: 1px solid #111; padding: 10px; width: 300px; display: grid; gap: 6px; }
   .tw__panel[hidden] { display: none; }
-  .tw label { display: grid; grid-template-columns: 6.5em 1fr 3.2em; align-items: center; gap: 6px; }
+  .tw label { display: grid; grid-template-columns: 8.4em 1fr 3.6em; align-items: center; gap: 6px; }
   .tw input[type="range"] { width: 100%; }
   .tw output { text-align: right; }
   .tw__row { margin: 4px 0 0; display: flex; gap: 6px; }

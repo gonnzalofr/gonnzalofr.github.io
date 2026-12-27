@@ -1,4 +1,3 @@
-/* the XSIM frame inside its 800×525 timing envelope: blanking hatched in the dim ink */
 .envelope { container-type: inline-size; aspect-ratio: 800 / 525; position: relative; max-width: 800px; border: 1px solid var(--dim); background: repeating-linear-gradient(45deg, transparent 0 10px, var(--dim) 10px 11px); }
 .envelope img { position: absolute; left: 0; top: 0; width: 80%; height: calc(480 / 525 * 100%); image-rendering: pixelated; }
 .envelope__lbl { position: absolute; margin: 0; font: 400 var(--t-mono-s)/1 var(--f-mono); color: var(--ink); background: var(--g); padding: .2rem .35rem; white-space: nowrap; }

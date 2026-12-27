@@ -67,7 +67,9 @@ const cases = [
   ['a third family', css, 'p { font-family: Arial, sans-serif; }\n', ['portfolio/font-family-tokens']],
   ['a family in the font shorthand', css, 'p { font: 400 1rem/1.5 Georgia; }\n', ['portfolio/font-family-tokens']],
   ['the two families', css, 'p { font-family: var(--f-mono); } q { font: 400 var(--t-mono)/1.5 var(--f-sans); }\n', []],
-  ['@font-face declares a family', 'packages/ui/src/global/example.css', "@font-face { font-family: 'Anybody'; src: url(a.woff2); }\n", []],
+  ['the display voice', css, 'h1 { font-family: var(--f-display); } h2 { font: 500 var(--t-h2)/1.1 var(--f-display); }\n', []],
+  ['a voice the tokens do not have', css, 'p { font-family: var(--f-serif); }\n', ['portfolio/font-family-tokens']],
+  ['@font-face declares a family', 'packages/ui/src/global/example.css', "@font-face { font-family: 'Geist'; src: url(geist-var.woff2); }\n", []],
   ['!important', css, 'p { margin: 0 !important; }\n', ['css/no-important']],
   ['!important under reduced motion', 'packages/ui/src/global/motion.css', '@media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; } }\n', []],
 ];

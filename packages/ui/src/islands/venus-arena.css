@@ -1,0 +1,56 @@
+.arena__body { display: grid; gap: 1px; background: var(--line, var(--hair)); }
+.arena__body > * { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .875rem; }
+.arena .lab__head { padding: 0; }
+.arena__plot { position: relative; --k: 1.35; }
+.arena__px { transform: scale(var(--k)); }
+.arena svg { display: block; width: 100%; height: auto; min-width: 0; max-width: none; overflow: visible; fill: none; stroke: var(--dim); stroke-width: 1; stroke-linecap: butt; }
+.arena svg :is(path, rect, circle) { vector-effect: non-scaling-stroke; }
+.arena svg text { fill: var(--dim); stroke: var(--surface-1, var(--g)); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; font-size: var(--t-mono-s); }
+.arena svg .arena__name { fill: var(--ink); }
+.arena svg .arena__band { fill: color-mix(in srgb, var(--ink) 8%, transparent); stroke: none; }
+.arena svg .arena__limit { stroke-dasharray: 3 4; }
+.arena svg :is(.arena__thing, .arena__mount) { fill: var(--surface-2, var(--g)); }
+.arena svg .arena__thing { stroke: var(--ink); stroke-width: 1.5; }
+.arena svg :is(.arena__gone, .arena__ring) { stroke-dasharray: 2 3; }
+.arena svg .arena__hatch { stroke: var(--edge, var(--hair)); }
+.arena svg .arena__read { stroke-width: 11; }
+.arena svg .arena__read.is-used { stroke: var(--ink); }
+.arena svg .arena__eye { stroke: var(--ink); stroke-width: 8; }
+.arena svg .arena__lattice { stroke: var(--edge, var(--hair)); stroke-width: 2; stroke-linecap: round; }
+.arena svg .arena__tape { stroke-dasharray: 6 5; }
+.arena svg .arena__trail { stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; }
+.arena svg .arena__trail.is-r2 { stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arena svg .arena__cube { fill: var(--surface-1, var(--g)); }
+.arena svg .arena__cube.is-found { fill: var(--ink); stroke: none; }
+.arena svg .arena__robot { fill: var(--surface-1, var(--g)); stroke: var(--ink); stroke-width: 1.5; }
+.arena svg .arena__robot.is-r1 { fill: var(--signal, var(--ink)); stroke: none; }
+.arena .arena__reach { position: absolute; top: calc(97.33% - 13px); left: calc(16.5% / .335 - 5.5px); width: calc(13% / .335 + 11px); cursor: ew-resize; }
+.arena .arena__reach::-webkit-slider-runnable-track { background: none; }
+.arena .arena__reach::-moz-range-track { background: none; }
+.arena .arena__reach::-webkit-slider-thumb { height: 21px; margin-top: -10px; }
+.arena .arena__reach::-moz-range-thumb { height: 21px; }
+.arena .arena__axis { display: grid; grid-template-columns: calc(7% / .335) repeat(5, calc(5% / .335)); margin-top: -.5rem; text-align: center; white-space: nowrap; font-size: var(--t-mono-s); }
+.arena__axis span:first-child { text-align: start; }
+.arena__ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: 0; }
+.arena__play { min-width: 4.5rem; }
+.arena .lab__range { flex-basis: 12rem; }
+.arena__reads { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.arena__reads th { padding: 0; font-weight: 400; text-align: center; }
+.arena__reads th:first-child { width: 7.5rem; text-align: start; }
+.arena__reads td { height: 26px; padding: 0; border: 1px solid var(--line, var(--hair)); text-align: center; }
+.arena__reads .is-used { background: var(--ink); color: var(--g); }
+.arena__reads .is-blocked { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.arena__verdict { display: grid; min-height: 3em; align-content: start; }
+.arena__verdict.is-no b { color: var(--signal, var(--ink)); }
+.arena .arena__json { overflow-wrap: anywhere; }
+@container (min-width: 900px) { .arena__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+@container (max-width: 899.98px) { .arena__plot { --k: 1.18; } }
+@container (max-width: 599.98px) {
+  .arena__plot { --k: 1.85; }
+  .arena__word { display: none; }
+  .arena__robot { scale: .75; }
+  .arena .lab__seg { flex: 1 1 100%; }
+  .arena .lab__seg button { flex: auto; padding: 0 .4em; }
+  .arena__reads th:first-child { width: 4.5rem; }
+  .arena .arena__json { min-height: calc(6em + 1.5rem); }
+}

@@ -60,7 +60,7 @@ export function TmdsEncoderFigure({ children }: { children: ReactNode }) {
       placement="bleed"
       id="fig-tmds"
       captionId="fig-tmds-cap"
-      caption="The encoder, ported from the RTL: the input byte, q_m after the transition stage and q_out after DC balancing, drawn q[0] first as transmitted, written msb first. Below, the running disparity cnt_r at ±8 full scale against the input byte d: at rest, the first 256-symbol pass of the ramp from cnt_r = 0; after a slider moves, this one symbol before and after, drawn at its byte."
+      caption="The encoder, ported from the RTL, on one 800-clock line of the red ramp. The clock picks a pixel; under the line are its byte d, q_m after the transition stage and q_out after DC balancing, drawn q[0] first as transmitted and written msb first, and the running disparity cnt_r over 256 pixels, at ±8 full scale."
     >
       {children}
     </Figure>
@@ -83,8 +83,8 @@ export function SimulatedFrame() {
 
 export function Pipeline() {
   return (
-    <Figure placement="right" caption="Pipeline. Three stages verified in simulation; the 10:1 serializer is being written.">
-      <Diagram viewBox="0 0 800 135" title="Pipeline of four stages: timing generator, pattern generator, three TMDS encoders and a 10:1 serializer drawn dashed and marked in progress, feeding the TMDS differential outputs. Brackets mark the testbench coverage: the full-frame PPM dump with seven timing counts over the first two stages, and four checks per symbol over the encoder.">
+    <Figure placement="right" caption="Pipeline. Three stages verified in simulation; the 10:1 serializer is a port-list stub in progress.">
+      <Diagram viewBox="0 0 800 135" title="Pipeline of four stages: timing generator, pattern generator, three TMDS encoders and a 10:1 serializer, drawn dashed because only its port list is written, before the TMDS differential outputs. Brackets mark the testbench coverage: the full-frame PPM dump with seven timing counts over the first two stages, and four checks per symbol over the encoder.">
         <defs>
           <ArrowMarker />
         </defs>
@@ -102,7 +102,7 @@ export function Pipeline() {
         <path className="crisp" d="M710 42 H735" markerEnd="url(#arr)" />
         <text className="t-ink" x="742" y="46">TMDS ±</text>
         <text x="0" y="84">25.175 MHz</text>
-        <text x="570" y="84">in progress</text>
+        <text x="570" y="84">port list only</text>
         <path className="crisp" d="M0 104 H330" strokeDasharray="4 3" />
         <path className="crisp" d="M0 104 V98 M330 104 V98" />
         <text x="0" y="122">TB: full frame → PPM · 7 timing counts</text>

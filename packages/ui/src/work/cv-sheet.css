@@ -1,0 +1,35 @@
+.cv__hero { border-bottom: 1px solid var(--ink); background: var(--g); }
+.cv__masthead { padding-block: 1.2rem 1rem; }
+.cv__mgrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 1rem 2.5rem; align-items: end; }
+.cv__kicker { margin-bottom: .4rem; }
+.cv__name { font-size: clamp(1.9rem, 3.2vw, 2.85rem); margin: 0 0 .4rem; }
+.cv__sub { margin: 0; max-width: 54ch; font-size: var(--t-small); line-height: 1.48; color: var(--dim); }
+.cv__cbox { display: flex; flex-direction: column; gap: .6rem; }
+.cv__actions { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
+html:not(.js) .cv__print-btn { display: none; }
+.cv__cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin: 0; }
+.cv__citem { padding: .38rem .6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface-1); }
+.cv__ck, .cv__kvk { display: block; font: 400 .625rem/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: .15rem; }
+.cv__cv { margin: 0; font-size: var(--t-mono-s); line-height: 1.38; overflow-wrap: anywhere; }
+.cv__cv a, .cv__role a { text-decoration-color: var(--edge); }
+.cv__sheet { padding-block: 1.2rem 1.7rem; }
+.cv__cols { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, .86fr); gap: 1.5rem 3rem; align-items: start; }
+.cv__main, .cv__aside { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+.cv__shead { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding-bottom: .4rem; border-bottom: 1px solid var(--ink); margin-bottom: .6rem; }
+.cv__stitle { font: 500 1.1rem/1.1 var(--f-display); letter-spacing: var(--title-track); margin: 0; }
+.cv__stag { font: 400 .65rem/1.3 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--dim); }
+.cv__list, .cv__kv { list-style: none; margin: 0; padding: 0; }
+.cv__entry { display: grid; grid-template-columns: 7.75rem minmax(0, 1fr); gap: .45rem 1rem; padding-block: .52rem; border-bottom: 1px solid var(--line); }
+.cv__edu, .cv__kv li { padding-block: .48rem; border-bottom: 1px solid var(--line); }
+.cv__entry:last-child, .cv__edu:last-child, .cv__kv li:last-child { border-bottom: 0; }
+.cv__date, .cv__edudate, .cv__meta { font: 400 .6875rem/1.4 var(--f-mono); color: var(--dim); }
+.cv__date { padding-top: .1rem; font-variant-numeric: tabular-nums; }
+.cv__role { font: 500 .85rem/1.36 var(--f-sans); margin: 0 0 .18rem; }
+.cv__meta { margin-left: .45rem; }
+.cv__text { margin: 0; font-size: .8rem; line-height: 1.46; color: var(--dim); }
+.cv__text .mono { color: var(--ink); }
+.cv__edutop { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-bottom: .15rem; }
+.cv__school { font: 500 .83rem/1.35 var(--f-sans); margin: 0; }
+.cv__edudate { white-space: nowrap; }
+.cv__kvv { display: block; font-size: .79rem; line-height: 1.44; }
+.cv__kvv--dim { color: var(--dim); font-family: var(--f-mono); font-size: .72rem; }
