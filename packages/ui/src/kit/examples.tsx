@@ -246,7 +246,7 @@ export const examples: Example[] = [
         <RevisionGrid items={[
           { tag: 'Rev 01', title: 'First pass', body: 'Initial layout.', meta: '2 buttons' },
           { tag: 'Rev 02', title: 'Second pass', body: 'Added wireless.', meta: 'BT + SD' },
-          { tag: 'Rev 03', title: 'Third pass', body: 'Zoned 4-layer board.', meta: '551 parts' },
+          { tag: 'Rev 03', title: 'Third pass', body: 'Zoned 4-layer board.', meta: '579 parts' },
         ]} />
         <GalleryPlate head="Diagram" meta="sample"><Prose>Inside a #F5F5F5 mat.</Prose></GalleryPlate>
       </>
@@ -340,7 +340,7 @@ export const examples: Example[] = [
             cta={{ href: '#', label: 'Read HiFi study' }}
             visual={
               <SpotlightBoardStage prints={[
-                { src: root + boardFile, width: 1500, height: 900, alt: 'Board 3/4.', label: '3/4', spec: '551 parts' },
+                { src: root + boardFile, width: 1500, height: 900, alt: 'Board 3/4.', label: '3/4', spec: '579 parts' },
                 { src: root + boardFile, width: 1500, height: 900, alt: 'Board top.', label: 'Top', spec: '4-layer' },
               ]} />
             }

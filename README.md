@@ -128,19 +128,26 @@ Two figures run in the browser; each is a React component in `packages/ui/src/is
 
 The island (`TmdsEncoder`, `client:visible`) renders d = 0x47 from cnt_r 0 on the server, with the controls disabled and "self-check: not run — this line needs JavaScript". Hydrated, it runs the self-check over one line, enables the byte and prior-cnt_r sliders, and feeds the ramp (d = x mod 256, one symbol every 125 ms) only while "feed the ramp" is checked. Every change redraws; nothing tweens. The `<output>` is written when the reader moves a control, never on a tick of the ramp.
 
-## The 3D board (HiFi page, Fig. 3)
+## The 3D board (HiFi page, Fig. 4)
 
-`public/assets/pcb/hifi-board.glb` is the current layout exported from EasyEDA Pro as STEP and converted without losing geometry; `hifi-board.webp` is a still of the same view, and `hifi-board-cut.webp` is that still with its light backdrop made transparent (so it sits on any ground) — shown until the model loads and whenever JavaScript or WebGL is missing, and used on the home page. The `BoardViewer` island is hydrated when the figure comes within 600 px of the viewport, and only then, where WebGL works, imports three.js and the scene (`board-scene.ts`; the rest of the site ships none of it). The model moves only while it is dragged (no inertia), or with the arrow keys and + / − while it has focus; "reset view" returns to the first view. Its model, label and still are passed in from `src/figures/hifi-player.tsx`.
+`public/assets/pcb/hifi-board.glb` is two models in one file. The board is the current layout, exported from EasyEDA Pro as STEP and converted without losing geometry. The export has a footprint for the SJR-BTM525 Bluetooth module but no body, so `tools/sjr-btm525.py` models it in Blender from the [vendor's photo and pad drawing](https://electropeak.com/sjr-btm525-qcc5125-qualcomm-bluetooth-audio-module) (18 × 13 × 2.8 mm, 28 parts, every node and material named `SJR_BTM525_…`) and sets it on the footprint's corner marks, turned to its pin-1 dot. The scene gives the board's materials their finishes by name and leaves the module's as they were modeled.
+
+The `BoardViewer` island is hydrated when the figure comes within 600 px of the viewport, and only then, where WebGL works, imports three.js and the scene (`board-scene.ts`; the rest of the site ships none of it). The model moves only while it is dragged (no inertia), or with the arrow keys and + / − while it has focus; "reset view" returns to the first view. Its model, label and still are passed in from `src/figures/hifi-player.tsx`.
+
+The stills are Blender Cycles renders of the same model. `board-34.webp` (1500 × 900) is what both of the board's islands show until they load, and whenever JavaScript or WebGL is missing; its camera is `still` in `board-scene.ts`, so the live model takes its place without a jump. `board-top.webp` is the board from straight above. `hifi-board.webp` and `hifi-board-cut.webp` are the viewer's first view at 1600 × 800, on near-white and on nothing; no page uses them.
 
 When the board changes, export a new STEP from EasyEDA Pro and run, from `apps/web/`:
 
 ```bash
 py -3.13 -m pip install cascadio                                        # once
 py -3.13 -c "import cascadio; cascadio.step_to_glb(r'HiFi_PCB.step', 'hifi-raw.glb', tol_linear=0.05, tol_angular=0.3)"
-npx gltfpack -i hifi-raw.glb -o public/assets/pcb/hifi-board.glb -vp 14 -vt 12 -cc
+npx gltfpack -i hifi-raw.glb -o hifi-packed.glb -vp 14 -vt 12 -cc
+blender -b --factory-startup -P tools/sjr-btm525.py -- module-raw.glb   # if its footprint has moved, change MOUNT first
+npx gltfpack -i module-raw.glb -o module-packed.glb -vp 14 -cc -kn -km
+node tools/join-glb.mjs hifi-packed.glb module-packed.glb public/assets/pcb/hifi-board.glb
 ```
 
-Then replace `hifi-board.webp` with a 1600 × 800 still of the new model (a screenshot of the figure at that size once it has loaded), so the still and the live view match, and regenerate `hifi-board-cut.webp` from it (near-white, unsaturated pixels made transparent).
+Then render the four stills again from the new model, and regenerate `packages/ui/src/islands/pcb-data.ts`: the sculpture's line art, projected from the same file. Its count of parts is in the copy of the home and HiFi pages.
 
 ## Share card
 

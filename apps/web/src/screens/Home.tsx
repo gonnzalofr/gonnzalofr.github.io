@@ -1,5 +1,5 @@
 // Option B Home: Stark Gallery White Act I (Hero + Living TMDS SignalRibbon) -> Dual-Polarity Horizon
-// Obsidian Hardware Spotlight (01 HDMI XSIM proof + 03 HiFi 551-part 3D PcbSculpture & studio renders) ->
+// Obsidian Hardware Spotlight (01 HDMI XSIM proof + 03 HiFi 579-part 3D PcbSculpture & studio renders) ->
 // Inverse Horizon -> Act III Pure Gallery White (02 Venus + 04 Rock Your Baby & 05 Daedalus + 06 Tao Tajima Archive).
 import type { ReactNode } from 'react';
 import {
@@ -86,15 +86,15 @@ function Home({ ribbon, sculpture }: { ribbon?: ReactNode; sculpture?: ReactNode
                   src: 'assets/pcb/board-34.webp',
                   width: 1500,
                   height: 900,
-                  alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB.',
+                  alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB with its blue Bluetooth module.',
                   label: 'Rev 3 · 3/4 CAD render',
-                  spec: '70.9 × 50.4 mm · 551 parts',
+                  spec: '70.9 × 50.4 mm · 579 parts',
                 },
                 {
                   src: 'assets/pcb/board-top.webp',
                   width: 1500,
                   height: 900,
-                  alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB.',
+                  alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB, its blue Bluetooth module at the top left.',
                   label: 'Top orthographic',
                   spec: 'matte black · design only',
                 },

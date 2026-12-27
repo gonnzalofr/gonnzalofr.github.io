@@ -161,7 +161,7 @@ export interface SpotlightPrint {
   spec: string;
 }
 
-/** HiFi spotlight visual: floating 551-part PcbSculpture island on obsidian beside two matte-black studio renders. */
+/** HiFi spotlight visual: floating 579-part PcbSculpture island on obsidian beside two matte-black studio renders. */
 export function SpotlightBoardStage({ sculpture, prints }: {
   sculpture?: ReactNode;
   prints: [SpotlightPrint, SpotlightPrint];

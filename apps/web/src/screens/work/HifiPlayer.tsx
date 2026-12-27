@@ -1,5 +1,5 @@
 // Case Study 03 — Battery-powered HiFi player: Stark Gallery White opening -> horizon-framed obsidian stage
-// hosting the 551-part interactive PcbSculpture -> equal 3:2 gallery print mats (#F5F5F5) with matte-black CAD
+// hosting the 579-part interactive PcbSculpture -> equal 3:2 gallery print mats (#F5F5F5) with matte-black CAD
 // renders, fixed audio-chain figure (ESP32-S3R8 MCU), Three.js BoardViewer, Rev 1-3 cards, and candid ledger.
 import type { ReactNode } from 'react';
 import {
@@ -19,18 +19,18 @@ function HifiPlayer({ sculpture, board }: { sculpture?: ReactNode; board?: React
     <main id="main">
       <ProjectHeader project={p} />
 
-      <StageBand id="sculpture" label="Interactive 551-part exploded PCB sculpture">
+      <StageBand id="sculpture" label="Interactive 579-part exploded PCB sculpture">
         <Figure
           placement="bleed"
           id="fig-pcb"
-          caption="The Revision 3 EasyEDA Pro layout pulled apart into 551 bodies on matte obsidian: wire, split section, or solid. Drag to tilt or scrub explode. Design study only — never fabricated."
+          caption="The Revision 3 EasyEDA Pro layout, with its SJR-BTM525 Bluetooth module, pulled apart into 579 bodies on matte obsidian: wire, split section, or solid. Drag to tilt or scrub explode. Design study only — never fabricated."
         >
           {sculpture}
         </Figure>
       </StageBand>
 
       <Page>
-        <DepthBanner summary="Short mode — showing the 551-part sculpture, CAD studio renders, audio chain, Rev 1–3 summary, and candid status." />
+        <DepthBanner summary="Short mode — showing the 579-part sculpture, CAD studio renders, audio chain, Rev 1–3 summary, and candid status." />
         <ProseBlock>
           <H2 id="brief">The brief</H2>
           <Prose>A battery-powered HiFi music player started in May 2026 as a personal hardware design study: part selection, schematic capture, a battery power path, and three revisions of a matte-black four-layer PCB layout around an ESP32-S3R8. The project stopped at the design stage before fabrication or bench testing, and firmware was left as a skeleton only.</Prose>
@@ -41,7 +41,7 @@ function HifiPlayer({ sculpture, board }: { sculpture?: ReactNode; board?: React
               src: '../assets/pcb/board-34.webp',
               width: 1500,
               height: 900,
-              alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB showing the ESP32-S3R8, four electrolytic capacitors, USB-C connector, 3.5 mm jack, tactile switches, and 7-pin header.',
+              alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB showing the blue SJR-BTM525 Bluetooth module, the ESP32-S3R8, four electrolytic capacitors, USB-C connector, 3.5 mm jack, tactile switches, and 7-pin header.',
               label: 'Rev 3 · 3/4 studio CAD render',
               spec: '70.9 × 50.4 × 8.5 mm',
             },
@@ -49,7 +49,7 @@ function HifiPlayer({ sculpture, board }: { sculpture?: ReactNode; board?: React
               src: '../assets/pcb/board-top.webp',
               width: 1500,
               height: 900,
-              alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB showing component zoning across wireless, MCU, power filtering, and DAC sections.',
+              alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB showing the blue SJR-BTM525 Bluetooth module at the top left and component zoning across wireless, MCU, power filtering, and DAC sections.',
               label: 'Top orthographic',
               spec: 'matte black · 4-layer',
             },
@@ -62,7 +62,7 @@ function HifiPlayer({ sculpture, board }: { sculpture?: ReactNode; board?: React
           <StackUp />
 
           <H2 id="board">Interactive 3D model</H2>
-          <Prose>Below is the same Revision&nbsp;3 EasyEDA Pro STEP export as a live WebGL 3D model (<Nb>70.9 × 50.4 mm</Nb>, <Nb>8.5 mm</Nb> assembled height, Fig.&nbsp;4). It is a CAD model, not a photograph; nothing on it was ever manufactured or powered.</Prose>
+          <Prose>Below is the same Revision&nbsp;3 board as a live WebGL 3D model (<Nb>70.9 × 50.4 mm</Nb>, <Nb>8.5 mm</Nb> assembled height, Fig.&nbsp;4): the EasyEDA Pro STEP export, with the SJR-BTM525 Bluetooth module modeled separately and set on its footprint. It is a CAD model, not a photograph; nothing on it was ever manufactured or powered.</Prose>
 
           <BoardFigure>{board}</BoardFigure>
 
