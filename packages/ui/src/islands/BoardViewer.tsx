@@ -1,7 +1,7 @@
-// A board in 3D (HiFi page): a still render until three.js draws the model over it. An island, hydrated as the
-// figure comes near the viewport; three.js and the scene (board-scene.ts) are imported only then, and only where
-// WebGL works. Without JavaScript or WebGL the still render stays, and the status line says why. The model never
-// moves on its own: it turns only while the reader drags it (no inertia), so there is nothing for
+// A board in 3D (HiFi page): a still render until three.js draws the model over it, in the same pose. An island,
+// hydrated as the figure comes near the viewport; three.js and the scene (board-scene.ts) are imported only then, and
+// only where WebGL works. Without JavaScript or WebGL the still render stays, and the status line says why. The model
+// never moves on its own: it turns only while the reader drags it (no inertia), so there is nothing for
 // prefers-reduced-motion to stop. The body of a <Figure>.
 import { useEffect, useRef, useState } from 'react';
 
@@ -10,7 +10,7 @@ export interface BoardViewerProps {
   model: string;
   /** the canvas's accessible name once the model is live */
   label: string;
-  /** the still render: shown until the model loads, and whenever it can't */
+  /** the still render: shown until the model loads, and whenever it can't. The model starts in the pose of board-34.webp */
   poster: { src: string; width: number; height: number; alt: string };
 }
 
@@ -30,17 +30,18 @@ export function BoardViewer({ model, label, poster }: BoardViewerProps) {
   useEffect(() => {
     const el = stage.current;
     if (!el || !webgl()) return;
-    let gone = false;
+    let gone = false, leave: (() => void) | undefined;
     setStatus('loading the model…');
     import('./board-scene.ts')
       .then(({ showBoard }) => showBoard(el, { model, label, describedBy: statusId }))
       .then((view) => {
-        if (gone) return;
+        if (gone) return view.destroy();
+        leave = view.destroy;
         setStatus('drag to turn · ctrl + scroll or pinch to zoom · arrow keys when focused');
         setReset(() => view.reset);
       })
       .catch(() => { if (!gone) setStatus(failed); });
-    return () => { gone = true; };
+    return () => { gone = true; leave?.(); };
   }, [model, label]);
 
   return (
