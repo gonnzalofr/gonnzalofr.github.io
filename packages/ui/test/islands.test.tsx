@@ -524,12 +524,15 @@ describe('the 3D board', () => {
     expect(pad.material).toBe(other.material);
   });
 
-  test('leaves the Bluetooth module as it was modeled: a blue board with gold edges on the black one', () => {
-    const carrier = part('mat_1', 0.07, 0.05, 0.0015), blue = part('SJR_BTM525_Mask', 0.018, 0.013, 0.0008), gold = part('SJR_BTM525_Gold', 0.018, 0.013, 0.00003);
-    const modeled = [blue.material, gold.material];
-    materials(new THREE.Group().add(carrier, blue, gold));
-    expect([blue.material === modeled[0], gold.material === modeled[1]]).toEqual([true, true]);
-    expect(carrier.material.color.getHexString()).toBe('111111');
+  test('leaves the Bluetooth module as it was modeled: gold edges, and a mask in the same black as the board under it', () => {
+    const carrier = part('mat_1', 0.07, 0.05, 0.0015), mask = part('SJR_BTM525_Mask', 0.018, 0.013, 0.0008), gold = part('SJR_BTM525_Gold', 0.018, 0.013, 0.00003);
+    mask.material.setValues({ color: 0x111111, metalness: 0, roughness: 0.8 });   // Mask in apps/web/tools/sjr-btm525.py
+    const modeled = [mask.material, gold.material];
+    materials(new THREE.Group().add(carrier, mask, gold));
+    expect([mask.material === modeled[0], gold.material === modeled[1]]).toEqual([true, true]);
+    const { color, metalness, roughness } = mask.material;
+    expect(carrier.material.color.getHexString()).toBe(color.getHexString());
+    expect(carrier.material).toMatchObject({ metalness, roughness });
   });
 
   test('starts from where the still render was taken', () => {

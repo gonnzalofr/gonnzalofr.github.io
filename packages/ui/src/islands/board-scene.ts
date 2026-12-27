@@ -26,7 +26,8 @@ const finishes: Readonly<Record<string, Finish>> = {
   mat_24: gold, mat_27: gold, mat_30: gold,             // the crystal's rim, the USB and card contacts, the header's pins
 };
 
-/** The Bluetooth module's materials: its blue mask, gold pads, chips and crystal have their finishes in the model. */
+/** The Bluetooth module's materials: its mask, in the board's own matte black, its gold pads, chips and crystal have their
+ *  finishes in the model. */
 const modeled = /^SJR_BTM525_/;
 
 /** Gives every part of the export what it is made of: a matte-black mask, bright metal on pads, pins and shells, plastic

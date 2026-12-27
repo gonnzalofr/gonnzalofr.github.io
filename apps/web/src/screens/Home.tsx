@@ -86,15 +86,15 @@ function Home({ ribbon, sculpture }: { ribbon?: ReactNode; sculpture?: ReactNode
                   src: 'assets/pcb/board-34.webp',
                   width: 1500,
                   height: 900,
-                  alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB with its blue Bluetooth module.',
+                  alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB with its Bluetooth module in the same black.',
                   label: 'Rev 3 · 3/4 CAD render',
                   spec: '70.9 × 50.4 mm · 579 parts',
                 },
                 {
                   src: 'assets/pcb/board-top.webp',
-                  width: 1500,
-                  height: 900,
-                  alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB, its blue Bluetooth module at the top left.',
+                  width: 1380,
+                  height: 1020,
+                  alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB, its Bluetooth module in the same black at the top left.',
                   label: 'Top orthographic',
                   spec: 'matte black · design only',
                 },
@@ -103,7 +103,7 @@ function Home({ ribbon, sculpture }: { ribbon?: ReactNode; sculpture?: ReactNode
           }
         >
           <SpecStrip items={[
-            { label: 'Architecture', value: 'ESP32-S3R8 · Bluetooth / underside microSD → MUX → I²S DAC → 3.5 mm out' },
+            { label: 'Architecture', value: 'Bluetooth (SJR-BTM525) / underside microSD (ESP32-S3R8) → 74LVC157 MUX → I²S DAC → 3.5 mm out' },
             { label: 'Scope completed', value: 'Schematic, battery power path & 3 layout revisions (May – Oct 2026)' },
             { label: 'Candid status', value: 'Design study · never manufactured or bench-tested; firmware skeleton only' },
           ]} />

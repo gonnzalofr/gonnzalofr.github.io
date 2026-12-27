@@ -5,31 +5,39 @@ import type { BoardViewerProps } from '@portfolio/ui/islands/board-viewer';
 
 export function AudioPath() {
   return (
-    <Figure placement="bleed" caption="Audio path: Bluetooth or microSD, selected by a MUX, into an I2S DAC.">
-      <Diagram viewBox="0 0 800 130" fit="start" overflow="visible" title="Audio path block diagram: a Bluetooth source and a microSD source, both under the ESP32-S3R8 (MCU), feed a MUX, which feeds an I2S DAC, which feeds the output.">
+    <Figure placement="bleed" caption="Audio path: the SJR-BTM525 module brings Bluetooth audio and the ESP32-S3R8 reads the microSD card; a 74LVC157 multiplexer passes one of them to the I2S DAC.">
+      <Diagram viewBox="0 0 800 150" fit="start" overflow="visible" title="Audio path block diagram: the SJR-BTM525 module (QCC5125), for Bluetooth audio, and the ESP32-S3R8 (MCU), for the microSD card, each send I2S to a 74LVC157 multiplexer. A dashed select line from the ESP32-S3R8 sets which of the two it passes to an I2S DAC, which feeds the 3.5 mm output.">
         <defs>
           <ArrowMarker />
         </defs>
-        {/* bracket over the two sources: y=22, x 0–140, 6px end ticks down */}
-        <path className="crisp" d="M0 28 V22 H140 V28" />
-        <text x="0" y="14">ESP32-S3R8 (MCU)</text>
-        {/* boxes */}
-        <rect className="crisp" x="0" y="32" width="140" height="36" />
-        <rect className="crisp" x="0" y="82" width="140" height="36" />
-        <rect className="crisp" x="240" y="57" width="90" height="36" />
-        <rect className="crisp" x="400" y="57" width="110" height="36" />
-        <rect className="crisp" x="580" y="57" width="70" height="36" />
-        <text className="t-ink" x="70" y="55" textAnchor="middle">Bluetooth</text>
-        <text className="t-ink" x="70" y="105" textAnchor="middle">microSD</text>
-        <text className="t-ink" x="285" y="80" textAnchor="middle">MUX</text>
-        <text className="t-ink" x="455" y="80" textAnchor="middle">I2S DAC</text>
-        <text className="t-ink" x="615" y="80" textAnchor="middle">out</text>
-        {/* sources converge on the MUX */}
-        <line className="geo" x1="140" y1="50" x2="240" y2="75" markerEnd="url(#arr)" />
-        <line className="geo" x1="140" y1="100" x2="240" y2="75" markerEnd="url(#arr)" />
-        {/* MUX → DAC → out */}
-        <line className="crisp" x1="330" y1="75" x2="400" y2="75" markerEnd="url(#arr)" />
-        <line className="crisp" x1="510" y1="75" x2="580" y2="75" markerEnd="url(#arr)" />
+        {/* two sources on the left, 180 × 52 each; the chain they share runs along y=75, midway between them */}
+        <g className="crisp">
+          <rect x="1" y="1" width="180" height="52" />
+          <rect x="1" y="97" width="180" height="52" />
+          <rect x="281" y="49" width="100" height="52" />
+          <rect x="431" y="49" width="100" height="52" />
+          <rect x="581" y="49" width="100" height="52" />
+        </g>
+        <text className="t-ink" x="91" y="23" textAnchor="middle">SJR-BTM525 (QCC5125)</text>
+        <text x="91" y="40" textAnchor="middle">Bluetooth audio</text>
+        <text className="t-ink" x="91" y="119" textAnchor="middle">ESP32-S3R8 (MCU)</text>
+        <text x="91" y="136" textAnchor="middle">microSD audio</text>
+        <text className="t-ink" x="331" y="71" textAnchor="middle">MUX</text>
+        <text x="331" y="88" textAnchor="middle">74LVC157</text>
+        <text className="t-ink" x="481" y="80" textAnchor="middle">I2S DAC</text>
+        <text className="t-ink" x="631" y="71" textAnchor="middle">out</text>
+        <text x="631" y="88" textAnchor="middle">3.5 mm</text>
+        {/* I2S from each source to an input of its own; the select line, dashed, comes up from below */}
+        <g className="crisp">
+          <path d="M181 27 H231 V63 H281" markerEnd="url(#arr)" />
+          <path d="M181 111 H231 V87 H281" markerEnd="url(#arr)" />
+          <path d="M181 137 H331 V101" strokeDasharray="4 3" markerEnd="url(#arr)" />
+          <path d="M381 75 H431" markerEnd="url(#arr)" />
+          <path d="M531 75 H581" markerEnd="url(#arr)" />
+        </g>
+        <text x="206" y="20" textAnchor="middle">I2S</text>
+        <text x="206" y="104" textAnchor="middle">I2S</text>
+        <text x="281" y="130" textAnchor="middle">select</text>
       </Diagram>
     </Figure>
   );
@@ -64,7 +72,7 @@ export function StackUp() {
 /** The still render both of the board's islands start from, and what a reader without JavaScript keeps. */
 const poster = {
   src: '../assets/pcb/board-34.webp', width: 1500, height: 900,
-  alt: 'The current HiFi player board rendered in 3D, seen from above at an angle: a matte-black board with a blue Bluetooth module in its far left corner, the ESP32 and the other packages, four electrolytic capacitors in the middle, four buttons and the USB-C connector along the front edge, and a 7-pin header and the 3.5 mm jack at the back.',
+  alt: 'The current HiFi player board rendered in 3D, seen from above at an angle: a matte-black board with a Bluetooth module in the same black, edged with gold pads, in its far left corner, the ESP32 and the other packages, four electrolytic capacitors in the middle, four buttons and the USB-C connector along the front edge, and a 7-pin header and the 3.5 mm jack at the back.',
 };
 
 /** The board as a 3D model: the BoardViewer island's props, which the route passes it. */
@@ -85,7 +93,7 @@ export function BoardFigure({ children }: { children: ReactNode }) {
       placement="bleed"
       id="fig-board"
       variant="board"
-      caption="The current layout in matte black, as designed; the board was never made. The STEP export from EasyEDA Pro, converted to glTF with every component body kept; the SJR-BTM525 Bluetooth module, which the export leaves out, is modeled from the vendor’s photo and pad drawing. The model loads when the figure comes into view."
+      caption="The current layout in matte black, as designed; the board was never made. The STEP export from EasyEDA Pro, converted to glTF with every component body kept; the SJR-BTM525 Bluetooth module, which the export leaves out, is modeled from the vendor’s photo and pad drawing, in the board’s matte black. The model loads when the figure comes into view."
     >
       {children}
     </Figure>
