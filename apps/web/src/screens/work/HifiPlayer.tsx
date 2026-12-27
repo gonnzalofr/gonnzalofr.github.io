@@ -1,6 +1,7 @@
 // Case Study 03 — Battery-powered HiFi player: Stark Gallery White opening -> horizon-framed obsidian stage
 // hosting the 579-part interactive PcbSculpture -> equal 3:2 gallery print mats (#F5F5F5) with matte-black CAD
-// renders, fixed audio-chain figure (ESP32-S3R8 MCU), Three.js BoardViewer, Rev 1-3 cards, and candid ledger.
+// renders, audio-chain figure (SJR-BTM525 and ESP32-S3R8 into one MUX), Three.js BoardViewer, Rev 1-3 cards, and
+// candid ledger.
 import type { ReactNode } from 'react';
 import {
   Checklist, DepthBanner, Figure, H2, Nb, Page, PrintPair, Prose, ProseBlock, PullQuote, RevisionGrid, StageBand, usePublished,
@@ -41,22 +42,22 @@ function HifiPlayer({ sculpture, board }: { sculpture?: ReactNode; board?: React
               src: '../assets/pcb/board-34.webp',
               width: 1500,
               height: 900,
-              alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB showing the blue SJR-BTM525 Bluetooth module, the ESP32-S3R8, four electrolytic capacitors, USB-C connector, 3.5 mm jack, tactile switches, and 7-pin header.',
+              alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB showing the SJR-BTM525 Bluetooth module in the same black with gold edge pads, the ESP32-S3R8, four electrolytic capacitors, USB-C connector, 3.5 mm jack, tactile switches, and 7-pin header.',
               label: 'Rev 3 · 3/4 studio CAD render',
               spec: '70.9 × 50.4 × 8.5 mm',
             },
             {
               src: '../assets/pcb/board-top.webp',
-              width: 1500,
-              height: 900,
-              alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB showing the blue SJR-BTM525 Bluetooth module at the top left and component zoning across wireless, MCU, power filtering, and DAC sections.',
+              width: 1380,
+              height: 1020,
+              alt: 'Top orthographic studio CAD render of the Revision 3 matte-black four-layer HiFi player PCB showing the SJR-BTM525 Bluetooth module in the same black at the top left and component zoning across wireless, MCU, power filtering, and DAC sections.',
               label: 'Top orthographic',
               spec: 'matte black · 4-layer',
             },
           ]} />
 
           <H2 id="sources">Two sources, one DAC</H2>
-          <Prose>Audio enters from either Bluetooth or an underside microSD card slot under the ESP32-S3R8. Either source routes through a MUX into an I2S DAC and 3.5&nbsp;mm output stage (Fig.&nbsp;2). The board is four layers (Fig.&nbsp;3), with a USB-C and JST battery power path designed so the player could leave the bench.</Prose>
+          <Prose>Audio enters from one of two sources, each with an I2S output of its own: Bluetooth through the SJR-BTM525 module, which is built on Qualcomm’s QCC5125, or a microSD card in the slot on the underside, read by the ESP32-S3R8. Both feed a 74LVC157 hardware multiplexer, and the ESP32-S3R8 selects which one reaches the I2S DAC and the 3.5&nbsp;mm output stage (Fig.&nbsp;2). The board is four layers (Fig.&nbsp;3), with a USB-C and JST battery power path designed so the player could leave the bench.</Prose>
 
           <AudioPath />
           <StackUp />

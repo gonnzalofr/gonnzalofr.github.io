@@ -1,6 +1,7 @@
 # The SJR-BTM525 Bluetooth module of the HiFi board, modeled in Blender and set on its footprint: the STEP export from
 # EasyEDA Pro has the footprint's silkscreen, and no body to go on it. Everything here is measured from the vendor's photo
-# and pad drawing (electropeak.com/sjr-btm525-qcc5125-qualcomm-bluetooth-audio-module). README has the whole recipe.
+# and pad drawing (electropeak.com/sjr-btm525-qcc5125-qualcomm-bluetooth-audio-module), except the color of its mask: the
+# vendor's is blue, and this one is the matte black of the board it sits on. README has the whole recipe.
 #
 #   blender -b --factory-startup -P tools/sjr-btm525.py -- module-raw.glb
 #
@@ -24,10 +25,11 @@ TAB, CUT = 5.0, 0.1                      # the short sides are cut back a little
 # lower left, so the module lies a quarter turn counterclockwise from the photo.
 MOUNT = Matrix.Translation((10.414, 36.196, 1.56)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')
 
-# color (sRGB 0-255), metalness, roughness
+# color (sRGB 0-255), metalness, roughness. The mask and the silkscreen have the finishes of the main board's own: mat_1
+# and mat_2 in packages/ui/src/islands/board-scene.ts
 FINISH = {
-    'Mask': ((4, 50, 100), 0, 0.55), 'Clearance': ((3, 25, 54), 0, 0.55), 'Laminate': ((176, 160, 104), 0, 0.7),
-    'Gold': ((240, 203, 144), 1, 0.3), 'Silkscreen': ((226, 232, 238), 0, 0.7), 'Tin': ((226, 225, 221), 0.9, 0.32),
+    'Mask': ((17, 17, 17), 0, 0.8), 'Clearance': ((11, 11, 11), 0, 0.8), 'Laminate': ((176, 160, 104), 0, 0.7),
+    'Gold': ((240, 203, 144), 1, 0.3), 'Silkscreen': ((255, 255, 255), 0, 0.8), 'Tin': ((226, 225, 221), 0.9, 0.32),
     'Package': ((36, 36, 39), 0, 0.55), 'Mark': ((166, 155, 128), 0, 0.7), 'Etch': ((148, 147, 150), 0, 0.7), 'Dimple': ((22, 22, 24), 0, 0.6),
     'Lid': ((176, 171, 165), 1, 0.4), 'Rim': ((250, 205, 128), 1, 0.28), 'Engraving': ((52, 48, 46), 0, 0.7),
     'Ivory': ((226, 220, 202), 0, 0.5), 'Tint': ((186, 170, 134), 0, 0.5), 'Ferrite': ((56, 46, 42), 0, 0.6),
