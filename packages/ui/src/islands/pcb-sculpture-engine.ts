@@ -1,7 +1,7 @@
-// The board as a sculpture on a 2D canvas: its 551 bodies (pcb-data.ts) lifted off the board along one axis, drawn as
+// The board as a sculpture on a 2D canvas: its 579 bodies (pcb-data.ts) lifted off the board along one axis, drawn as
 // wire, as a solid matte-black board, or as both with a section plane sweeping between them.
 //
-// Drawing 551 outlines is the expensive part, and only the explode slider and the reader's hand change them. So each
+// Drawing 579 outlines is the expensive part, and only the explode slider and the reader's hand change them. So each
 // way of drawing is painted once into a layer of its own, and an ambient frame only moves the section plane across
 // the finished layers and leans the canvas in CSS: the board breathes without a single path being drawn again.
 import { fade, mix, motion, readCanvasPalette, type CanvasPalette } from './canvas-tokens.ts';

@@ -64,7 +64,7 @@ export function StackUp() {
 /** The still render both of the board's islands start from, and what a reader without JavaScript keeps. */
 const poster = {
   src: '../assets/pcb/board-34.webp', width: 1500, height: 900,
-  alt: 'The current HiFi player board rendered in 3D, seen from above at an angle: a matte-black board with the ESP32 and the other packages, four electrolytic capacitors in the middle, four buttons and the USB-C connector along the front edge, and a 7-pin header and the 3.5 mm jack at the back.',
+  alt: 'The current HiFi player board rendered in 3D, seen from above at an angle: a matte-black board with a blue Bluetooth module in its far left corner, the ESP32 and the other packages, four electrolytic capacitors in the middle, four buttons and the USB-C connector along the front edge, and a 7-pin header and the 3.5 mm jack at the back.',
 };
 
 /** The board as a 3D model: the BoardViewer island's props, which the route passes it. */
@@ -85,7 +85,7 @@ export function BoardFigure({ children }: { children: ReactNode }) {
       placement="bleed"
       id="fig-board"
       variant="board"
-      caption="The current layout in matte black, as designed; the board was never made. The STEP export from EasyEDA Pro, converted to glTF with every component body kept. The model loads when the figure comes into view."
+      caption="The current layout in matte black, as designed; the board was never made. The STEP export from EasyEDA Pro, converted to glTF with every component body kept; the SJR-BTM525 Bluetooth module, which the export leaves out, is modeled from the vendor’s photo and pad drawing. The model loads when the figure comes into view."
     >
       {children}
     </Figure>

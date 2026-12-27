@@ -1,4 +1,4 @@
-// The HiFi board as a floating drawing: 551 bodies, pulled apart by a slider, as wire, as a solid board, or as both
+// The HiFi board as a floating drawing: 579 bodies, pulled apart by a slider, as wire, as a solid board, or as both
 // with a section plane between them. An island: the server renders the matte-black still, which is all a reader without
 // JavaScript needs, and the drawing and its geometry (pcb-sculpture-engine.ts, pcb-data.ts) are fetched only once the
 // page hydrates it. The ambient motion can be paused, and never starts under prefers-reduced-motion or ?still.
@@ -25,7 +25,7 @@ const steps: Record<string, readonly [x: number, y: number]> = { ArrowLeft: [-3.
 
 export function PcbSculpture({
   poster, explode = 26, mode = 'split', eager = false, id = 'pcb',
-  label = 'The HiFi player board drawn as 551 separate parts, lifted off a matte-black four-layer board. Drag it, or use the arrow keys, to tilt it.',
+  label = 'The HiFi player board drawn as 579 separate parts, lifted off a matte-black four-layer board. Drag it, or use the arrow keys, to tilt it.',
 }: PcbSculptureProps) {
   const canvas = useRef<HTMLCanvasElement>(null), drawing = useRef<Sculpture | null>(null);
   const [look, setLook] = useState<Look>({ mode, explode: explode / 100 });
@@ -72,7 +72,7 @@ export function PcbSculpture({
       </div>
       <fieldset className="lab__strip lab__ctl" disabled={!live}>
         <legend className="vh">The board drawing</legend>
-        <span>{live ? '551 parts · drag to tilt' : status === 'failed' ? 'still render · the drawing could not be loaded' : 'still render · taking it apart needs JavaScript'}</span>
+        <span>{live ? '579 parts · drag to tilt' : status === 'failed' ? 'still render · the drawing could not be loaded' : 'still render · taking it apart needs JavaScript'}</span>
         <label className="lab__range">explode<input id={`${id}-explode`} type="range" min="0" max="100" value={percent} aria-valuetext={`${percent} percent`} onChange={(e) => { const v = Number(e.currentTarget.value) / 100; setLook((l) => ({ ...l, explode: v })); }} /><b className="pcb__percent">{percent}%</b></label>
         <span className="lab__seg" role="group" aria-label="Drawn as">
           {modes.map((m) => <button key={m} type="button" aria-pressed={look.mode === m} onClick={() => setLook((l) => ({ ...l, mode: m }))}>{m}</button>)}

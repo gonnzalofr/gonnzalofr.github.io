@@ -1,6 +1,7 @@
 // The 3D board's scene, imported by BoardViewer only once the figure is near and WebGL works: the rest of the site
 // ships none of three.js. The model is the layout exported from EasyEDA Pro as STEP, converted to glTF (cascadio) and
-// compressed without loss (gltfpack, meshopt). The camera moves only while the reader drags it, or presses a key.
+// compressed without loss (gltfpack, meshopt), with the Bluetooth module, which the export has no body for, modeled in
+// Blender and joined to it (tools/sjr-btm525.py). The camera moves only while the reader drags it, or presses a key.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -25,12 +26,17 @@ const finishes: Readonly<Record<string, Finish>> = {
   mat_24: gold, mat_27: gold, mat_30: gold,             // the crystal's rim, the USB and card contacts, the header's pins
 };
 
-/** Gives every part what it is made of: a matte-black mask, bright metal on pads, pins and shells, plastic elsewhere. */
+/** The Bluetooth module's materials: its blue mask, gold pads, chips and crystal have their finishes in the model. */
+const modeled = /^SJR_BTM525_/;
+
+/** Gives every part of the export what it is made of: a matte-black mask, bright metal on pads, pins and shells, plastic
+ *  elsewhere. The module on it is left as it was modeled. */
 export function finish(root: THREE.Object3D) {
   const done = new Map<string, THREE.MeshStandardMaterial>(), size = new THREE.Vector3();
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
     const was = o.material as THREE.MeshStandardMaterial;
+    if (modeled.test(was.name)) return;
     // two of the capacitors are the silkscreen's white: tell their cans by how far they stand off the board
     const can = was.name === 'mat_2' && new THREE.Box3().setFromObject(o).getSize(size).z > 0.004 && size.x < 0.01;
     const key = can ? 'can' : was.name;

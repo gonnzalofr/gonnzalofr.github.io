@@ -96,7 +96,7 @@ describe('PcbSculpture', () => {
 
   test('is the still render, with the drawing and its pause button hidden', () => {
     expect(out).toContain('<img class="pcb__poster" src="b.webp" width="1500" height="900" loading="lazy" decoding="async" alt="A board, rendered."/>');
-    expect(out).toMatch(/<canvas class="pcb__canvas" role="img" aria-label="[^"]*551 separate parts[^"]*" tabindex="-1" hidden=""><\/canvas>/);
+    expect(out).toMatch(/<canvas class="pcb__canvas" role="img" aria-label="[^"]*579 separate parts[^"]*" tabindex="-1" hidden=""><\/canvas>/);
     expect(out).toContain('<span>still render · taking it apart needs JavaScript</span>');
     expect(out).toContain('<button class="lab__do" type="button" hidden="">pause</button>');
   });
@@ -382,8 +382,8 @@ describe.each(Object.entries(drawings))('%s on its canvas', (_, make) => {
 });
 
 describe('the board drawing', () => {
-  test('is the whole layout: 551 parts, back to front, the board first', () => {
-    expect(parts).toHaveLength(551);
+  test('is the whole layout: 579 parts, back to front, the board first', () => {
+    expect(parts).toHaveLength(579);
     expect(parts[0]!.slice(0, 3)).toEqual([0, 0, 1.54]);
     expect(parts.filter(([, material]) => material === 0)).toHaveLength(1);
     const drawn = parts.filter(([, , , , , edges, body]) => edges || body), hidden = parts.filter((part) => !drawn.includes(part));
@@ -392,6 +392,18 @@ describe('the board drawing', () => {
       expect(edges + body).toMatch(/^m-?\d/);
     }
     expect(hidden.map(([, material]) => material)).toEqual([1, 1, 1, 1, 1, 1]);   // pads out of sight under a package
+  });
+
+  test('has the Bluetooth module on its footprint: a board of its own, and 27 parts on it', () => {
+    const at = parts.findIndex(([, material, , x, y]) => material === 2 && x === -226.4 && y === -180.8);
+    const [own, pads, print, ...on] = parts.slice(at, at + 28);
+    expect(on).toHaveLength(25);
+    for (const flat of [pads!, print!]) expect(flat.slice(0, 2)).toEqual([own![0], 1]);   // these stay on it as it lifts
+    for (const [lift, , height, x, y] of on) {                                           // and the rest rise off it in turn
+      expect(lift).toBeGreaterThan(own![0]);
+      expect(height).toBeGreaterThan(own![2]);
+      expect([Math.abs(x - own![3]) < 130, Math.abs(y - own![4]) < 80]).toEqual([true, true]);
+    }
   });
 
   test.each(Object.entries(grounds))('is matte black on %s, with pads and metal that stand out from it', (_, tokens) => {
@@ -510,6 +522,14 @@ describe('the 3D board', () => {
     expect(plastic.material).toMatchObject({ metalness: 0, roughness: 0.55 });
     expect(plastic.material.color.getHexString()).toBe('0000ff');
     expect(pad.material).toBe(other.material);
+  });
+
+  test('leaves the Bluetooth module as it was modeled: a blue board with gold edges on the black one', () => {
+    const carrier = part('mat_1', 0.07, 0.05, 0.0015), blue = part('SJR_BTM525_Mask', 0.018, 0.013, 0.0008), gold = part('SJR_BTM525_Gold', 0.018, 0.013, 0.00003);
+    const modeled = [blue.material, gold.material];
+    materials(new THREE.Group().add(carrier, blue, gold));
+    expect([blue.material === modeled[0], gold.material === modeled[1]]).toEqual([true, true]);
+    expect(carrier.material.color.getHexString()).toBe('111111');
   });
 
   test('starts from where the still render was taken', () => {
