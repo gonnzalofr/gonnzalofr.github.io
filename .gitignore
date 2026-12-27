@@ -6,3 +6,9 @@ dist/
 .design/
 .turbo/
 .golden/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.secrets
