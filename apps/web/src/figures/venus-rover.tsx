@@ -10,7 +10,7 @@ export function Autopilot() {
           <ArrowMarker />
         </defs>
         <rect className="geo s-ramp" x="16" y="40" width="768" height="168" strokeDasharray="5 4" />
-        <text className="t-ramp" x="28" y="58">boundary evade — checked at the top of every tick</text>
+        <text className="t-ramp" x="28" y="55">boundary evade — checked at the top of every tick</text>
         <g className="geo">
           <circle cx="100" cy="120" r="44" />
           <circle cx="300" cy="120" r="44" />
@@ -117,42 +117,42 @@ export function Architecture() {
           <ArrowMarker id="arr-arch" reversible />
         </defs>
         <g className="crisp">
-          <rect x="16" y="36" width="272" height="200" />
-          <rect x="104" y="76" width="96" height="32" />
-          <rect x="26" y="160" width="164" height="48" />
-          <rect x="198" y="160" width="80" height="48" />
-          <rect x="512" y="36" width="272" height="200" />
-          <rect x="600" y="76" width="96" height="32" />
-          <rect x="522" y="160" width="164" height="48" />
-          <rect x="694" y="160" width="80" height="48" />
-          <rect x="328" y="112" width="144" height="48" />
-          <rect x="320" y="232" width="160" height="48" />
+          <rect x="2" y="36" width="296" height="200" />
+          <rect x="102" y="76" width="96" height="32" />
+          <rect x="14" y="160" width="176" height="48" />
+          <rect x="202" y="160" width="84" height="48" />
+          <rect x="502" y="36" width="296" height="200" />
+          <rect x="602" y="76" width="96" height="32" />
+          <rect x="514" y="160" width="176" height="48" />
+          <rect x="702" y="160" width="84" height="48" />
+          <rect x="336" y="112" width="128" height="48" />
+          <rect x="312" y="232" width="176" height="48" />
         </g>
-        <text x="28" y="58">Robot 1</text>
-        <text className="t-ink" x="152" y="96" textAnchor="middle">algorithms</text>
-        <text className="t-ink" x="108" y="180" textAnchor="middle">electronic circuits</text>
-        <text className="t-ink" x="108" y="197" textAnchor="middle">and interfaces</text>
-        <text className="t-ink" x="238" y="180" textAnchor="middle">embedded</text>
-        <text className="t-ink" x="238" y="197" textAnchor="middle">software</text>
-        <text x="524" y="58">Robot 2</text>
-        <text className="t-ink" x="648" y="96" textAnchor="middle">algorithms</text>
-        <text className="t-ink" x="604" y="180" textAnchor="middle">electronic circuits</text>
-        <text className="t-ink" x="604" y="197" textAnchor="middle">and interfaces</text>
-        <text className="t-ink" x="734" y="180" textAnchor="middle">embedded</text>
-        <text className="t-ink" x="734" y="197" textAnchor="middle">software</text>
+        <text x="14" y="58">Robot 1</text>
+        <text className="t-ink" x="150" y="96" textAnchor="middle">algorithms</text>
+        <text className="t-ink" x="102" y="180" textAnchor="middle">electronic circuits</text>
+        <text className="t-ink" x="102" y="197" textAnchor="middle">and interfaces</text>
+        <text className="t-ink" x="244" y="180" textAnchor="middle">embedded</text>
+        <text className="t-ink" x="244" y="197" textAnchor="middle">software</text>
+        <text x="514" y="58">Robot 2</text>
+        <text className="t-ink" x="650" y="96" textAnchor="middle">algorithms</text>
+        <text className="t-ink" x="602" y="180" textAnchor="middle">electronic circuits</text>
+        <text className="t-ink" x="602" y="197" textAnchor="middle">and interfaces</text>
+        <text className="t-ink" x="744" y="180" textAnchor="middle">embedded</text>
+        <text className="t-ink" x="744" y="197" textAnchor="middle">software</text>
         <text className="t-ink" x="400" y="132" textAnchor="middle">communication</text>
         <text className="t-ink" x="400" y="149" textAnchor="middle">and networking</text>
         <text className="t-ink" x="400" y="252" textAnchor="middle">computer software</text>
         <text className="t-ink" x="400" y="269" textAnchor="middle">and user interface</text>
         <g className="geo">
-          <line x1="120" y1="160" x2="140" y2="108" markerEnd="url(#arr-arch)" />
-          <line x1="226" y1="160" x2="164" y2="108" markerEnd="url(#arr-arch)" />
-          <line x1="616" y1="160" x2="636" y2="108" markerEnd="url(#arr-arch)" />
-          <line x1="722" y1="160" x2="660" y2="108" markerEnd="url(#arr-arch)" />
+          <line x1="114" y1="160" x2="138" y2="108" markerEnd="url(#arr-arch)" />
+          <line x1="232" y1="160" x2="162" y2="108" markerEnd="url(#arr-arch)" />
+          <line x1="614" y1="160" x2="638" y2="108" markerEnd="url(#arr-arch)" />
+          <line x1="732" y1="160" x2="662" y2="108" markerEnd="url(#arr-arch)" />
         </g>
         <g className="crisp">
-          <line x1="288" y1="136" x2="328" y2="136" markerStart="url(#arr-arch)" markerEnd="url(#arr-arch)" />
-          <line x1="472" y1="136" x2="512" y2="136" markerStart="url(#arr-arch)" markerEnd="url(#arr-arch)" />
+          <line x1="298" y1="136" x2="336" y2="136" markerStart="url(#arr-arch)" markerEnd="url(#arr-arch)" />
+          <line x1="464" y1="136" x2="502" y2="136" markerStart="url(#arr-arch)" markerEnd="url(#arr-arch)" />
           <line x1="400" y1="160" x2="400" y2="232" markerEnd="url(#arr-arch)" />
         </g>
       </Diagram>
@@ -201,60 +201,59 @@ export function Blocks() {
           <ArrowMarker id="arr-blk" reversible />
         </defs>
         <g className="crisp s-axis" strokeDasharray="5 4">
-          <rect x="16" y="24" width="234" height="276" />
-          <rect x="266" y="24" width="236" height="276" />
-          <rect x="522" y="24" width="262" height="276" />
+          <rect x="2" y="24" width="248" height="276" />
+          <rect x="270" y="24" width="240" height="276" />
+          <rect x="530" y="24" width="268" height="276" />
         </g>
-        <text x="28" y="42">sensing</text>
-        <text x="278" y="42">robot control</text>
-        <text x="534" y="42">communication and base station</text>
+        <text x="14" y="43">sensing</text>
+        <text x="282" y="43">robot control</text>
+        <text x="542" y="43">communication and base station</text>
         <g className="crisp">
-          <rect x="28" y="56" width="210" height="52" />
-          <rect x="28" y="116" width="210" height="52" />
-          <rect x="28" y="176" width="210" height="52" />
-          <rect x="28" y="236" width="210" height="52" />
-          <rect x="278" y="56" width="212" height="44" />
-          <rect x="278" y="134" width="212" height="44" />
-          <rect x="278" y="234" width="212" height="44" />
-          <rect x="534" y="56" width="238" height="34" />
-          <rect x="534" y="104" width="238" height="34" />
-          <rect x="534" y="152" width="238" height="34" />
-          <rect x="534" y="200" width="238" height="34" />
-          <rect x="534" y="248" width="238" height="34" />
+          <rect x="14" y="56" width="224" height="52" />
+          <rect x="14" y="116" width="224" height="52" />
+          <rect x="14" y="176" width="224" height="52" />
+          <rect x="14" y="236" width="224" height="52" />
+          <rect x="282" y="56" width="216" height="52" />
+          <rect x="282" y="134" width="216" height="52" />
+          <rect x="282" y="236" width="216" height="52" />
+          <rect x="542" y="56" width="244" height="34" />
+          <rect x="542" y="104" width="244" height="34" />
+          <rect x="542" y="152" width="244" height="34" />
+          <rect x="542" y="200" width="244" height="34" />
+          <rect x="542" y="248" width="244" height="34" />
         </g>
-        <text className="t-ink" x="133" y="77" textAnchor="middle">TCRT5000 ×2</text>
-        <text x="133" y="94" textAnchor="middle">digital GPIO</text>
-        <text className="t-ink" x="133" y="132" textAnchor="middle">NTC 10 kΩ</text>
-        <text x="133" y="147" textAnchor="middle">ADC A5 via</text>
-        <text x="133" y="162" textAnchor="middle">unity-gain buffer</text>
-        <text className="t-ink" x="133" y="197" textAnchor="middle">TCS3200</text>
-        <text x="133" y="214" textAnchor="middle">frequency output on GPIO</text>
-        <text className="t-ink" x="133" y="257" textAnchor="middle">VL53L0X ×3</text>
-        <text x="133" y="274" textAnchor="middle">I²C, XSHUT on AR4/AR5</text>
-        <text className="t-ink" x="384" y="74" textAnchor="middle">sensor interface</text>
-        <text x="384" y="91" textAnchor="middle">(GPIO / I²C / ADC)</text>
-        <text className="t-ink" x="384" y="152" textAnchor="middle">sensor processing +</text>
-        <text className="t-ink" x="384" y="169" textAnchor="middle">navigation state machine</text>
-        <text className="t-ink" x="384" y="260" textAnchor="middle">stepper motors</text>
-        <text className="t-ink" x="653" y="77" textAnchor="middle">UART (4-byte length + JSON)</text>
-        <text className="t-ink" x="653" y="125" textAnchor="middle">ESP32-C3 connectivity board</text>
-        <text className="t-ink" x="653" y="173" textAnchor="middle">Wi-Fi / MQTT</text>
-        <text className="t-ink" x="653" y="221" textAnchor="middle">MQTT broker</text>
-        <text className="t-ink" x="653" y="269" textAnchor="middle">base station (Python map)</text>
+        <text className="t-ink" x="126" y="78" textAnchor="middle">TCRT5000 ×2</text>
+        <text x="126" y="95" textAnchor="middle">digital GPIO</text>
+        <text className="t-ink" x="126" y="138" textAnchor="middle">NTC 10 kΩ</text>
+        <text x="126" y="155" textAnchor="middle">ADC A5, unity-gain buffer</text>
+        <text className="t-ink" x="126" y="198" textAnchor="middle">TCS3200</text>
+        <text x="126" y="215" textAnchor="middle">frequency output on GPIO</text>
+        <text className="t-ink" x="126" y="258" textAnchor="middle">VL53L0X ×3</text>
+        <text x="126" y="275" textAnchor="middle">I²C, XSHUT on AR4/AR5</text>
+        <text className="t-ink" x="390" y="78" textAnchor="middle">sensor interface</text>
+        <text x="390" y="95" textAnchor="middle">(GPIO / I²C / ADC)</text>
+        <text className="t-ink" x="390" y="156" textAnchor="middle">sensor processing +</text>
+        <text className="t-ink" x="390" y="173" textAnchor="middle">navigation state machine</text>
+        <text className="t-ink" x="390" y="267" textAnchor="middle">stepper motors</text>
+        <text className="t-ink" x="664" y="78" textAnchor="middle">UART (4-byte length + JSON)</text>
+        <text className="t-ink" x="664" y="126" textAnchor="middle">ESP32-C3 connectivity board</text>
+        <text className="t-ink" x="664" y="174" textAnchor="middle">Wi-Fi / MQTT</text>
+        <text className="t-ink" x="664" y="222" textAnchor="middle">MQTT broker</text>
+        <text className="t-ink" x="664" y="270" textAnchor="middle">base station (Python map)</text>
         <g className="crisp">
-          <line x1="238" y1="82" x2="258" y2="82" />
-          <line x1="238" y1="142" x2="258" y2="142" />
-          <line x1="238" y1="202" x2="258" y2="202" />
-          <line x1="238" y1="262" x2="258" y2="262" />
-          <line x1="258" y1="82" x2="258" y2="262" />
-          <line x1="258" y1="82" x2="278" y2="82" markerEnd="url(#arr-blk)" />
-          <line x1="384" y1="100" x2="384" y2="134" markerEnd="url(#arr-blk)" />
-          <line x1="384" y1="178" x2="384" y2="234" markerStart="url(#arr-blk)" markerEnd="url(#arr-blk)" />
-          <path d="M490 156 H510 V73 H534" markerEnd="url(#arr-blk)" />
-          <line x1="653" y1="90" x2="653" y2="104" markerEnd="url(#arr-blk)" />
-          <line x1="653" y1="138" x2="653" y2="152" markerEnd="url(#arr-blk)" />
-          <line x1="653" y1="186" x2="653" y2="200" markerEnd="url(#arr-blk)" />
-          <line x1="653" y1="234" x2="653" y2="248" markerEnd="url(#arr-blk)" />
+          <line x1="238" y1="82" x2="260" y2="82" />
+          <line x1="238" y1="142" x2="260" y2="142" />
+          <line x1="238" y1="202" x2="260" y2="202" />
+          <line x1="238" y1="262" x2="260" y2="262" />
+          <line x1="260" y1="82" x2="260" y2="262" />
+          <line x1="260" y1="82" x2="282" y2="82" markerEnd="url(#arr-blk)" />
+          <line x1="390" y1="108" x2="390" y2="134" markerEnd="url(#arr-blk)" />
+          <line x1="390" y1="186" x2="390" y2="236" markerStart="url(#arr-blk)" markerEnd="url(#arr-blk)" />
+          <path d="M498 160 H520 V73 H542" markerEnd="url(#arr-blk)" />
+          <line x1="664" y1="90" x2="664" y2="104" markerEnd="url(#arr-blk)" />
+          <line x1="664" y1="138" x2="664" y2="152" markerEnd="url(#arr-blk)" />
+          <line x1="664" y1="186" x2="664" y2="200" markerEnd="url(#arr-blk)" />
+          <line x1="664" y1="234" x2="664" y2="248" markerEnd="url(#arr-blk)" />
         </g>
       </Diagram>
     </Figure>
