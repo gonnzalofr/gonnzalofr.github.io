@@ -14,7 +14,7 @@ function HdmiGlimpse() {
 function HifiGlimpse() {
   return (
     <Glimpse kind="board">
-      <img src="assets/pcb/hifi-board-cut.webp" width="1600" height="800" loading="lazy" decoding="async" alt="" />
+      <img src="assets/pcb/board-34.webp" width="1500" height="900" loading="lazy" decoding="async" alt="" />
     </Glimpse>
   );
 }

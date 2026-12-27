@@ -6,13 +6,13 @@ import type { BoardViewerProps } from '@portfolio/ui/islands/board-viewer';
 export function AudioPath() {
   return (
     <Figure placement="bleed" caption="Audio path: Bluetooth or microSD, selected by a MUX, into an I2S DAC.">
-      <Diagram viewBox="0 0 800 130" fit="start" overflow="visible" title="Audio path block diagram: a Bluetooth source and a microSD source, both under ESP32-S3R8 firmware, feed a MUX, which feeds an I2S DAC, which feeds the output.">
+      <Diagram viewBox="0 0 800 130" fit="start" overflow="visible" title="Audio path block diagram: a Bluetooth source and a microSD source, both under the ESP32-S3R8 (MCU), feed a MUX, which feeds an I2S DAC, which feeds the output.">
         <defs>
           <ArrowMarker />
         </defs>
         {/* bracket over the two sources: y=22, x 0–140, 6px end ticks down */}
         <path className="crisp" d="M0 28 V22 H140 V28" />
-        <text x="0" y="14">ESP32-S3R8 firmware</text>
+        <text x="0" y="14">ESP32-S3R8 (MCU)</text>
         {/* boxes */}
         <rect className="crisp" x="0" y="32" width="140" height="36" />
         <rect className="crisp" x="0" y="82" width="140" height="36" />
@@ -61,15 +61,21 @@ export function StackUp() {
   );
 }
 
+/** The still render both of the board's islands start from, and what a reader without JavaScript keeps. */
+const poster = {
+  src: '../assets/pcb/board-34.webp', width: 1500, height: 900,
+  alt: 'The current HiFi player board rendered in 3D, seen from above at an angle: a matte-black board with the ESP32 and the other packages, four electrolytic capacitors in the middle, four buttons and the USB-C connector along the front edge, and a 7-pin header and the 3.5 mm jack at the back.',
+};
+
 /** The board as a 3D model: the BoardViewer island's props, which the route passes it. */
 export const board = {
   model: '../assets/pcb/hifi-board.glb',
   label: 'The current HiFi player board as a 3D model. Drag, or use the arrow keys, to turn it.',
-  poster: {
-    src: '../assets/pcb/hifi-board-cut.webp', width: 1600, height: 800,
-    alt: 'The current HiFi player board rendered in 3D, seen from above at an angle: a blue board with the ESP32 and the other packages, four electrolytic capacitors in the middle, four buttons and the USB-C connector along the front edge, and a 7-pin header at the back.',
-  },
+  poster,
 } satisfies BoardViewerProps;
+
+/** The board taken apart: the PcbSculpture island's props, for the top of the page. */
+export const sculpture = { poster, explode: 34, eager: true };
 
 /** The 3D board's figure. Its body is the BoardViewer island (@portfolio/ui/islands/board-viewer), which the route
  *  renders and the page passes in, since only an Astro route can hydrate a component. */
@@ -79,7 +85,7 @@ export function BoardFigure({ children }: { children: ReactNode }) {
       placement="bleed"
       id="fig-board"
       variant="board"
-      caption="The current layout: the STEP export from EasyEDA Pro, converted to glTF with every component body kept. The model loads when the figure comes into view."
+      caption="The current layout in matte black, as designed; the board was never made. The STEP export from EasyEDA Pro, converted to glTF with every component body kept. The model loads when the figure comes into view."
     >
       {children}
     </Figure>
