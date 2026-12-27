@@ -15,6 +15,9 @@ test('the site\'s inline marks are accepted', () => {
 
 test('anything else is rejected', () => {
   assert.throws(() => inline.parse('<div>block</div>'));
+  assert.throws(() => inline.parse('<em>emphasis</em>'));
+  assert.throws(() => inline.parse('<strong>strong</strong>'));
+  assert.throws(() => inline.parse('<code>code</code>'));
   assert.throws(() => inline.parse('<span style="color:red">x</span>'));
   assert.throws(() => inline.parse('<span class="huge">x</span>'));
   assert.throws(() => inline.parse('<a href="notes.html">relative, not from the root</a>'));

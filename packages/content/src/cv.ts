@@ -1,6 +1,7 @@
 // The CV: education, experience, skills and languages. Its Projects section is built from projects.ts in the order
 // listed here, newest first. The page is also printed to the one-page PDF (re-print it when anything here changes).
 import { z } from 'zod';
+import { roboticsHackathon } from './builds.ts';
 import { range } from './dates.ts';
 import { inline } from './inline.ts';
 import { projects } from './projects.ts';
@@ -60,6 +61,11 @@ export const cv = Cv.parse({
       dates: team.dates,
       role: `Electrical Engineer, ${team.name}`,
       text: `<a href="~/${team.path}">${team.name}</a>, ${team.school} — a solar-powered autonomous aircraft for wildfire surveillance. PCB design, embedded programming and bench verification of the aircraft’s electronics, in the ${team.department} department.`,
+    },
+    {
+      dates: roboticsHackathon.dates,
+      role: `Participant, ${roboticsHackathon.title}`,
+      text: 'Eindhoven — team of four building a rough desktop robot-arm touchscreen-tapping prototype (Python); contributed the browser simulator, four-corner calibration mode, neural corrector, and <span class="nb">30</span>-run benchmark (team <span class="nb">40</span>-tap bench runs <span class="nb">0.30–0.65 mm</span>; bump recovery and calibration tested in simulation only).',
     },
   ],
   skills: {
