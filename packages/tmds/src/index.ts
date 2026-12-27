@@ -86,6 +86,42 @@ export function transitions(q: readonly Bit[]): number {
   return t;
 }
 
+/** A symbol as the RTL and the spec write it: msb first. */
+export function msbString(bits: readonly Bit[]): string {
+  return bits.toReversed().join('');
+}
+
+/** A symbol on a video line: what the encoder made, the byte it was given and the cnt_r it started from. */
+export interface LineSymbol extends Encoded { d: number; cnt_r: number }
+
+/** One active video line of the red-ramp pattern (d = x mod 256), symbol by symbol, from cnt_r = 0 as blanking leaves it. */
+export function encodeLine(width = 640): LineSymbol[] {
+  const line: LineSymbol[] = [];
+  let cnt_r = 0;
+  for (let x = 0; x < width; x++) {
+    const d = x & 255, e = encode(d, cnt_r);
+    line.push({ ...e, d, cnt_r });
+    cnt_r = e.cnt_n;
+  }
+  return line;
+}
+
+export interface LineClock {
+  /** data enable: high while the encoder sends pixels, low while it sends control symbols */
+  de: Bit;
+  /** active low */
+  hsync: Bit;
+  part: 'active video' | 'front porch' | 'sync' | 'back porch';
+}
+
+/** What the timing generator drives at pixel clock n of a 640×480 line, 0 to 799: 640 active, 16 front porch, 96 sync, 48 back porch. */
+export function lineClock(n: number): LineClock {
+  if (n < 640) return { de: 1, hsync: 1, part: 'active video' };
+  if (n < 656) return { de: 0, hsync: 1, part: 'front porch' };
+  if (n < 752) return { de: 0, hsync: 0, part: 'sync' };
+  return { de: 0, hsync: 1, part: 'back porch' };
+}
+
 export interface LineCheck {
   /** bytes (of 256) that decode back to themselves everywhere on the line */
   roundTrip: number;
@@ -100,14 +136,12 @@ export interface LineCheck {
 /** One active video line of the red-ramp pattern (d = x mod 256) from cnt_r = 0, as the encoder starts it after blanking. */
 export function checkLine(width = 640): LineCheck {
   const bad = new Set<number>(), levels: number[] = [];
-  let cnt = 0, maxTransitions = 0, maxDisparity = 0;
-  for (let x = 0; x < width; x++) {
-    const d = x & 255, e = encode(d, cnt);
-    cnt = e.cnt_n;
-    levels.push(cnt);
-    if (decode(e.o) !== d) bad.add(d);
+  let maxTransitions = 0, maxDisparity = 0;
+  for (const e of encodeLine(width)) {
+    levels.push(e.cnt_n);
+    if (decode(e.o) !== e.d) bad.add(e.d);
     maxTransitions = Math.max(maxTransitions, transitions(e.o));
-    maxDisparity = Math.max(maxDisparity, Math.abs(cnt));
+    maxDisparity = Math.max(maxDisparity, Math.abs(e.cnt_n));
   }
   const roundTrip = 256 - bad.size;
   return { roundTrip, maxTransitions, maxDisparity, ok: !bad.size && maxTransitions <= 5 && maxDisparity <= 8, levels };

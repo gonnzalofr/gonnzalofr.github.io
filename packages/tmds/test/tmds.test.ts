@@ -3,7 +3,7 @@
 // and a few symbols worked out by hand from tmds_encoder.v.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkLine, control, decode, encode, transitions, type Bit } from '../src/index.ts';
+import { checkLine, control, decode, encode, encodeLine, lineClock, msbString, transitions, type Bit } from '../src/index.ts';
 
 const msbFirst = (bits: readonly Bit[]) => bits.toReversed().join('');
 const ones10 = (q: readonly Bit[]) => q.reduce<number>((n, b) => n + b, 0);
@@ -78,4 +78,41 @@ test('the self-check on one 640-pixel line of the ramp passes: |cnt_r| ≤ 8 thr
   assert.equal(line.levels.length, 640);
   let cnt = 0;
   line.levels.forEach((level, x) => { cnt = encode(x & 255, cnt).cnt_n; assert.equal(level, cnt); });
+});
+
+test('msbString writes a symbol the way the testbench does', () => {
+  for (const d of bytes) assert.equal(msbString(encode(d, 0).o), msbFirst(encode(d, 0).o));
+  assert.equal(msbString(encode(0xaa, 0).o), '1000110011');   // the page at rest
+  assert.equal(msbString(control(false, false)), '1101010100');
+});
+
+test('encodeLine: the ramp from cnt_r = 0, each symbol starting where the last one left the disparity', () => {
+  const line = encodeLine();
+  assert.equal(line.length, 640);
+  assert.equal(line[0]!.cnt_r, 0);
+  line.forEach((e, x) => {
+    assert.equal(e.d, x % 256);
+    if (x) assert.equal(e.cnt_r, line[x - 1]!.cnt_n);
+    const { d, cnt_r, ...symbol } = e;
+    assert.deepEqual(symbol, encode(d, cnt_r));
+  });
+  assert.deepEqual(line.map((e) => e.cnt_n), checkLine().levels);
+  assert.deepEqual(encodeLine(3).map((e) => e.d), [0, 1, 2]);
+});
+
+test('the ramp repeats exactly: every 256-symbol pass leaves cnt_r at 0, so one pass shows them all', () => {
+  const line = encodeLine();
+  assert.equal(line[255]!.cnt_n, 0);
+  line.forEach((e, x) => assert.equal(e.cnt_n, line[x % 256]!.cnt_n));
+});
+
+test('lineClock: 800 clocks, de high for the 640 pixels, hsync low from clock 656 to 751', () => {
+  const clocks = Array.from({ length: 800 }, (_, n) => lineClock(n));
+  const at = (test: (c: ReturnType<typeof lineClock>) => boolean) => clocks.flatMap((c, n) => (test(c) ? [n] : []));
+  const run = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  assert.deepEqual(at((c) => c.de === 1), run(0, 639));
+  assert.deepEqual(at((c) => c.hsync === 0), run(656, 751));
+  assert.deepEqual(at((c) => c.part === 'front porch'), run(640, 655));
+  assert.deepEqual(at((c) => c.part === 'sync'), run(656, 751));
+  assert.deepEqual(at((c) => c.part === 'back porch'), run(752, 799));
 });
