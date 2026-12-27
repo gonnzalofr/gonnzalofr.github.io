@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { groundNames } from '@portfolio/tokens';
 import * as ui from '../src/index.ts';
 import pkg from '../package.json' with { type: 'json' };
 import { examples, islandGrounds } from '../src/kit/examples.tsx';
@@ -21,15 +22,15 @@ describe('the dev kit', () => {
     expect(unknown).toEqual([]);
   });
 
-  test('shows both islands', () => {
+  test('shows all exported islands', () => {
     const islands = Object.values(pkg.exports).filter((p) => p.startsWith('./src/islands/')).map((p) => p.split('/').pop()!.replace('.tsx', ''));
     expect(islands.sort()).toEqual(Object.keys(islandGrounds).sort());
   });
 
-  test('every example renders, on its own, on a page', () => {
+  test('every example renders cleanly on every ground', () => {
     for (const e of examples) {
-      for (const ground of ['black', 'paper'] as const) {
-        expect(() => html(e.render({ ground, id: (n) => `${ground}-${n}`, root: site.root }), site), e.title).not.toThrow();
+      for (const ground of groundNames) {
+        expect(() => html(e.render({ ground, id: (n) => `${ground}-${n}`, root: site.root }), site), `${e.title} on ${ground}`).not.toThrow();
       }
     }
   });

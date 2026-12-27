@@ -1,6 +1,6 @@
-// All work: the four case studies as rows, then the smaller builds in two columns (the first half, rounded up, left).
-import { EntryList, Inline, PageHeader, ProjectRow, Section } from '@portfolio/ui';
-import { builds, projects, views } from '@portfolio/content';
+// All work: the four case studies as rows, then the six smaller builds in two columns plus the honest robotics note.
+import { Col, EntryList, Inline, PageHeader, ProjectRow, Section } from '@portfolio/ui';
+import { builds, projects, roboticsHackathon, views } from '@portfolio/content';
 import { screen } from './screen';
 
 function WorkIndex() {
@@ -8,7 +8,7 @@ function WorkIndex() {
   const columns = [{ span: 'a', items: builds.slice(0, half) }, { span: 'b', items: builds.slice(half) }] as const;
   return (
     <main id="main">
-      <PageHeader kicker={<Inline html={views.workKicker} />} title="Work" deck="Everything I have built so far, with the checks behind it." />
+      <PageHeader kicker={<Inline html={views.workKicker} />} title="Work" deck="Everything I have built so far, with the verification checks behind it." />
 
       <Section id="projects" reading={views.projectsReading} title="Case studies">
         {projects.map((p) => (
@@ -34,6 +34,16 @@ function WorkIndex() {
             body: <Inline html={b.body} />,
           }))} />
         ))}
+        <Col as="div" span="full">
+          <div className="rnote" data-ground="plate" id={roboticsHackathon.id}>
+            <span className="rnote__label">Robotics note</span>
+            <p className="rnote__text">
+              <Inline html={roboticsHackathon.summary} />{' '}
+              <Inline html={roboticsHackathon.contributions} />{' '}
+              <Inline html={roboticsHackathon.evidence} />
+            </p>
+          </div>
+        </Col>
       </Section>
     </main>
   );

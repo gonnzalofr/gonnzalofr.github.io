@@ -14,7 +14,7 @@ const entries = (await getCollection('log', isPublished))
   description="A bench log: dated entries on what is on the bench and what changed, with the photographs and renders that show it."
   current="log"
   noindex={entries.length === 0}
-  ground="paper"
+  ground="white"
 >
 <LogIndex site={siteFor(Astro.url, Astro.site)} entries={entries} />
 </Document>

@@ -1,22 +1,2 @@
-/* Self-hosted latin subsets, two files, 68 kB in all (SIL Open Font License: apps/web/public/fonts/OFL-Geist.txt):
-   Geist — variable, weight 100–900: names, titles, prose, chrome.
-   Geist Mono — variable, weight 100–900: spec lines, readouts, labels, figure text.
-   Neither has an italic. Both carry every sign the site writes (× ° ± ² Ω µ − ≈ ≠ ≤ ≥ and the arrows), so neither needs a
-   unicode-range or a glyph borrowed from the other; β alone falls back to the system face in each stack. */
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../fonts/geist-var.woff2') format('woff2');
-}
-/* A reading is shown as it is written: 0x00, != and <= never join into other signs. This subset was cut without
-   alternates or ligatures; the setting keeps them off if a fuller build of the font replaces it. */
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  font-feature-settings: "calt" 0, "liga" 0;
-  src: url('../fonts/geistmono-var.woff2') format('woff2');
-}
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../fonts/geist-var.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; font-feature-settings: "calt" 0, "liga" 0; src: url('../fonts/geistmono-var.woff2') format('woff2'); }

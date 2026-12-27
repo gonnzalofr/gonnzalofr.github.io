@@ -1,0 +1,9 @@
+.horizon { position: relative; width: 100%; line-height: 0; overflow: hidden; user-select: none; pointer-events: none; }
+.horizon--hero { height: clamp(6.5rem, 15vh, 10rem); }
+.horizon--compact { height: clamp(3.75rem, 8.5vh, 5.75rem); }
+.horizon--whisper { height: 1.125rem; }
+.horizon--to-dark { background: linear-gradient(to bottom, var(--g-white), color-mix(in srgb, var(--g-obsidian) 10%, var(--g-white)) 42%, color-mix(in srgb, var(--g-obsidian) 54%, var(--g-white)) 76%, var(--g-obsidian)); }
+.horizon--to-light { background: linear-gradient(to bottom, var(--g-obsidian), color-mix(in srgb, var(--g-obsidian) 54%, var(--g-white)) 24%, color-mix(in srgb, var(--g-obsidian) 10%, var(--g-white)) 58%, var(--g-white)); }
+.horizon--whisper.horizon--to-dark { background: linear-gradient(to bottom, var(--g-white), color-mix(in srgb, var(--g-obsidian) 14%, var(--g-white))); }
+.horizon__svg { display: block; width: 100%; height: 100%; }
+.horizon__line { stroke: var(--g-obsidian); vector-effect: non-scaling-stroke; }

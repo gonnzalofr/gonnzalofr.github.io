@@ -1,12 +1,8 @@
-/* What the instruments share (islands/*.tsx), here because this is the first of their files: readouts in the mono voice,
-   and controls drawn by the site in the page's ink, so they look the same on every ground. A stroke that says something
-   is in the dim ink; --line only frames things. */
 .lab { container-type: inline-size; color: var(--dim); font: 400 var(--t-mono)/1.5 var(--f-mono); font-variant-numeric: lining-nums tabular-nums; }
 .lab p { margin: 0; }
 .lab b { font-weight: 500; color: var(--ink); }
 .lab [hidden] { display: none; }
 .lab__ctl { min-width: 0; margin: 0; border: 0; }
-/* a panel: strips and panes with a hairline between them, the panes one step off the ground */
 .lab--panel { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--line, var(--hair)); --in: 1.25rem; }
 .lab--panel > * + * { border-top: 1px solid var(--line, var(--hair)); }
 .lab__strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .75rem var(--in, 0); }
@@ -15,7 +11,6 @@
 .lab__cells { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line, var(--hair)); }
 .lab__cells > * { display: block; flex: 1 1 17.5rem; min-height: calc(4.5em + 1.5rem); padding: .75rem var(--in, 0); background: var(--g); color: var(--ink); white-space: pre-line; }
 .lab__k { display: block; color: var(--dim); }
-/* the controls */
 .lab__ctl label { display: inline-flex; align-items: center; gap: .75em; min-height: 26px; white-space: nowrap; }
 .lab__ctl b { min-width: 2ch; }
 .lab__ctl .lab__range { flex: 1 1 15rem; }
@@ -40,9 +35,6 @@
 @media (hover: hover) { .lab button:enabled:hover { color: var(--ink); } }
 @media (forced-colors: active) { .lab__ctl input, .lab input[type="checkbox"] { appearance: auto; -webkit-appearance: auto; } }
 @media print { .lab__ctl { display: none; } }
-
-/* the TMDS instrument (HDMI page). Every trace is in a box 800 wide, stretched to its column, so nothing scrolls sideways;
-   the words around it are HTML and keep their size */
 .tmds svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 0; max-width: none; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: butt; }
 .tmds svg path { vector-effect: non-scaling-stroke; }
 .tmds svg .tmds__trace { stroke-width: 1.5; }
@@ -66,13 +58,11 @@
 .tmds__under--bytes { grid-template-columns: repeat(4, 1fr); }
 .tmds__under--bytes span:nth-child(n + 4) { grid-area: 1 / 4; }
 .tmds__under--bytes span:last-child { justify-self: end; }
-/* the beam: the clock slider lies over the plot, and its thumb is a line from top to bottom. It is 25px wide to be easy to
-   take hold of, so the slider reaches half of that past each side, which puts the line itself on the clock */
 .lab .tmds__beam { position: absolute; inset-block: 0; left: -12.5px; width: calc(100% + 25px); height: 100%; cursor: ew-resize; }
 .lab .tmds__beam::-webkit-slider-runnable-track { height: 100%; background: none; }
 .lab .tmds__beam::-moz-range-track { height: 100%; background: none; }
-.lab .tmds__beam::-webkit-slider-thumb { width: 25px; height: 100%; margin: 0; background: linear-gradient(var(--signal, var(--ink)) 0 0) center / 1px 100% no-repeat; }
-.lab .tmds__beam::-moz-range-thumb { width: 25px; height: 100%; background: linear-gradient(var(--signal, var(--ink)) 0 0) center / 1px 100% no-repeat; }
+.lab .tmds__beam::-webkit-slider-thumb { width: 25px; height: 120px; margin: 0; background: linear-gradient(var(--signal, var(--ink)) 0 0) center / 1px 100% no-repeat; }
+.lab .tmds__beam::-moz-range-thumb { width: 25px; height: 120px; background: linear-gradient(var(--signal, var(--ink)) 0 0) center / 1px 100% no-repeat; }
 .tmds__body { display: grid; gap: 1px; background: var(--line, var(--hair)); }
 .tmds__rows { display: grid; gap: .875rem; align-content: start; }
 .tmds__wave { position: relative; height: 40px; }
@@ -81,7 +71,6 @@
 .is-off :is(b, .tmds__wave) { opacity: .45; }
 .tmds--compact .lab__cells > * { min-height: 0; }
 .tmds .tmds__order { display: flex; justify-content: space-between; font-size: var(--t-mono-s); margin-top: -.625rem; }
-/* side by side, the scope is as tall as the three waves next to it */
 @container (min-width: 900px) {
   .tmds--full .tmds__body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tmds__scope { display: grid; grid-template-rows: auto 1fr auto; }

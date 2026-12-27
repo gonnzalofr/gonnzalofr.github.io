@@ -1,13 +1,30 @@
 ---
 import Document from '../layouts/Document.astro';
+import { SignalRibbon } from '@portfolio/ui/islands/signal-ribbon';
+import { PcbSculpture } from '@portfolio/ui/islands/pcb-sculpture';
 import Home from '../screens/Home';
 import { siteFor } from '../lib/site';
+
+const homeSculpture = {
+  poster: {
+    src: 'assets/pcb/board-34.webp',
+    width: 1500,
+    height: 900,
+    alt: 'Three-quarter studio CAD render of the matte-black four-layer HiFi player PCB showing the ESP32-S3R8, four electrolytic capacitors, USB-C connector, 3.5 mm audio jack, and 7-pin display header.',
+  },
+  explode: 26,
+  mode: 'split' as const,
+  id: 'home-pcb',
+};
 ---
 <Document
-  title="Gonzalo Ferrero Martín — Electrical Engineering student, TU/e"
-  description="Electrical Engineering student at TU/e, Eindhoven. PCB design, Verilog on FPGAs, embedded C, and the testbenches that check the result."
+  title="Gonzalo Ferrero Martín — Electrical Engineering, Hardware & Software"
+  description="Electrical Engineering student at TU/e, Eindhoven building across FPGA gateware, 4-layer PCBs, embedded systems, robotics, AI, and verification software."
   current="home"
-  ground="paper"
+  ground="white"
 >
-<Home site={siteFor(Astro.url, Astro.site)} />
+<Home site={siteFor(Astro.url, Astro.site)}>
+  <SignalRibbon slot="ribbon" client:idle id="home-ribbon" />
+  <PcbSculpture slot="sculpture" client:visible {...homeSculpture} />
+</Home>
 </Document>

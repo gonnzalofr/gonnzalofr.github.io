@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { cx } from '../site.tsx';
 
-const variants = { case: 'cs', section: 'sec', intro: 'intro', builds: 'builds', choose: 'choose__head' } as const;
+const variants = { case: 'cs', section: 'sec' } as const;
 export type PageVariant = keyof typeof variants;
 
 export function Page({ as: Tag = 'section', variant, id, children }: {

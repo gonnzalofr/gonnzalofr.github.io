@@ -1,9 +1,4 @@
-/* ---------- 19. Motion ---------- */
-/* links within a page scroll to their target, for readers who have not asked for less motion */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-/* For those who have, everything is in its final state at once. A transition keeps an instant rather than 0s, so a script
-   that waits for transitionend still hears it. An animation does not run at all, so an element's own style has to be its
-   finished state: only keyframes may hide it or move it. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
 }

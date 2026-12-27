@@ -1,15 +1,14 @@
-// The living style guide's content: one example per component (or per small family of them), shown by the dev kit
-// (Kit.tsx) on every ground. The data is made up and short; what matters is the component's own markup and CSS.
-//
-// A new component needs an entry here: a test (test/kit.test.tsx) fails while an exported component is in no `covers`.
-// Add the entry to the group of the folder the component lives in, with the props a real page would pass.
+// The living style guide's content: one example per component (or small family), shown by Kit.tsx on every ground
+// (obsidian, white, plate). Every exported component in packages/ui/src/index.ts must appear in `covers`, and every
+// island in packages/ui/package.json must appear in `islandGrounds` (verified by test/kit.test.tsx).
 import type { ReactNode } from 'react';
 import type { Ground } from '@portfolio/tokens';
 import {
-  ArrowMarker, Bands, BuildList, CaseHeader, Checklist, Choose, Col, Curriculum, Deck, Diagram, EntryBody, Envelope, EnvelopeLabel,
-  FactList, Figure, Glimpse, H2, Hatch, Inline, Intro, Kicker, KeyValueRows, LinkList, MarginNote,
-  MetaRow, Mono, Name, Nb, EntryList, PageHeader, Photo, PhotoFigure, ProjectBand, ProjectRow, Prose, ProseBlock,
-  PullQuote, ScaleBar, Section, SiteHeader, Status, TeamBand, Timeline, Turn, Vh,
+  ArchiveIndex, ArrowMarker, CaseHeader, Checklist, CodePlate, Col, Curriculum, CvSheet, Deck, DepthBanner, DepthFull,
+  Diagram, EntryBody, EntryList, Envelope, EnvelopeLabel, Figure, GalleryChapter, GalleryHero, GalleryPair, GalleryPlate,
+  H2, Hatch, HorizonBand, Inline, Kicker, LinkList, MarginNote, MetaRow, Mono, MuseumPlate, Name, Nb, ObsidianSpotlight,
+  PageHeader, Photo, PhotoFigure, PrintPair, ProjectRow, Prose, ProseBlock, PullQuote, ReadingDepth, RevisionGrid,
+  ScaleBar, Section, SiteHeader, SpecLedger, SpecStrip, SpotlightBoardStage, StageBand, Status, Turn, Vh,
 } from '../index.ts';
 
 export type Group = 'Chrome' | 'Layout' | 'Text' | 'Figure' | 'Work' | 'Home';
@@ -17,23 +16,21 @@ export type Group = 'Chrome' | 'Layout' | 'Text' | 'Figure' | 'Work' | 'Home';
 export interface Example {
   group: Group;
   title: string;
-  /** The exported components this example shows (a test checks that every exported component is in one). */
   covers: string[];
-  /** What to look at, in a line. */
   note?: string;
-  /** The component sets an id (or is a landmark) the page can hold only once: shown on the first ground only. */
   once?: boolean;
-  /** 'bare': the component is a grid or a landmark itself, so it is not put inside a `.page`. */
   frame?: 'page' | 'bare';
-  /** `id` makes an id unique per ground; `root` is the prefix for a path from the site root (assets/…). */
   render: (ctx: { ground: Ground; id: (name: string) => string; root: string }) => ReactNode;
 }
 
 const other: Record<Ground, [Ground, Ground]> = {
-  black: ['paper', 'walnut'], paper: ['sand', 'black'], sand: ['dusk', 'paper'], walnut: ['black', 'dusk'], dusk: ['walnut', 'sand'],
+  obsidian: ['white', 'plate'],
+  white: ['obsidian', 'plate'],
+  plate: ['obsidian', 'white'],
 };
 
 const frameFile = 'assets/hdmi-frame-640x480.png';
+const boardFile = 'assets/pcb/board-34.webp';
 const lorem = 'The board, the HDL, the firmware and the Python that ties a bench together: one device, the whole length of it.';
 
 const drawing = (
@@ -50,17 +47,17 @@ export const examples: Example[] = [
   // ---- Chrome
   {
     group: 'Chrome', title: 'Site header', covers: ['SiteHeader'], once: true, frame: 'bare',
-    note: 'The four-corner chrome. Sticky on a real page; static here.',
+    note: 'Ultra-minimal gallery bar: geometric mark + direct links.',
     render: () => <SiteHeader current="work-index" hasLog />,
   },
   {
     group: 'Chrome', title: 'Contact footer', covers: ['Footer'], once: true,
-    note: 'Closes every page, this one too: it is the footer at the bottom of this page (its id is fixed).',
+    note: 'Closes every page; rendered once at the bottom of the document.',
     render: () => <Prose>See the end of the page.</Prose>,
   },
   {
     group: 'Chrome', title: 'Previous and next project', covers: ['Turn'],
-    note: 'Each link carries the ground of the project it opens.',
+    note: 'Each link carries the proof ground of the neighboring case study.',
     render: ({ ground }) => {
       const [prev, next] = other[ground];
       return <Turn prev={{ href: '#', no: '01', name: 'A project', ground: prev }} next={{ href: '#', no: '03', name: 'Another project', ground: next }} />;
@@ -70,7 +67,7 @@ export const examples: Example[] = [
   // ---- Layout
   {
     group: 'Layout', title: 'Placement', covers: ['Col', 'Page', 'ProseBlock'],
-    note: 'Col span is the only way to put something on the 12-column grid.',
+    note: 'Col span places elements on the 12-column grid.',
     render: () => (
       <ProseBlock>
         <Col span="head" as="h2">head</Col>
@@ -84,9 +81,8 @@ export const examples: Example[] = [
   },
   {
     group: 'Layout', title: 'Page header', covers: ['PageHeader'], frame: 'bare',
-    note: 'The kicker, the one h1 (wide), the deck.',
     render: () => (
-      <PageHeader kicker="Personal project · Jul 2026 – present" title="A project name, set wide" deck="One sentence about what it is and how it was checked.">
+      <PageHeader kicker="Personal project · Jul 2026 – present" title="A project name" deck="One sentence about what it is and how it was checked.">
         <MetaRow items={[{ label: 'Role', value: 'Everything' }, { label: 'Stack', value: 'Verilog · XSIM' }]} />
       </PageHeader>
     ),
@@ -99,11 +95,20 @@ export const examples: Example[] = [
       </Section>
     ),
   },
+  {
+    group: 'Layout', title: 'Dual-Polarity horizon band', covers: ['HorizonBand'], once: true, frame: 'bare',
+    note: 'Pure SSR perspective-compressed lines bridging white and obsidian.',
+    render: () => (
+      <>
+        <HorizonBand direction="to-dark" size="compact" />
+        <HorizonBand direction="to-light" size="compact" />
+      </>
+    ),
+  },
 
   // ---- Text
   {
-    group: 'Text', title: 'Two voices', covers: ['Kicker', 'Deck', 'H2', 'Prose'],
-    note: 'Wide names, then small. There is no third size.',
+    group: 'Text', title: 'Display and prose voices', covers: ['Kicker', 'Deck', 'H2', 'Prose'],
     render: ({ id }) => (
       <ProseBlock>
         <Kicker span="full">Kicker · context and dates</Kicker>
@@ -115,7 +120,6 @@ export const examples: Example[] = [
   },
   {
     group: 'Text', title: 'Inline marks', covers: ['Nb', 'Mono', 'Vh', 'Name', 'Status', 'Inline'],
-    note: 'Quantities stay on one line, identifiers set in mono, status in words. The hidden text is for screen readers.',
     render: () => (
       <Prose>
         <Name given="Gonzalo" family="Ferrero Martín" />{' · '}
@@ -145,21 +149,11 @@ export const examples: Example[] = [
     ),
   },
   {
-    group: 'Text', title: 'Facts', covers: ['FactList'],
-    render: () => (
-      <>
-        <FactList variant="intro" items={[{ label: 'Study', value: 'BSc EE, TU/e' }, { label: 'Languages', value: 'Verilog, C, Python' }]} />
-        <div className="col-a"><FactList variant="spec" items={[{ label: 'Span', value: '4.0 m' }, { label: 'Mass', value: '1.8 kg' }]} /></div>
-      </>
-    ),
-  },
-  {
     group: 'Text', title: 'Checklist', covers: ['Checklist'],
-    note: 'States in words, with a drawn box (ticked when done).',
     render: () => (
       <Checklist items={[
         { state: 'done', text: 'Timing generator' }, { state: 'in progress', text: 'Serializer' },
-        { state: 'not built', text: 'Board bring-up' }, { state: 'not finished', text: 'Layout review' },
+        { state: 'not built', text: 'Board bring-up' }, { state: 'not finished', text: 'Firmware skeleton' },
       ]} />
     ),
   },
@@ -176,29 +170,13 @@ export const examples: Example[] = [
     ),
   },
   {
-    group: 'Text', title: 'Timeline and key-value rows', covers: ['Timeline', 'KeyValueRows'],
-    render: () => (
-      <>
-        <Timeline entries={[
-          { date: 'Jan – Oct 2026', role: 'Member', text: 'Student Team Daedalus' },
-          { date: '2025 – 26', role: 'First-year project', text: 'Rock Your Baby' },
-        ]} />
-        <KeyValueRows rows={[{ label: 'Languages', text: 'Verilog, C, Python' }, { label: 'Tools', text: 'Vivado, KiCad' }]} parts="closing line in mono" />
-      </>
-    ),
-  },
-
-  {
-    group: 'Text', title: 'Log entry body', covers: ['EntryBody'],
-    note: 'A Markdown body rendered to HTML at build time; the one place a string becomes markup.',
-    frame: 'bare',
-    render: () => <EntryBody html="<p>A paragraph of an entry, as Astro rendered it from the Markdown.</p><ul><li>a list item</li><li>another</li></ul>" />,
+    group: 'Text', title: 'Log entry body', covers: ['EntryBody'], frame: 'bare',
+    render: () => <EntryBody html="<p>A paragraph rendered from Markdown.</p><ul><li>item one</li><li>item two</li></ul>" />,
   },
 
   // ---- Figure
   {
     group: 'Figure', title: 'Figure with a drawing', covers: ['Figure', 'FigScroll', 'Diagram'],
-    note: 'Numbered in render order; the scroll box is a tab stop labeled by the caption.',
     render: () => (
       <Figure placement="right" caption="A drawing from real numbers, in the ground's ink.">
         <Diagram viewBox="0 0 800 130" title="A box, an arrow and a hatched box.">{drawing}</Diagram>
@@ -207,9 +185,8 @@ export const examples: Example[] = [
   },
   {
     group: 'Figure', title: 'Hatch and arrow', covers: ['Hatch', 'ArrowMarker'], once: true,
-    note: 'Defined once per page: the CSS reads url(#hatch).',
     render: () => (
-      <Figure placement="bleed" caption="The shared definitions.">
+      <Figure placement="bleed" caption="Shared pattern and marker definitions.">
         <Diagram viewBox="0 0 800 130" title="Defines the hatch and the arrowhead.">
           <defs><Hatch stroke="s-rule" /><ArrowMarker id="arr-kit" /></defs>
           {drawing}
@@ -219,7 +196,6 @@ export const examples: Example[] = [
   },
   {
     group: 'Figure', title: 'Photograph', covers: ['Photo', 'PhotoFigure'],
-    note: 'PhotoFigure renders nothing while its file is a placeholder.',
     render: ({ root }) => (
       <>
         <PhotoFigure placement="right" src={root + frameFile} width={640} height={480} alt="A 640 by 480 frame with three red ramps." caption="A published image." />
@@ -240,14 +216,40 @@ export const examples: Example[] = [
 
   // ---- Work
   {
-    group: 'Work', title: 'Case-study header', covers: ['CaseHeader'], frame: 'bare',
-    render: () => (
-      <CaseHeader
-        kicker="Personal project · Jul 2026 – present"
-        name="A project name"
-        deck="One sentence about what it is."
-        cells={[{ label: 'Role', value: 'Everything' }, { label: 'Stack', value: 'Verilog' }, { label: 'Board', value: 'PYNQ-Z2' }, { label: 'Status', value: <Status value="in progress" /> }]}
-      />
+    group: 'Work', title: 'Case header & reading depth', covers: ['CaseHeader', 'ReadingDepth', 'DepthBanner', 'DepthFull'], frame: 'bare',
+    note: 'Zero-JS Short / Full radio toggle and banner.',
+    render: ({ id }) => (
+      <>
+        <CaseHeader
+          kicker="Personal project · Jul 2026 – present"
+          name="A project name"
+          deck="One sentence about what it is."
+          cells={[{ label: 'Role', value: 'Everything' }, { label: 'Stack', value: 'Verilog' }, { label: 'Board', value: 'PYNQ-Z2' }, { label: 'Status', value: <Status value="in progress" /> }]}
+        >
+          <ReadingDepth id={id('depth')} />
+        </CaseHeader>
+        <DepthBanner id={id('depth')} summary="Short mode summary." />
+        <DepthFull><Prose>Full-mode detail paragraph.</Prose></DepthFull>
+      </>
+    ),
+  },
+  {
+    group: 'Work', title: 'Case stage, RTL plate, prints & revisions', covers: ['StageBand', 'CodePlate', 'PrintPair', 'RevisionGrid', 'GalleryPlate'], once: true, frame: 'bare',
+    render: ({ root }) => (
+      <>
+        <StageBand label="Sample obsidian stage"><Prose>Proof content on obsidian.</Prose></StageBand>
+        <CodePlate title="tmds_encoder.v" meta="Verilog-2001" code="wire use_xnor = (n1_d > 4'd4);" />
+        <PrintPair items={[
+          { src: root + boardFile, width: 1500, height: 900, alt: 'Board 3/4 view.', label: '3/4 render', spec: '70.9 × 50.4 mm' },
+          { src: root + boardFile, width: 1500, height: 900, alt: 'Board top view.', label: 'Top view', spec: '4-layer' },
+        ]} />
+        <RevisionGrid items={[
+          { tag: 'Rev 01', title: 'First pass', body: 'Initial layout.', meta: '2 buttons' },
+          { tag: 'Rev 02', title: 'Second pass', body: 'Added wireless.', meta: 'BT + SD' },
+          { tag: 'Rev 03', title: 'Third pass', body: 'Zoned 4-layer board.', meta: '551 parts' },
+        ]} />
+        <GalleryPlate head="Diagram" meta="sample"><Prose>Inside a #F5F5F5 mat.</Prose></GalleryPlate>
+      </>
     ),
   },
   {
@@ -270,46 +272,103 @@ export const examples: Example[] = [
       ] }]} />
     ),
   },
+  {
+    group: 'Work', title: 'Single-screen gallery CV', covers: ['CvSheet'], once: true, frame: 'bare',
+    render: () => (
+      <CvSheet
+        kicker="Curriculum vitae · December 2026"
+        name="Gonzalo Ferrero Martín"
+        deck="BSc Electrical Engineering student (TU/e)."
+        pdfHref="#"
+        contacts={[{ label: 'Email', value: 'test@example.com' }, { label: 'Based', value: 'Eindhoven' }]}
+        experienceReading="2026 – 2027"
+        experience={[{ date: '2026', role: 'Mentor', text: 'First-year EE mentoring.' }]}
+        projectsReading="1 project"
+        projects={[{ date: '2026', role: 'HDMI transmitter', href: '#', tag: 'Verilog', text: 'DVI pipeline in XSIM.' }]}
+        educationReading="2025 – 2028"
+        education={[{ school: 'TU/e', date: '2025 – 28', text: 'BSc EE, 9.58 / 10.' }]}
+        skillsReading="HDL, tools"
+        skills={[{ label: 'HDL', text: 'Verilog, C, Python' }]}
+        parts="PYNQ-Z2 · ESP32-S3R8"
+        languagesReading="3 languages"
+        languages={[{ label: 'Spoken', text: 'Spanish · English · French' }]}
+      />
+    ),
+  },
 
   // ---- Home
   {
-    group: 'Home', title: 'Introduction', covers: ['Intro'], frame: 'bare',
+    group: 'Home', title: 'Stark Gallery hero', covers: ['GalleryHero'], once: true, frame: 'bare',
     render: () => (
-      <Intro
-        kicker="Electrical Engineering · TU/e"
-        name={{ given: 'Gonzalo', family: 'Ferrero Martín' }}
-        deck="One sentence about who he is and what he does."
-        links={<><a href="#">Read the CV</a> · <a href="#">PDF</a></>}
-        facts={[{ label: 'Study', value: 'BSc EE, TU/e' }, { label: 'Next', value: 'Internship' }]}
-      >
-        <p>{lorem}</p>
-      </Intro>
+      <GalleryHero
+        kicker="BSc Electrical Engineering · TU/e"
+        line1="Systems engineered"
+        line2="end to end."
+        lead={lorem}
+        primary={{ href: '#work', label: 'Explore work' }}
+        secondary={{ href: '#', label: 'HDMI case study' }}
+      />
     ),
   },
   {
-    group: 'Home', title: 'Bands', covers: ['Choose', 'Bands', 'ProjectBand', 'TeamBand', 'Glimpse', 'BuildList'], frame: 'bare',
-    note: 'A band takes the ground it is given; the whole band opens the project.',
-    render: ({ ground, id, root }) => (
-      <Choose id={id('choose')} kicker="Case studies · sample" title="Work">
-        <Bands>
-          <ProjectBand
-            ground={ground} no="01" name="A project name" href="#"
-            line="One line about the project and how it was checked."
-            meta={<>Verilog · XSIM · <Status value="in progress" /></>}
-            glimpse={<Glimpse kind="env"><Envelope><img src={root + frameFile} width="640" height="480" alt="" /></Envelope></Glimpse>}
+    group: 'Home', title: 'Obsidian spotlight & gallery chapters', covers: ['ObsidianSpotlight', 'GalleryChapter', 'MuseumPlate', 'SpotlightBoardStage', 'SpecLedger', 'SpecStrip', 'GalleryPair', 'ArchiveIndex'], once: true, frame: 'bare',
+    render: ({ id, root }) => (
+      <>
+        <ObsidianSpotlight
+          id={id('spot')}
+          practiceKicker="00 / Practice"
+          practiceLead="Full-stack hardware and software."
+          practiceMuted="Verified vs. still on the bench."
+        >
+          <GalleryChapter
+            kicker="01 · FPGA"
+            title="HDMI transmitter"
+            desc={lorem}
+            specs={[{ label: 'Target', value: 'PYNQ-Z2' }]}
+            cta={{ href: '#', label: 'Read case study' }}
+            visual={
+              <MuseumPlate signalDot head="XSIM" right="640×480" footLeft="25.175 MHz" footRight="proof">
+                <Envelope><img src={root + frameFile} width="640" height="480" alt="" /></Envelope>
+              </MuseumPlate>
+            }
           />
-          <TeamBand
-            ground={ground} name="A student team" href="#" line="One line about the team."
-            meta="Jan – Oct 2026"
-            spec={[{ label: 'Span', value: '4.0 m' }, { label: 'Mass', value: '1.8 kg' }]}
-          />
-        </Bands>
-        <BuildList items={[{ href: '#', title: 'A smaller build', tag: 'coursework' }, { href: '#', title: 'Another', tag: 'side project' }]} />
-      </Choose>
+          <GalleryChapter
+            wide
+            kicker="03 · PCB"
+            title="HiFi player"
+            desc="Design study only."
+            cta={{ href: '#', label: 'Read HiFi study' }}
+            visual={
+              <SpotlightBoardStage prints={[
+                { src: root + boardFile, width: 1500, height: 900, alt: 'Board 3/4.', label: '3/4', spec: '551 parts' },
+                { src: root + boardFile, width: 1500, height: 900, alt: 'Board top.', label: 'Top', spec: '4-layer' },
+              ]} />
+            }
+          >
+            <SpecStrip items={[{ label: 'Status', value: 'Design study' }, { label: 'Layers', value: '4' }, { label: 'MCU', value: 'ESP32-S3R8' }]} />
+          </GalleryChapter>
+        </ObsidianSpotlight>
+        <GalleryPair
+          left={{ kicker: '04', title: 'Rock Your Baby', desc: lorem, body: <SpecLedger items={[{ label: 'Boards', value: '4' }]} />, cta: { href: '#', label: 'Read' } }}
+          right={{ kicker: '05', title: 'Daedalus', desc: lorem, body: <SpecLedger items={[{ label: 'Aircraft', value: 'Lapyx 4' }]} />, cta: { href: '#', label: 'Notes' } }}
+        />
+        <ArchiveIndex
+          kicker="06 / Archive"
+          title="Smaller builds"
+          range="01 — 02"
+          items={[{ no: '01', href: '#', name: 'news_brief', stack: 'Python', desc: 'Daily news digest.' }]}
+          note={{ label: 'Robotics note', text: 'Benelux Robotics Hackathon note.' }}
+        />
+      </>
     ),
   },
 ];
 
-/** The two islands, hydrated by the kit's route (a component gets a `client:*` directive only in an .astro file). Their
- *  ids are fixed, so each is shown once, on the ground its page uses. */
-export const islandGrounds = { TmdsEncoder: 'black', BoardViewer: 'paper' } as const satisfies Record<string, Ground>;
+/** All five hydrated islands, each shown on the ground its production page uses. */
+export const islandGrounds = {
+  TmdsEncoder: 'obsidian',
+  BoardViewer: 'white',
+  PcbSculpture: 'obsidian',
+  SignalRibbon: 'white',
+  VenusArena: 'obsidian',
+} as const satisfies Record<string, Ground>;

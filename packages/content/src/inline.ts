@@ -3,7 +3,7 @@
 // styles, or an unescaped "&":
 //   <span class="nb">…</span>      keep together (quantities, date ranges)
 //   <span class="nc">…</span>      an acronym set as written
-//   <span class="mono">…</span>    an identifier in Azeret Mono (hex, signal names, code)
+//   <span class="mono">…</span>    an identifier in Geist Mono (hex, signal names, code)
 //   <span class="status">…</span>  a status in words, with the small open square
 //   <span class="vh">…</span>      visually hidden, read by screen readers
 //   <span aria-hidden="true">…</span>   decorative glyphs (↗ ← →)

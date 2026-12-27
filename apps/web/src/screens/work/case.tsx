@@ -1,15 +1,15 @@
-// What every case study takes from its project's data: the header (kicker, name, deck, the four metadata cells) and
-// the prev/next links at the end, in case-study order.
+// Shared case-study header (Stark Gallery White + zero-JS Short/Full reading depth) and prev/next turn.
 import type { ReactNode } from 'react';
 import { CaseHeader, Inline, Turn, type TurnTarget } from '@portfolio/ui';
 import { views, type Project } from '@portfolio/content';
 
-export function ProjectHeader({ project: p, children }: { project: Project; children: ReactNode }) {
+export function ProjectHeader({ project: p, depth = true, children }: { project: Project; depth?: boolean; children?: ReactNode }) {
   return (
     <CaseHeader
       kicker={<Inline html={views.caseKicker(p)} />}
       name={p.name}
       deck={<Inline html={p.case.deck} />}
+      depth={depth}
       cells={[
         { label: 'Role', value: <Inline html={p.case.role} /> },
         { label: 'Stack', value: <Inline html={p.case.stack} /> },

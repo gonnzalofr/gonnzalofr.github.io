@@ -1,11 +1,10 @@
-/* ---------- 5. Four-corner chrome ---------- */
-.head { position: sticky; top: 0; z-index: 20; background: var(--g); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--gut);
-  padding: .85rem var(--pad) .8rem; max-width: 1680px; margin-inline: auto; font: 500 var(--t-small)/1.2 var(--f-sans); font-stretch: 112%; }
-.head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px solid var(--hair); }
+.head { position: sticky; top: 0; z-index: 20; background: var(--g); color: var(--ink); border-bottom: 1px solid var(--line); }
+.head__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 4rem; max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); font: 400 var(--t-small)/1.2 var(--f-sans); }
 .head a { text-decoration: none; }
-@media (hover: hover) { .head a:hover { text-decoration: underline; text-decoration-color: currentColor; } }
-.head__name { font-weight: 600; justify-self: start; padding-block: .5rem; }
-.head__nav { display: flex; align-items: center; gap: 0 1.4rem; flex-wrap: wrap; }
-.head__nav a { padding-block: .5rem; }
-.head__nav a[aria-current] { text-decoration: underline; text-decoration-color: currentColor; }
-.head__end { margin-left: auto; }
+.head__brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 500; letter-spacing: -.015em; white-space: nowrap; padding-block: .5rem; }
+.brand__mark { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.head__nav { display: flex; align-items: center; gap: 0 1.45rem; flex-wrap: wrap; }
+.head__nav a { position: relative; padding-block: .5rem; color: var(--dim); transition: color calc(.15s * var(--k-motion)) var(--ease); }
+.head__nav a[aria-current] { color: var(--ink); font-weight: 500; }
+.head__nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1.5px; background: var(--ink); }
+@media (hover: hover) { .head__nav a:hover { color: var(--ink); } }

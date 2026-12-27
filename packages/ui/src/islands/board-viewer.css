@@ -1,6 +1,3 @@
-/* the 3D board (HiFi page): a still render until three.js draws the model over it; the canvas is transparent, so the ground
-   shows through. The still, board-34.webp, is set larger than the stage, which cuts off its empty margins. board-scene.ts
-   gives the camera the same frame, so change these four numbers together and nothing else */
 .board__stage { position: relative; aspect-ratio: 2 / 1; max-width: 100%; overflow: clip; }
 .board__poster { position: absolute; top: -21%; left: -5%; width: 110%; max-width: none; height: auto; aspect-ratio: 5 / 3; transition: opacity calc(.45s * var(--k-motion)) var(--ease), visibility calc(.45s * var(--k-motion)); }
 .board__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }

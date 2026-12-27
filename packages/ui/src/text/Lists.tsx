@@ -4,20 +4,11 @@ import { col, type Span } from '../layout/Col.tsx';
 
 export interface Labeled { label: ReactNode; value: ReactNode }
 
-/** The metadata row: up to four label/value cells across the grid (case studies, Notes, the CV, the footer). */
+/** The metadata row: up to four label/value cells across the grid (case studies, Notes). */
 export function MetaRow({ items }: { items: Labeled[] }) {
   return (
     <dl className="meta col-full">
       {items.map((c, i) => <div className="meta__cell" key={i}><dt>{c.label}</dt><dd>{c.value}</dd></div>)}
-    </dl>
-  );
-}
-
-/** Facts as label and value: the home intro's facts in the margin column, or a spec list inside a band. */
-export function FactList({ items, variant }: { items: Labeled[]; variant: 'intro' | 'spec' }) {
-  return (
-    <dl className={variant === 'intro' ? 'intro__facts col-margin' : 'spec'}>
-      {items.map((f, i) => <div key={i}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
     </dl>
   );
 }
@@ -66,37 +57,5 @@ export function LinkList({ items }: { items: { href: string; label: ReactNode; n
     <ul className="more col-prose">
       {items.map((it, i) => <li key={i}><a href={it.href}>{it.label}</a> <span>{it.note}</span></li>)}
     </ul>
-  );
-}
-
-/** Dated entries, newest first: a date beside a role and a line about it (the CV). */
-export function Timeline({ entries }: { entries: { date: ReactNode; role: ReactNode; text: ReactNode }[] }) {
-  return (
-    <div className="rec col-prose">
-      {entries.map((e, i) => (
-        <div className="rec__entry" key={i}>
-          <p className="rec__date">{e.date}</p>
-          <div className="rec__body">
-            <h3 className="rec__role">{e.role}</h3>
-            <p className="rec__org">{e.text}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** A label beside text, one row each (CV skills and languages), with an optional closing line in mono. */
-export function KeyValueRows({ rows, parts }: { rows: { label: ReactNode; text: ReactNode }[]; parts?: string }) {
-  return (
-    <div className="kit col-prose">
-      {rows.map((r, i) => (
-        <div className="kit__row" key={i}>
-          <p className="kit__label">{r.label}</p>
-          <p className="kit__text">{r.text}</p>
-        </div>
-      ))}
-      {parts && <p className="kit__parts">{parts}</p>}
-    </div>
   );
 }

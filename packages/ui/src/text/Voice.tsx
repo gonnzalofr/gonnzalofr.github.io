@@ -1,7 +1,8 @@
-// The quiet voice around the big names: the kicker above a title, the deck below it, a heading in a case study's
-// prose. None of them takes a size: there is no third size (big or small, nothing in between).
+// The quiet voice around the display titles: kicker above a title, deck below it, prose paragraphs,
+// pull quotes, and margin notes.
 import type { ReactNode } from 'react';
 import { col, type Span } from '../layout/Col.tsx';
+import { cx } from '../site.tsx';
 
 export function Kicker({ span = 'head', children }: { span?: Span; children: ReactNode }) {
   return <p className={`kicker ${col(span)}`}>{children}</p>;
@@ -16,9 +17,9 @@ export function H2({ id, children }: { id: string; children: ReactNode }) {
   return <h2 className="col-head" id={id}>{children}</h2>;
 }
 
-/** A paragraph in the prose column. */
-export function Prose({ children }: { children: ReactNode }) {
-  return <p className="col-prose">{children}</p>;
+/** A paragraph in the prose column. Set `depth="full"` to hide it when the reader chooses Short mode. */
+export function Prose({ depth, children }: { depth?: 'full'; children: ReactNode }) {
+  return <p className={cx('col-prose', depth === 'full' && 'depth-full')}>{children}</p>;
 }
 
 /** A pull quote: a kicker word (constraint, verification) and one sentence, beside the prose. */
