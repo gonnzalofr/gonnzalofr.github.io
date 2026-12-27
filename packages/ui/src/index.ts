@@ -2,26 +2,37 @@
 // those in cascade order. Components take props and never read @portfolio/content: pages pass the data in.
 export { SiteProvider, useSite, usePublished, type Site } from './site.tsx';
 
-export { Col, type Span, type Hook } from './layout/Col.tsx';
-export { Page, ProseBlock, type PageVariant } from './layout/Page.tsx';
+export { Col, type Span } from './layout/Col.tsx';
+export { Page } from './layout/Page.tsx';
 export { PageHeader } from './layout/PageHeader.tsx';
 export { Section } from './layout/Section.tsx';
+export { Opening } from './layout/Opening.tsx';
+export { HorizonBand, type HorizonSize } from './layout/HorizonBand.tsx';
 
 export { Inline, parseInline } from './text/Inline.tsx';
 export { Nb, Mono, Vh, Name, Status, type StatusValue } from './text/Marks.tsx';
-export { Kicker, Deck, H2, Prose, PullQuote, MarginNote } from './text/Voice.tsx';
+export { Kicker, Deck, Prose, PullQuote } from './text/Voice.tsx';
+export { Actions, Button, PrintButton, Arrow } from './text/Button.tsx';
 export { EntryBody } from './text/EntryBody.tsx';
-export { MetaRow, FactList, Checklist, EntryList, LinkList, Timeline, KeyValueRows, type Labeled, type CheckState } from './text/Lists.tsx';
+export { MetaCells, Facts, Checklist, EntryList, LinkList, type Labeled, type CheckState } from './text/Lists.tsx';
 
 export { Figure, FigScroll, Diagram, ArrowMarker, Hatch, Photo, PhotoFigure, type Placement, type PhotoProps } from './figure/Figure.tsx';
+export { Plate, Plates, Print, Drawing } from './figure/Plate.tsx';
+export { Listing } from './figure/Listing.tsx';
 export { Envelope, EnvelopeLabel, ScaleBar } from './figure/Envelope.tsx';
 
-export { SiteHeader, type Current } from './chrome/SiteHeader.tsx';
+export { SiteHeader, type Current, type CaseLink } from './chrome/SiteHeader.tsx';
 export { Footer } from './chrome/Footer.tsx';
 export { Turn, type TurnTarget } from './chrome/Turn.tsx';
 
-export { CaseHeader } from './work/CaseHeader.tsx';
+export { Hero, Statement } from './home/Hero.tsx';
+export { Chapter, Pair, Half } from './home/Chapter.tsx';
+export { Archive } from './home/Archive.tsx';
+
+export { CaseHero } from './work/CaseHero.tsx';
+export { ReadingDepth, Full, DepthNote } from './work/ReadingDepth.tsx';
+export { Revisions, type Revision } from './work/Revisions.tsx';
 export { ProjectRow } from './work/ProjectRow.tsx';
-export { Choose, Bands, ProjectBand, TeamBand, Glimpse, BuildList } from './work/ProjectBand.tsx';
 export { Curriculum, type CurriculumYear } from './work/Curriculum.tsx';
-export { Intro } from './home/Intro.tsx';
+
+export { CvHead, CvSheet, CvBlock, CvEntries, CvRows } from './cv/CvSheet.tsx';

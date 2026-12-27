@@ -3,9 +3,9 @@
 .arena__body { display: grid; gap: 1px; background: var(--line, var(--hair)); }
 .arena__body > * { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .875rem; }
 .arena .lab__head { padding: 0; }
-.arena__plot { position: relative; container-type: inline-size; --k: tan(atan2(800px, 100cqi)); }
+.arena__plot { position: relative; container-type: inline-size; }
 .arena__px { transform: scale(var(--k)); }
-.arena svg { display: block; width: 100%; height: auto; min-width: 0; max-width: none; overflow: visible; fill: none; stroke: var(--dim); stroke-width: 1; stroke-linecap: butt; }
+.arena svg { --drawn: 100cqi; --k: tan(atan2(800px, var(--drawn))); display: block; width: 100%; height: auto; min-width: 0; max-width: none; overflow: visible; fill: none; stroke: var(--dim); stroke-width: 1; stroke-linecap: butt; }
 .arena svg :is(path, rect, circle) { vector-effect: non-scaling-stroke; }
 .arena svg text { fill: var(--dim); stroke: var(--surface-1, var(--g)); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; font-size: var(--t-mono-s); }
 .arena svg .arena__name { fill: var(--ink); }
@@ -27,9 +27,9 @@
 .arena svg .arena__robot { fill: var(--surface-1, var(--g)); stroke: var(--ink); stroke-width: 1.5; }
 .arena svg .arena__robot.is-r1 { fill: var(--signal, var(--ink)); stroke: none; }
 /* the distance slider lies on the floor of the side view, from 7 to 20 cm on its scale, with the thumb at the thing's foot */
-.arena .arena__reach { position: absolute; top: calc(97.33% - 13px); left: calc(16.5% / .335 - 5.5px); width: calc(13% / .335 + 11px); cursor: ew-resize; }
-.arena .arena__reach::-webkit-slider-runnable-track { background: none; }
-.arena .arena__reach::-moz-range-track { background: none; }
+.arena input.arena__reach { position: absolute; top: calc(97.33% - 13px); left: calc(16.5% / .335 - 5.5px); width: calc(13% / .335 + 11px); cursor: ew-resize; }
+.arena input.arena__reach::-webkit-slider-runnable-track { background: none; }
+.arena input.arena__reach::-moz-range-track { background: none; }
 .arena .arena__reach::-webkit-slider-thumb { height: 21px; margin-top: -10px; }
 .arena .arena__reach::-moz-range-thumb { height: 21px; }
 .arena .arena__axis { display: grid; grid-template-columns: calc(7% / .335) repeat(5, calc(5% / .335)); margin-top: -.5rem; text-align: center; white-space: nowrap; font-size: var(--t-mono-s); }

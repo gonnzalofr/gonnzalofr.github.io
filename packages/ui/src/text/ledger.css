@@ -1,0 +1,24 @@
+/* ---------- 8. Labels and values ---------- */
+/* a ledger: label beside value, a hairline between rows */
+.facts { border-top: 1px solid var(--line); font: 400 var(--t-small)/1.5 var(--f-sans); }
+.facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
+.facts dt, .meta dt { padding-top: .1875rem; }
+.facts dd { text-wrap: pretty; }
+/* the four cells under a title */
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--gut); padding-top: var(--s3); border-top: 1px solid var(--line); font: 400 var(--t-small)/1.5 var(--f-sans); }
+.meta dt { margin-bottom: .25rem; }
+.meta dd { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .facts > div { grid-template-columns: 6rem minmax(0, 1fr); } .meta { gap: 1.125rem 1rem; } }
+
+/* what is done and what is not: the state at the end of the row, in words, with a drawn box or tick */
+.check { list-style: none; border-top: 1px solid var(--line); color: var(--ink); }
+.check li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding-block: .8125rem; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.check__state { flex: 0 0 9.5rem; }
+@media (max-width: 640px) { .check__state { flex-basis: 7.5rem; } }
+.check__state.is-open { color: var(--signal); }
+.chk { width: 10px; height: 10px; margin-right: .75em; vertical-align: -.5px; stroke: currentColor; fill: none; stroke-width: 1.2; shape-rendering: crispEdges; }
+* + .check { margin-top: var(--s2); }
+
+/* a status: words, and while it is open a small square and the signal color */
+.status { color: var(--signal); white-space: nowrap; }
+.status::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .6em; background: currentColor; vertical-align: .1em; }

@@ -81,7 +81,7 @@ function Arena({ t }: { t: number }) {
           <path className="arena__hatch" d={hatch(mx(x - w / 2), my(y + h / 2), w * M, h * M)} />
         </g>
       ))}
-      <g transform={`translate(${mx(mountains[0]![0])} ${my(mountains[0]![1] + mountains[0]![3] / 2)})`}><text className="arena__px" y="-7" textAnchor="middle">mountain</text></g>
+      <g transform={`translate(${mx(mountains[0]![0] + mountains[0]![2] / 2)} ${my(mountains[0]![1] + mountains[0]![3] / 2)})`}><text className="arena__px" y="-7" textAnchor="end">mountain</text></g>
       <g transform={`translate(${mx(0)} ${my(0)})`}><text className="arena__px arena__word" x="-8" y="19" textAnchor="end">0,0</text></g>
       <circle className="arena__line" cx={mx(0)} cy={my(0)} r="9" />
       <path className="arena__trail is-r2" d={route('r2', t)} />

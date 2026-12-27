@@ -1,5 +1,5 @@
-// Who the site is about: name, contact, study. Facts here appear on many pages (the footer of every page, the home
-// intro, the CV, Notes), so each is written once.
+// Who the site is about: name, contact, study. Facts here appear on many pages (the footer of every page, the CV, Notes),
+// so each is written once.
 import { z } from 'zod';
 import { calendar, range } from './dates.ts';
 import { inline } from './inline.ts';
@@ -8,7 +8,8 @@ const Person = z.object({
   name: z.object({ given: z.string(), family: z.string() }),
   site: z.object({ url: z.url(), label: z.string() }),
   email: z.email(),
-  links: z.array(z.object({ label: z.string(), href: z.url() })),
+  /** `name` is the site's, for a button; `label` is the address as it is written out, for the CV. */
+  links: z.array(z.object({ name: z.string(), label: z.string(), href: z.url() })),
   cvPdf: z.object({ path: z.string(), label: z.string() }),
   city: z.string(),
   based: z.string(),
@@ -16,7 +17,7 @@ const Person = z.object({
   contact: inline,
   /** When the site's content was last revised: the footer colophon and the CV's kicker. */
   revised: calendar,
-  /** The home intro's last facts, after study, team and roles (which come from the data they describe). */
+  /** The footer's last facts, after study, team and roles (which come from the data they describe). */
   facts: z.array(z.object({ label: z.string(), value: inline })),
   study: z.object({
     degree: z.string(),
@@ -35,8 +36,8 @@ export const person = Person.parse({
   site: { url: 'https://gonnzalofr.github.io/', label: 'gonnzalofr.github.io' },
   email: 'g.ferrero.martin@student.tue.nl',
   links: [
-    { label: 'github.com/gonnzalofr', href: 'https://github.com/gonnzalofr' },
-    { label: 'linkedin.com/in/gonnzalofr', href: 'https://www.linkedin.com/in/gonnzalofr/' },
+    { name: 'GitHub', label: 'github.com/gonnzalofr', href: 'https://github.com/gonnzalofr' },
+    { name: 'LinkedIn', label: 'linkedin.com/in/gonnzalofr', href: 'https://www.linkedin.com/in/gonnzalofr/' },
   ],
   cvPdf: { path: 'assets/Gonzalo-Ferrero-Martin-CV.pdf', label: 'PDF, one A4 page' },
   city: 'Eindhoven',

@@ -1,5 +1,6 @@
 /* ---------- 3. Links, focus ---------- */
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--dim); transition: text-decoration-color calc(.16s * var(--k-motion)) var(--ease); }
+p a { color: var(--ink); }
 @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
 /* one ring for everything: square, in the ink of the ground the element is on, so it turns light on obsidian by itself */
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--radius); }
@@ -7,4 +8,4 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; 
    the box's own edge, where it is always ink on ground. */
 .skip { position: absolute; left: -9999px; top: 0; }
 .skip:focus-visible { position: fixed; left: .5rem; top: .5rem; z-index: 50; background: var(--g); color: var(--ink); padding: .625rem .875rem; outline-offset: -2px; font: 400 var(--t-mono)/1 var(--f-mono); text-decoration: none; }
-html { scroll-padding-top: calc(var(--head-h, 52px) + 1rem); }
+html { scroll-padding-top: 1.5rem; }

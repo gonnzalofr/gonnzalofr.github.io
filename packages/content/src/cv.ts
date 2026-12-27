@@ -11,7 +11,7 @@ const Entry = z.object({
   dates: range,
   role: inline,
   text: inline,
-  /** The short label when the entry is also one of the home intro's facts ("Now" or "Next", by its dates). */
+  /** The short label when the entry is also one of the footer's facts ("Now" or "Next", by its dates). */
   fact: z.string().optional(),
 });
 const Row = z.object({ label: inline, text: inline });

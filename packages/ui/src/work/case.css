@@ -1,0 +1,28 @@
+/* ---------- 12. A case study's first act ---------- */
+.case { align-items: center; padding-block: clamp(1.75rem, 3.4vw, 3rem) clamp(2.5rem, 5vw, 4.5rem); }
+.case__text { grid-column: 1 / 7; }
+.case__art { grid-column: 7 / -1; padding-inline-start: clamp(0rem, 2.4vw, 2.25rem); }
+.case__lab { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+.case .deck { max-width: 46ch; margin-top: 1.25rem; }
+.case .meta { margin-top: 1.75rem; }
+@media (max-width: 899.98px) {
+  .case__text, .case__art { grid-column: 1 / -1; padding: 0; }
+  .case__art { margin-top: var(--s4); }
+}
+
+/* the reading-depth switch: radio buttons that look like the instruments' segmented controls */
+.depth { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin: 1.75rem 0 0; padding: 0; border: 0; }
+.depth__seg { display: inline-flex; border: 1px solid var(--edge); font: 400 var(--t-mono)/1 var(--f-mono); }
+.depth__seg label { position: relative; display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: 1rem; color: var(--dim); cursor: pointer; }
+.depth__seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.depth__seg label:has(:checked) { background: var(--ink); color: var(--g); }
+.depth__seg label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .depth__seg label:hover:not(:has(:checked)) { color: var(--ink); } }
+.depth-full { display: contents; }
+.depth-full:not(:last-child) > p:last-child { margin-bottom: var(--s3); }   /* the last in here, but not in its section */
+.depth-full:not(:last-child) > :is(.fig, .pull, .revs):last-child { margin-bottom: var(--s4); }
+.depth-note { display: none; margin: 0; padding: 1.5rem var(--side) 0; font: 400 var(--t-mono)/1.55 var(--f-mono); color: var(--dim); }
+.depth-note label { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+main:has(#depth-short:checked) .depth-full { display: none; }
+main:has(#depth-short:checked) .depth-note { display: block; }
+@supports not selector(:has(*)) { .depth { display: none; } }

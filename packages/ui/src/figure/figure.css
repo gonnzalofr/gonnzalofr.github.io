@@ -1,27 +1,26 @@
-/* ---------- 9. Figures: drawn in the page's ink on the page's ground ---------- */
-.fig { margin-block: var(--s5); container-type: inline-size; }
-.fig__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
-.tmds__why { display: none; white-space: pre-line; }
-@container (max-width: 739.98px) {
-  .fig:has(.fig__scroll) figcaption::after { content: " · scrolls sideways"; }
-  .tmds__why { display: block; margin-top: .25rem; }
-}
-.fig svg { display: block; height: auto; width: 100%; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: square; }
-.fig svg { min-width: 740px; max-width: 1000px; }
-.fig svg path, .fig svg line, .fig svg rect, .fig svg circle { vector-effect: non-scaling-stroke; }
+/* ---------- 9. Figures: a drawing in the ink of its ground, on a recessed mat ---------- */
+.fig { margin-block: var(--s3) var(--s4); padding: clamp(1rem, 2.2vw, 1.75rem); border: var(--frame); container-type: inline-size; }
+.fig:last-child, .fig--bleed { margin-bottom: 0; }
+.fig--bleed { margin-top: var(--s4); }
+.fig--bleed + *, .listing + * { margin-top: var(--s5); }
+.fig--bare { padding: 0; border: 0; }
+.fig__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+@container (max-width: 739.98px) { .fig:has(.fig__scroll) figcaption::after { content: " · scrolls sideways"; } }
+.fig svg { display: block; width: 100%; min-width: 740px; max-width: 1000px; height: auto; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: square; }
+.fig svg :is(path, line, rect, circle), .draw svg :is(path, line, rect, circle) { vector-effect: non-scaling-stroke; }
 .fig svg text { font-family: var(--f-mono); font-size: 13px; stroke: none; fill: var(--dim); font-variant-numeric: lining-nums tabular-nums; }
-.fig svg .t-ink { fill: var(--ink); }
-.fig svg .t-ramp { fill: var(--ink); }
-.fig svg .t-state { font-size: 14px; fill: var(--ink); }
-.fig svg .s-ramp, .fig svg .s-cu { stroke: var(--ink); }
-.fig svg .s-rule { stroke: var(--hair); }
+.fig svg :is(.t-ink, .t-state) { fill: var(--ink); }
+.fig svg .t-ramp { fill: var(--signal); }
+.fig svg .s-ramp { stroke: var(--signal); }
+.fig svg .s-rule { stroke: var(--edge); }
 .fig svg .s-axis { stroke: var(--dim); }
+.fig svg .f-box { fill: var(--surface-1); }
 .fig svg .f-cu { fill: var(--ink); stroke: none; }
 .fig svg .f-hatch { fill: url(#hatch); }
 .fig svg .crisp { shape-rendering: crispEdges; }
-.fig svg .geo { shape-rendering: geometricPrecision; }
-figcaption { font-size: var(--t-mono); line-height: 1.5; color: var(--dim); margin-top: var(--s2); max-width: 70ch; }
+figcaption { font: 400 var(--t-mono)/1.55 var(--f-mono); color: var(--dim); text-wrap: pretty; }
+.fig figcaption { margin-top: 1.25rem; padding: .875rem max(0px, 100% - 76ch) 0 0; border-top: 1px solid var(--line); }
+.fig--bare figcaption { margin: 0; border: 0; }   /* the instrument above it has just drawn that line */
 .fig__no { color: var(--ink); }
-.fig img.fig__img { display: block; width: auto; max-width: 100%; height: auto; }
-.fig img.fig__img--portrait { width: auto; max-width: 100%; max-height: min(80vh, 44rem); }
-.plate { max-width: 800px; }
+.fig__img { margin-inline: auto; }
+.fig__img--portrait { width: auto; max-height: min(80vh, 44rem); }

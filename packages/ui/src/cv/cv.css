@@ -1,0 +1,33 @@
+/* ---------- 18. The CV ---------- */
+.cv-head { align-items: end; padding-block: clamp(1.25rem, 2.4vw, 2rem) clamp(1.75rem, 3vw, 2.5rem); }
+.cv-head__name { grid-column: 1 / 8; }
+.cv-head__reach { grid-column: 8 / -1; }
+.cv-head h1 { font-size: calc(clamp(2.4rem, 3.4vw, 3.125rem) * var(--k-name)); }
+.cv-head .deck { margin-top: .875rem; }
+.cv-head .meta { gap: .875rem var(--gut); padding-top: 1.125rem; }
+.cv-head .act { margin-top: 1.25rem; }
+.cv-head .btn { min-height: 2.5rem; padding-block: .375rem; }
+
+.cv { padding-block: clamp(2rem, 3vw, 2.75rem) clamp(3.5rem, 6vw, 5.5rem); }
+.cv__main { grid-column: 1 / 9; padding-inline-end: var(--s3); }
+.cv__side { grid-column: 9 / -1; padding-inline-start: var(--s3); border-inline-start: 1px solid var(--line); }
+.cv__block + .cv__block { margin-top: 2.25rem; }
+.cv__title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .625rem; border-bottom: 1px solid var(--ink); }
+.cv__title h2 { font-size: 1.1875rem; letter-spacing: -.02em; }
+.cv__title span { font: 400 var(--t-mono-s)/1.5 var(--f-mono); color: var(--dim); }
+.cv__entry { padding-block: .75rem; border-bottom: 1px solid var(--line); font-size: var(--t-small); line-height: 1.45; }
+.cv__entry:last-child { border: 0; }
+.cv__entry h3 { font: 500 .9375rem/1.4 var(--f-sans); letter-spacing: -.008em; }
+.cv__entry p { margin: .1875rem 0 0; }
+.cv__entry .cv__date { margin: 0 0 .125rem; font: 400 var(--t-mono-s)/1.75 var(--f-mono); color: var(--dim); }
+@media (min-width: 640px) { .cv__main .cv__entry { display: grid; grid-template-columns: 10.75rem minmax(0, 1fr); } .cv__main .cv__date { grid-row: 1 / span 2; margin: 0; padding-inline-end: 1rem; } .cv__main .cv__entry > :not(.cv__date) { grid-column: 2; } }
+@media (max-width: 1099.98px) {
+  .cv-head__name, .cv-head__reach, .cv__main, .cv__side { grid-column: 1 / -1; padding: 0; border: 0; }
+  .cv-head__reach { margin-top: 1.75rem; }
+  .cv__side { margin-top: 2.25rem; }
+}
+/* an address needs the whole width of a phone: label beside value */
+@media (max-width: 640px) {
+  .cv-head .meta { grid-template-columns: minmax(0, 1fr); gap: .625rem; }
+  .cv-head .meta > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 .75rem; }
+}

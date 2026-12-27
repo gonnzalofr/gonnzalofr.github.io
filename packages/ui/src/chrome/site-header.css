@@ -1,11 +1,16 @@
-/* ---------- 5. Four-corner chrome ---------- */
-.head { position: sticky; top: 0; z-index: 20; background: var(--g); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--gut);
-  padding: .85rem var(--pad) .8rem; max-width: 1680px; margin-inline: auto; font: 500 var(--t-small)/1.2 var(--f-sans); font-stretch: 112%; }
-.head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px solid var(--hair); }
-.head a { text-decoration: none; }
-@media (hover: hover) { .head a:hover { text-decoration: underline; text-decoration-color: currentColor; } }
-.head__name { font-weight: 600; justify-self: start; padding-block: .5rem; }
-.head__nav { display: flex; align-items: center; gap: 0 1.4rem; flex-wrap: wrap; }
-.head__nav a { padding-block: .5rem; }
-.head__nav a[aria-current] { text-decoration: underline; text-decoration-color: currentColor; }
-.head__end { margin-left: auto; }
+/* ---------- 5. The bar across the top ---------- */
+:root { --head: 4.75rem; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: var(--head); padding-inline: var(--side); font: 400 var(--t-small)/1.2 var(--f-sans); }
+.head:not([data-ground="obsidian"]) { border-bottom: 1px solid var(--line); }
+.head a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.head__name { gap: .75rem; font-weight: 500; font-size: .9375rem; letter-spacing: -.01em; color: var(--ink); }
+.brand__mark { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.head__nav { display: flex; gap: 0 1.75rem; }
+.head__nav a { color: var(--dim); background: linear-gradient(currentColor 0 0) 0 calc(100% - .5rem) / 0 1px no-repeat; transition: color calc(.2s * var(--k-motion)) var(--ease); }
+.head__nav a[aria-current] { color: var(--ink); background-size: 100% 1px; }
+@media (hover: hover) { .head__nav a:hover { color: var(--ink); } }
+/* on a phone the links take a row of their own, spread from edge to edge */
+@media (max-width: 640px) {
+  .head { position: relative; padding-top: .25rem; }
+  .head__nav { flex: 1 1 100%; justify-content: space-between; gap: 0; border-top: 1px solid var(--line); }
+}

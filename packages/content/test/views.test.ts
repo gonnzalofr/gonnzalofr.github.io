@@ -5,7 +5,7 @@ import { builds, curriculum, cv, person, project, projects, roboticsHackathon, t
 import * as v from '../src/views.ts';
 
 test('home and footer study lines', () => {
-  assert.equal(v.homeKicker, '<span class="nc">BSc</span> Electrical Engineering · <span class="nc">TU/e</span> · <span class="nb">2025 – 28</span> · Eindhoven');
+  assert.equal(v.homeKicker, '<span class="nb">Gonzalo Ferrero Martín</span> · Eindhoven');
   assert.equal(v.footerStudy, 'BSc EE · TU/e · <span class="nb">2025 – 28</span>');
   assert.equal(v.revised, 'December 2026');
 });
@@ -18,11 +18,13 @@ test('intro facts: roles are Now or Next by their dates', () => {
 });
 
 test('project lines', () => {
-  assert.equal(v.bandMeta(project('rock-your-baby')), 'C · libpynq — <span class="nc">TU/e</span> 5EWC0 · <span class="nb">2025 – 26</span> — complete');
-  assert.equal(v.bandMeta(project('hdmi-dvi-transmitter')), 'Verilog · XSIM · PYNQ-Z2 — <span class="nb">Jul 2026 – present</span> — <span class="status">in progress</span>');
+  assert.equal(v.chapterKicker(project('rock-your-baby')), '04 · C · <span class="nc">libpynq</span> · complete');
+  assert.equal(v.chapterKicker(project('hdmi-dvi-transmitter')), '01 · Verilog · XSIM · PYNQ-Z2 · <span class="status">in progress</span>');
+  assert.deepEqual(v.chapterFacts(project('rock-your-baby')).at(-1), { label: 'Dates', value: '<span class="nc">TU/e</span> 5EWC0 · <span class="nb">2025 – 26</span>' });
+  assert.deepEqual(v.chapterFacts(project('hdmi-dvi-transmitter')).at(-1), { label: 'Dates', value: '<span class="nb">Jul 2026 – present</span>' });
   assert.equal(v.rowWhen(project('venus-rover')), 'TU/e 5EID0 · 2026');
-  assert.equal(v.caseKicker(project('venus-rover')), '<span class="nc">TU/e</span> 5EID0 · Group 10 · 2026');
-  assert.equal(v.caseKicker(project('hifi-player')), 'Personal design study · <span class="nb">May – Oct 2026</span>');
+  assert.equal(v.caseKicker(project('venus-rover')), '<span class="nb"><span class="nc">TU/e</span> 5EID0</span> · <span class="nb">Group 10</span> · 2026');
+  assert.equal(v.caseKicker(project('hifi-player')), '<span class="nb">Personal design study</span> · <span class="nb">May – Oct 2026</span>');
 });
 
 // the counts follow from the data, so these tests state the format and take the numbers from it: adding a project
@@ -33,10 +35,15 @@ test('counts', () => {
   const b = builds.length;
   const bRunning = builds.filter((x) => x.status === 'in progress').length;
   assert.equal(v.counts.buildsInProgress, 0);
-  assert.equal(v.homeWorkKicker, `${n} case studies · 1 team · ${b} smaller builds — pick one`);
-  assert.equal(v.workKicker, `${n} case studies · ${b} smaller builds · <span class="nb">2025 – present</span>`);
+  assert.equal(v.workKicker, `<span class="nb">${n} case studies</span> · <span class="nb">${b} smaller builds</span> · <span class="nb">2025 – present</span>`);
   assert.equal(v.projectsReading, running > 0 ? `${n} projects · ${running} in progress` : `${n} projects`);
   assert.equal(v.buildsReading, bRunning > 0 ? `${b} builds · ${bRunning} in progress` : `${b} builds`);
+});
+
+test('the home page numbers the team and the smaller builds after the projects', () => {
+  assert.equal(v.teamKicker, `${v.chapterNo(projects.length + 1)} · <span class="nb">Student team</span> · <span class="nb">Jan – 14 Oct 2026</span>`);
+  assert.equal(v.archiveNo, v.chapterNo(projects.length + 2));
+  assert.equal(v.archiveRange, `<span class="nb">01 – ${v.chapterNo(builds.length)}</span>`);
 });
 
 test('prev/next wraps around in case-study order', () => {
@@ -73,12 +80,12 @@ test('privacy and exclusion invariants: zero forbidden projects or phone numbers
     footerStudy: v.footerStudy,
     revised: v.revised,
     introFacts: v.introFacts(),
-    homeWorkKicker: v.homeWorkKicker,
     workKicker: v.workKicker,
     notFoundAllWork: v.notFoundAllWork,
     projectsReading: v.projectsReading,
     buildsReading: v.buildsReading,
-    teamBandMeta: v.teamBandMeta,
+    teamKicker: v.teamKicker,
+    roboticsWhen: v.roboticsWhen,
     teamReading: v.teamReading,
     curriculumReading: v.curriculumReading,
     cvKicker: v.cvKicker,
@@ -86,13 +93,14 @@ test('privacy and exclusion invariants: zero forbidden projects or phone numbers
     cvProjectsReading: v.cvProjectsReading,
     experienceReading: v.experienceReading,
     projectLines: projects.map((p) => ({
-      bandMeta: v.bandMeta(p),
+      chapterKicker: v.chapterKicker(p),
+      chapterFacts: v.chapterFacts(p),
       rowWhen: v.rowWhen(p),
       caseKicker: v.caseKicker(p),
       caseStatus: v.caseStatus(p),
       caseTitle: v.caseTitle(p),
     })),
-    buildLines: builds.map((b) => ({ kicker: v.buildKicker(b), tag: v.buildTag(b) })),
+    buildLines: builds.map((b) => v.buildKicker(b)),
   };
   const serialized = JSON.stringify({ person, projects, builds, roboticsHackathon, team, cv, curriculum, derivedViews });
 

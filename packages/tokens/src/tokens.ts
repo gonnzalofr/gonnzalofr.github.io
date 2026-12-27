@@ -99,9 +99,11 @@ export const space = {
 /** Motion: one easing curve; --k-motion scales every duration (0 under the tweaks bar's "motion" slider = instant). */
 export const motion = { ease: 'cubic-bezier(.22, 1, .36, 1)', 'k-motion': '1' } as const;
 
-/** Worked out on each ground from its own colors. `hair` is the hairline for decoration: mixed from the ink, so it keeps
- *  the strength --line has on the page on any ground, and on paper. `frame` is the outline of a plate, a window or a print. */
+/** Worked out on each ground from its own colors. `prose` is the ink a paragraph is set in, a step softer than the names
+ *  above it. `hair` is the hairline for decoration: mixed from the ink, so it keeps the strength --line has on the page on
+ *  any ground, and on paper. `frame` is the outline of a plate, a window or a print. */
 export const derived = {
+  prose: 'color-mix(in srgb, var(--ink) 84%, var(--g))',
   hair: 'color-mix(in srgb, var(--ink) 11%, var(--g))',
   frame: '1px solid var(--line)',
 } as const;

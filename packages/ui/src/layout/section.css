@@ -1,7 +1,11 @@
-/* ---------- 7. Sections ---------- */
-.sec { margin-top: var(--s6); }
-.sec__rule { border: 0; border-top: 1px solid var(--hair); margin: 0 0 var(--s2); height: 0; }
-.sec__reading { font-size: var(--t-mono); line-height: 1.4; color: var(--dim); margin: 0; grid-column: 1 / 13; }
-h2.col-head { font-size: var(--t-h2); line-height: 1; margin: var(--s5) 0 var(--s3); }
-.sec > h2.col-head { margin-top: var(--s2); }
-h3 { font: 700 1.25rem/1.25 var(--f-sans); font-stretch: 112%; }
+/* ---------- 7. Sections: the number and a reading in the rail, the heading and the text beside them ---------- */
+.sec { padding-bottom: var(--rhythm); }
+.sec::before { content: ""; grid-area: 1 / 1 / 2 / -1; border-top: 1px solid var(--line); margin-bottom: clamp(3.5rem, 6vw, 5.5rem); }
+.opening ~ .sec:first-of-type::before { border-color: transparent; }   /* the horizon has just drawn that line */
+.sec__title { font-size: var(--t-h3); margin-bottom: var(--s3); }
+.sec__reading { font: 400 var(--t-mono)/1.55 var(--f-mono); color: var(--dim); margin: 0; max-width: 32ch; }
+.sec__rail .kicker { margin-bottom: .5rem; }
+.sec__rail { margin-bottom: var(--s3); }
+/* The rail stays in view while its section goes by. It spans more rows than a section has, the rest of them empty, so a
+   figure as wide as the page starts below it instead of running into it. */
+@media (min-width: 1100px) { .sec__rail { grid-row: 2 / span 60; align-self: start; position: sticky; top: 2rem; padding-top: .45rem; } }

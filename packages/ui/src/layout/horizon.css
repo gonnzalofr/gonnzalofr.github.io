@@ -1,0 +1,15 @@
+/* the horizon: a floor of lines seen almost edge on, from obsidian to the white page. The lines crowd together where the
+   floor meets the horizon and thin out toward the reader. HorizonBand.tsx works out where each one runs */
+.horizon { --far: var(--g-obsidian); --near: var(--g-white); height: 7.375rem; overflow: hidden;
+  background: linear-gradient(var(--far), color-mix(in srgb, var(--near) 4%, var(--far)) 7%, color-mix(in srgb, var(--near) 21%, var(--far)) 18%, color-mix(in srgb, var(--near) 46%, var(--far)) 32%, color-mix(in srgb, var(--near) 72%, var(--far)) 52%, color-mix(in srgb, var(--near) 90%, var(--far)) 76%, var(--near)); }
+.horizon svg { display: block; width: 100%; height: 100%; stroke: var(--far); }
+.horizon path { vector-effect: non-scaling-stroke; }
+.horizon--home { height: clamp(10.5rem, 24vh, 14.5rem); }
+.horizon--cv { height: 1.75rem; }
+.horizon--foot { height: 4.5rem; transform: scaleY(-1); }   /* and back up again, into the footer */
+@media (max-width: 640px) { .horizon--home { height: 7.375rem; } .horizon--case { height: 4.75rem; } }
+
+/* what a page opens with, on obsidian, down to the horizon */
+.opening { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+/* on a desktop screen the home page's opening is one view: the header, the board, and the horizon along the bottom */
+@media (min-width: 1100px) and (min-height: 820px) { .opening--home { min-height: calc(clamp(860px, 100svh, 980px) - var(--head)); } }

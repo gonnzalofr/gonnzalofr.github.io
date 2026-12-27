@@ -1,11 +1,11 @@
 // The Venus rover's drawings and the two bench photographs (shown once the real files replace the placeholders).
-// The 72 scan ticks of Fig. 1 are written out, not computed: 5° apart, every ninth one long.
+// The 72 scan ticks of the autopilot are written out, not computed: 5° apart, every ninth one long.
 import { ArrowMarker, Diagram, Figure, Hatch, PhotoFigure } from '@portfolio/ui';
 
 export function Autopilot() {
   return (
-    <Figure placement="bleed" caption="Reactive autopilot: SCAN → APPROACH → EVALUATE → ROAM, a 72-position scan in 5° steps, and a boundary interrupt checked every tick that pre-empts all of them.">
-      <Diagram viewBox="0 0 800 282" title="The autopilot drawn as a plan: four states in a row, SCAN, APPROACH, EVALUATE and ROAM, joined by arrows; 72 ticks in 5 degree steps around SCAN; a dashed boundary-evade rectangle enclosing all four, checked at the top of every tick; and a three-line legend of the robustness rules.">
+    <Figure placement="right" caption="Reactive autopilot: SCAN → APPROACH → EVALUATE → ROAM, a scan of 72 positions in 5° steps, and a boundary interrupt checked every tick that pre-empts all of them.">
+      <Diagram viewBox="0 38 800 240" title="The autopilot drawn as a plan: four states in a row, SCAN, APPROACH, EVALUATE and ROAM, joined by arrows; 72 ticks in 5 degree steps around SCAN; a dashed boundary-evade rectangle enclosing all four, checked at the top of every tick; and a three-line legend of the robustness rules.">
         <defs>
           <ArrowMarker />
         </defs>
@@ -111,8 +111,8 @@ export function Autopilot() {
 
 export function Architecture() {
   return (
-    <Figure placement="bleed" caption="Two identical robots, one communication and networking subsystem, one base station — after Fig.&nbsp;2.1 of the team’s final report.">
-      <Diagram viewBox="0 0 800 300" title="Block diagram: two identical robot blocks, Robot 1 on the left and Robot 2 on the right, each holding three boxes, electronic circuits and interfaces and embedded software both pointing up to algorithms. Two-headed arrows join each robot to a central communication and networking box, which is joined by a downward arrow to computer software and user interface.">
+    <Figure placement="right" caption="Two identical robots, one communication and networking subsystem, one base station — after Fig.&nbsp;2.1 of the team’s final report.">
+      <Diagram viewBox="0 34 800 248" title="Block diagram: two identical robot blocks, Robot 1 on the left and Robot 2 on the right, each holding three boxes, electronic circuits and interfaces and embedded software both pointing up to algorithms. Two-headed arrows join each robot to a central communication and networking box, which is joined by a downward arrow to computer software and user interface.">
         <defs>
           <ArrowMarker id="arr-arch" reversible />
         </defs>
@@ -163,7 +163,7 @@ export function Architecture() {
 export function SensorStack() {
   return (
     <Figure placement="right" caption="Three time-of-flight sensors on one shared I²C bus, one beam per height: bottom for 3 cm cubes, middle for 6 cm cubes, top for obstacles. Cubes drawn to scale; sensor heights schematic.">
-      <Diagram viewBox="0 0 800 260" title="Elevation, drawn to scale at ten units per centimeter: the rover’s front face on the left with three time-of-flight sensors stacked on it, and three dashed sight lines running right — the bottom beam to a 3 centimeter cube, the middle beam over it to a 6 centimeter cube, the top beam over both to a hatched obstacle at the far right.">
+      <Diagram viewBox="0 30 800 216" title="Elevation, drawn to scale at ten units per centimeter: the rover’s front face on the left with three time-of-flight sensors stacked on it, and three dashed sight lines running right — the bottom beam to a 3 centimeter cube, the middle beam over it to a 6 centimeter cube, the top beam over both to a hatched obstacle at the far right.">
         <defs>
           <Hatch stroke="s-rule" />
         </defs>
@@ -195,8 +195,8 @@ export function SensorStack() {
 
 export function Blocks() {
   return (
-    <Figure placement="bleed" caption="Sensing, control and communication, after Fig.&nbsp;3.1 of the final report, with the sensor interfaces as wired.">
-      <Diagram viewBox="0 0 800 320" title="Block diagram in three dashed groups. Sensing: four sensor boxes, TCRT5000 times two on digital GPIO, NTC 10 kilohm on ADC A5 via a unity-gain buffer, TCS3200 as a frequency output on GPIO, and VL53L0X times three on I squared C with XSHUT on AR4 and AR5, all feeding one arrow into the sensor interface. Robot control: sensor interface, then sensor processing plus navigation state machine, with a two-headed arrow to stepper motors. Communication and base station: a chain from UART with a 4-byte length plus JSON, to the ESP32-C3 connectivity board, to Wi-Fi and MQTT, to the MQTT broker, to the base station running the Python map.">
+    <Figure placement="right" caption="Sensing, control and communication, after Fig.&nbsp;3.1 of the final report, with the sensor interfaces as wired.">
+      <Diagram viewBox="0 22 800 280" title="Block diagram in three dashed groups. Sensing: four sensor boxes, TCRT5000 times two on digital GPIO, NTC 10 kilohm on ADC A5 via a unity-gain buffer, TCS3200 as a frequency output on GPIO, and VL53L0X times three on I squared C with XSHUT on AR4 and AR5, all feeding one arrow into the sensor interface. Robot control: sensor interface, then sensor processing plus navigation state machine, with a two-headed arrow to stepper motors. Communication and base station: a chain from UART with a 4-byte length plus JSON, to the ESP32-C3 connectivity board, to Wi-Fi and MQTT, to the MQTT broker, to the base station running the Python map.">
         <defs>
           <ArrowMarker id="arr-blk" reversible />
         </defs>

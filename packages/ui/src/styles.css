@@ -1,45 +1,41 @@
 @import './global/fonts.css';
 @import '@portfolio/tokens/tokens.css';   /* section 1, the tokens: generated from packages/tokens/src/tokens.ts */
-/* styles.css — "Reel" (design context: .impeccable.md). The whole site's CSS, in the order it cascades.
-   The home page introduces the person, then lists the work as bands, each on its project's ground; every other page is
-   a normal scrolling page set on one warm ground with one ink. Build names are set wide (Anybody 800, width 150); everything else is small and
-   quiet (Anybody 400 for prose, Azeret Mono for specs, labels and figures). The only saturated color is data: the
-   red inside the XSIM frame and the bit field. Never: scrims or text over busy pixels, motion that runs on its own,
-   information only on hover, a third family. None of the earlier monograph design's rules apply here. */
+/* styles.css — "Dual-Polarity Horizon" (design context: .impeccable.md). The whole site's CSS, in the order it cascades.
+   A page opens on obsidian, crosses a horizon of crowded lines, and goes on in gallery white; the footer sinks back under
+   it. Two families: Geist for names and prose, Geist Mono for readings. The one hue is data: a live cursor, a state that is
+   still open, the red the simulator drew. Never: text over a picture, motion that cannot be stopped, information only on
+   hover, a rounded corner, a third family. */
 
-/* Each file below holds one component's rules, or one cross-cutting concern (responsive, motion, print).
-   ORDER MATTERS: the list is the order of the original single stylesheet, and later rules win at equal specificity —
-   e.g. global/responsive.css must come after every component it overrides. Add new files where their rules belong
-   in that order, not alphabetically. (Cascade layers would let specificity lose to layer order, so none are used.) */
+/* Each file below holds one component's rules, its breakpoints included, or one concern of every page (motion, print).
+   ORDER MATTERS: later rules win at equal specificity. Add a file where its rules belong in that order, not alphabetically.
+   (Cascade layers would let specificity lose to layer order, so none are used.) */
 @import './global/base.css';
 @import './global/links-focus.css';
 @import './layout/grid.css';
+@import './layout/horizon.css';
 @import './chrome/site-header.css';
 @import './layout/page-header.css';
 @import './layout/section.css';
-@import './text/meta-row.css';
+@import './text/button.css';
+@import './text/ledger.css';
+@import './text/lists.css';
 @import './figure/figure.css';
+@import './figure/plate.css';
 @import './figure/envelope.css';
+@import './figure/listing.css';
+@import './islands/tmds-encoder.css';     /* first: it holds what every instrument shares */
+@import './islands/signal-ribbon.css';
+@import './islands/venus-arena.css';
+@import './islands/pcb-sculpture.css';
 @import './islands/board-viewer.css';
-@import './islands/tmds-encoder.css';
-@import './text/pull-and-note.css';
-@import './text/prose-list.css';
-@import './text/checklist.css';
-@import './text/status.css';
-@import './text/entry-list.css';
-@import './text/link-list.css';
+@import './home/hero.css';
+@import './home/chapter.css';
+@import './home/archive.css';
+@import './work/case.css';
 @import './work/project-row.css';
-@import './text/timeline.css';
-@import './text/key-value-rows.css';
 @import './work/curriculum.css';
-@import './layout/prose.css';
-@import './work/turn.css';
+@import './cv/cv.css';
+@import './chrome/turn.css';
 @import './chrome/footer.css';
-@import './home/intro.css';
-@import './text/fact-list.css';
-@import './work/project-band.css';
-@import './work/build-list.css';
-@import './home/responsive.css';
-@import './global/responsive.css';
 @import './global/motion.css';
 @import './global/print.css';

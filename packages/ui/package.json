@@ -7,6 +7,9 @@
     ".": "./src/index.ts",
     "./styles.css": "./src/styles.css",
     "./islands/tmds-encoder": "./src/islands/TmdsEncoder.tsx",
+    "./islands/signal-ribbon": "./src/islands/SignalRibbon.tsx",
+    "./islands/venus-arena": "./src/islands/VenusArena.tsx",
+    "./islands/pcb-sculpture": "./src/islands/PcbSculpture.tsx",
     "./islands/board-viewer": "./src/islands/BoardViewer.tsx",
     "./kit": "./src/kit/Kit.tsx",
     "./kit.css": "./src/kit/kit.css"

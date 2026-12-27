@@ -14,8 +14,8 @@ export function Curriculum({ years }: { years: CurriculumYear[] }) {
       <h3 className="cur__year">{`Year ${y.n} `}<span className="mono">{y.dates}</span> <span className="mono">{y.line}</span></h3>
       <ol className="cur__q">
         {y.quartiles.map((q, i) => (
-          <li className="cur__quart" key={i}>
-            <h4 className="cur__qname">{`Q${i + 1} · ${q.state}`}</h4>
+          <li key={i}>
+            <h4 className="kicker">{`Q${i + 1} · ${q.state}`}</h4>
             <ul className="cur__list">
               {q.courses.map((c, j) => (
                 <li className="cur__course" key={j}>

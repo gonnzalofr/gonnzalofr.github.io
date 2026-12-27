@@ -1,5 +1,5 @@
-// Student Team Daedalus: the home band, the Notes section, the intro's Team fact and the CV's experience entry.
-// (The owner does not name his own board on the team; never add one.)
+// Student Team Daedalus: the home chapter, the Notes section, the intro's Team fact and the CV's experience entry.
+// (The owner does not name a board of their own on the team; never add one.)
 import { z } from 'zod';
 import { groundNames, type Ground } from '@portfolio/tokens';
 import { range } from './dates.ts';
@@ -9,6 +9,7 @@ const Team = z.object({
   name: z.string(),
   /** Where the site's own page about the team is, from the site root. */
   path: z.string(),
+  /** The ground its numbers are set on (see `ground` in projects.ts): a ledger needs no mat. */
   ground: z.enum(groundNames as [Ground, ...Ground[]]),
   url: z.url(),
   urlLabel: z.string(),
@@ -17,16 +18,16 @@ const Team = z.object({
   department: z.string(),
   role: z.string(),
   dates: range,
-  /** The one line on the home band. */
+  /** The one line on the home page. */
   line: inline,
-  /** The aircraft's numbers, beside the band's text. */
+  /** The aircraft's numbers, under that line. */
   aircraft: z.array(z.object({ label: z.string(), value: inline })),
 });
 
 export const team = Team.parse({
   name: 'Student Team Daedalus',
   path: 'notes.html#daedalus',
-  ground: 'dusk',
+  ground: 'white',
   url: 'https://www.teamdaedalus.eu/',
   urlLabel: 'teamdaedalus.eu',
   school: 'TU/e',

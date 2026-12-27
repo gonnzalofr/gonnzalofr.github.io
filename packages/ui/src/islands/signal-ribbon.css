@@ -13,6 +13,7 @@
 .ribbon__bits { position: absolute; inset: .375rem 0 auto; padding-inline: max(16px, 3.2%); display: grid; grid-template-columns: repeat(10, 1fr); text-align: center; font-size: var(--t-mono-s); line-height: 1.5; pointer-events: none; }
 .ribbon__bits--sent { inset: auto 0 .25rem; }
 .ribbon__bits .is-on { color: var(--ink); }
+.ribbon__out { text-wrap: balance; }
 .ribbon__out::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-end: .75em; vertical-align: .15em; background: var(--signal, var(--ink)); }
 .ribbon__ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 0; }
 .ribbon__ctl .lab__range { flex: 0 1 auto; }

@@ -1,0 +1,7 @@
+/* links that are the next thing to do, and the CV's print button */
+.act { display: flex; flex-wrap: wrap; gap: .75rem; margin: var(--s4) 0 0; }
+.btn { display: inline-flex; align-items: center; gap: .625em; min-height: 3rem; padding: .625rem 1.5rem; border: 1px solid var(--edge); background: none; color: var(--ink); font: 500 var(--t-small)/1.25 var(--f-sans); text-decoration: none; cursor: pointer; transition: border-color calc(.2s * var(--k-motion)) var(--ease), background-color calc(.2s * var(--k-motion)) var(--ease); }
+.btn[hidden] { display: none; }
+.btn--solid { background: var(--ink); border-color: var(--ink); color: var(--g); }
+@media (hover: hover) { .btn:hover { border-color: var(--ink); } .btn--solid:hover { background: var(--prose); } }
+@media (max-width: 640px) { .btn { padding-inline: 1.125rem; } }

@@ -1,0 +1,8 @@
+/* ---------- 15. Previous and next ---------- */
+.turn { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.turn a { grid-column: 1 / 7; padding-block: var(--s3); border-top: 1px solid var(--line); text-decoration: none; transition: border-color calc(.2s * var(--k-motion)) var(--ease); }
+.turn a + a { grid-column: 7 / -1; text-align: right; }
+.turn .kicker { display: block; margin-bottom: .5rem; }
+.turn__name { font-size: var(--t-h3); }
+@media (hover: hover) { .turn a:hover { border-color: var(--ink); } }
+@media (max-width: 640px) { .turn a, .turn a + a { grid-column: 1 / -1; text-align: left; } }

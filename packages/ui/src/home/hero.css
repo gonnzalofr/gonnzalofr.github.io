@@ -1,0 +1,19 @@
+/* ---------- 17. Home ---------- */
+.hero { align-items: center; padding-block: clamp(2rem, 4vw, 3.5rem); }
+.hero__text { grid-column: 1 / 6; }
+.hero__art { grid-column: 6 / -1; padding-inline-start: clamp(0rem, 3vw, 3rem); }
+.hero .kicker { margin-bottom: var(--s3); }
+@media (max-width: 899.98px) {
+  .hero__text, .hero__art { grid-column: 1 / -1; padding: 0; }
+  .hero { padding-block: 1.75rem 1rem; }
+  .hero .kicker { margin-bottom: var(--s2); }
+  .hero .deck { margin-top: var(--s2); }
+  .hero .act { margin-top: 1.75rem; }
+  .hero__art { margin-top: 1.5rem; }
+}
+
+.statement { padding-block: var(--rhythm); }
+.statement .kicker { padding-top: .75rem; }
+@media (max-width: 1099.98px) { .statement .kicker { padding: 0; margin-bottom: var(--s2); } }
+.statement__text { font: 400 clamp(1.5rem, 2.55vw, 2.25rem)/1.32 var(--f-display); letter-spacing: -.026em; color: var(--ink); max-width: 25em; margin: 0; }
+.statement__text span { color: var(--dim); }

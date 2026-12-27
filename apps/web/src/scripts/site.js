@@ -1,20 +1,17 @@
-/* site.js — (1) --head-h: the sticky head's real height, so anchors and focused elements land below it.
-   (2) wide figures are a tab stop only when they actually scroll. */
+/* site.js — (1) wide drawings and code are a tab stop only when they actually scroll. (2) the CV's print button, which
+   needs a script, appears once there is one. */
 (function () {
-  var head = document.querySelector('.head');
-  if (!head || !('ResizeObserver' in window)) return;
-  var root = document.documentElement.style;
-  new ResizeObserver(function () {
-    if (getComputedStyle(head).position === 'sticky') root.setProperty('--head-h', head.offsetHeight + 'px');
-    else root.removeProperty('--head-h');
-  }).observe(head);
+  var boxes = document.querySelectorAll('.fig__scroll, .listing pre');
+  if (!boxes.length) return;
+  function update() {
+    Array.prototype.forEach.call(boxes, function (b) { b.tabIndex = b.scrollWidth > b.clientWidth ? 0 : -1; });
+  }
+  update(); window.addEventListener('resize', update);
 })();
 
 (function () {
-  var figs = document.querySelectorAll('.fig__scroll');
-  if (!figs.length) return;
-  function update() {
-    Array.prototype.forEach.call(figs, function (f) { f.tabIndex = f.scrollWidth > f.clientWidth ? 0 : -1; });
-  }
-  update(); window.addEventListener('resize', update);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () { window.print(); });
+  });
 })();

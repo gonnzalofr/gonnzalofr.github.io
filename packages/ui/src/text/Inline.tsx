@@ -12,6 +12,11 @@ const CHARS: Record<string, string> = { amp: '&', lt: '<', gt: '>', nbsp: ' ', 
 
 interface Open { tag: 'span' | 'a'; props: Record<string, string>; children: ReactNode[] }
 
+/** A word with a hyphen in it ("ESP32-S3R8", "matte-black"). Copy this short breaks between its words, not inside one. */
+const COMPOUND = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/u;
+/** A row of things set between middle dots breaks after a dot, so no line starts with one. */
+export const dots = (text: string) => text.replaceAll(' · ', '\u00a0· ');
+
 /** Parses inline copy into React nodes; `root` replaces the "~/" of root-relative links. */
 export function parseInline(html: string, root: string): ReactNode[] {
   const top: ReactNode[] = [];
@@ -30,7 +35,12 @@ export function parseInline(html: string, root: string): ReactNode[] {
       add(createElement(open.tag, { ...open.props, key: key() }, ...open.children));
     } else if (t === '<br>') add(createElement('br', { key: key() }));
     else if (t === '<') throw new Error(`inline copy: mark not allowed at ${JSON.stringify(html.slice(m.index, m.index + 40))}`);
-    else add(t.replace(ENTITY, (_, name: string) => CHARS[name]!));
+    else {
+      const text = dots(t.replace(ENTITY, (_, name: string) => CHARS[name]!));
+      const kept = stack.some((open) => open.props.className === 'nb' || open.props.className === 'mono');   // on one line already
+      if (kept) add(text);
+      else text.split(COMPOUND).forEach((run, i) => run && add(i % 2 ? createElement('span', { className: 'nb', key: key() }, run) : run));
+    }
   }
   if (stack.length) throw new Error(`inline copy: unclosed <${stack.at(-1)!.tag}> in ${JSON.stringify(html)}`);
   return top;

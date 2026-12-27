@@ -17,7 +17,6 @@ if (!entry.rendered) throw new Error(`log entry ${entry.id} has no rendered body
   description={entry.data.summary}
   current="log"
   entry
-  ground="paper"
 >
 <LogEntry site={siteFor(Astro.url, Astro.site)} entry={{ id: entry.id, ...entry.data }} html={entry.rendered.html} />
 </Document>

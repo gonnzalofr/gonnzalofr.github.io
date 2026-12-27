@@ -1,10 +1,9 @@
 ---
-// The document every page is rendered into: <head>, the skip link, the four-corner header, the page (the slot: a
-// React page component from src/screens/), and the Contact footer (and, under `pnpm dev`, the Tweaks bar). The only
-// .astro file besides the routes.
+// The document every page is rendered into: <head>, the skip link, the header, the page (the slot: a React page component
+// from src/screens/), and the Contact footer (and, under `pnpm dev`, the Tweaks bar). The only .astro file besides the routes.
 import '@portfolio/ui/styles.css';
 import { getCollection } from 'astro:content';
-import { grounds, type Ground } from '@portfolio/tokens';
+import { defaultGround, grounds, openingGround, type Ground } from '@portfolio/tokens';
 import type { Current } from '@portfolio/ui';
 import { Header, SiteFooter } from '../chrome';
 import { isPublished } from '../lib/placeholder';
@@ -15,24 +14,29 @@ interface Props {
   description: string;
   /** Which part of the site the page is: sets aria-current in the header, and og:type ('article' for a case study). */
   current: Current;
+  /** The project a case study is about, so the header can mark its link. */
+  slug?: string;
   /** A log entry (aria-current="true" on the Log link) rather than the log index ("page"). */
   entry?: boolean;
-  /** Share-card image (path relative to the site root). Every page uses the site card, assets/share-card.png (the name
-      beside the XSIM frame, rendered from tools/share-card.html), unless it passes its own. */
+  /** Share-card image (path relative to the site root). Every page uses the site card, assets/share-card.png (rendered from
+      tools/share-card.html), unless it passes its own. */
   ogImage?: { src: string; width: number; height: number; alt: string };
   /** Keep the page out of search results (the log index while it has no published entries). */
   noindex?: boolean;
-  /** The page's ground (E2, warm): one per project, paper for the index pages. See .impeccable.md. */
+  /** The page's ground: gallery white, or obsidian for the 404. */
   ground?: Ground;
+  /** The page opens on obsidian and crosses the horizon to its ground (its first element is an <Opening>). The canvas behind
+      the page, the browser's own bars and the header are then obsidian from the first paint. See .impeccable.md. */
+  opening?: boolean;
 }
-const card = { src: 'assets/share-card.png', width: 1200, height: 630, alt: 'Gonzalo Ferrero Martín, BSc Electrical Engineering at TU/e, Eindhoven: PCB design, Verilog on FPGAs, embedded C, and the testbenches that check the result. Beside it, the 640 by 480 frame his XSIM testbench produced: three red ramps inside the hatched blanking of the 800 by 525 frame.' };
-const { title, description, current, entry = false, ogImage = card, noindex = false, ground = 'paper' } = Astro.props;
+const card = { src: 'assets/share-card.png', width: 1200, height: 630, alt: 'Built from silicon to software. Gonzalo Ferrero Martín, Electrical Engineering at TU/e, Eindhoven: FPGAs, 4-layer PCBs, embedded C, robotics, AI and software. Beside it, the HiFi player board taken apart, over a horizon of lines that runs from black to white.' };
+const { title, description, current, slug, entry = false, ogImage = card, noindex = false, ground = defaultGround, opening = false } = Astro.props;
+const top = opening ? openingGround : ground;
 const site = siteFor(Astro.url, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const article = current === 'work-case' || entry;
 // the 404 page is served at any depth on the user site: root-relative, like /_astro/, so it works on any host
 const R = /^https?:/.test(site.root) ? '/' : site.root;
-const theme = grounds[ground].g;
 const hasLog = (await getCollection('log', isPublished)).length > 0;
 // the Tweaks bar, under `pnpm dev` only (see components/DevTweaks.astro)
 const DevTweaks = import.meta.env.DEV ? (await import('../components/DevTweaks.astro')).default : null;
@@ -45,7 +49,9 @@ const DevTweaks = import.meta.env.DEV ? (await import('../components/DevTweaks.a
 <title>{title}</title>
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
-<meta name="theme-color" content={theme}>
+<meta name="color-scheme" content={grounds[top].ink === 'light' ? 'dark' : 'light'}>
+<meta name="theme-color" content={grounds[top].g}>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href={canonical}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -59,16 +65,16 @@ const DevTweaks = import.meta.env.DEV ? (await import('../components/DevTweaks.a
 <meta property="og:image:alt" content={ogImage.alt}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href={`${R}assets/favicon.svg`}>
-<link rel="preload" href={`${R}fonts/anybody-var.woff2`} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={`${R}fonts/geist-var.woff2`} as="font" type="font/woff2" crossorigin>
 <script src="../scripts/site.js"></script>
 </head>
-<body data-ground={ground}>
+<body data-ground={ground} data-top-ground={opening ? openingGround : undefined}>
 <a class="skip" href="#main">Skip to content</a>
-<Header site={site} current={current} entry={entry} hasLog={hasLog} />
+<Header site={site} ground={top} current={current} slug={slug} entry={entry} hasLog={hasLog} />
 
 <slot />
 
-<SiteFooter site={site} />
+<SiteFooter site={site} full={current === 'home'} horizon={ground !== openingGround} />
 {DevTweaks && <DevTweaks />}
 </body>
 </html>

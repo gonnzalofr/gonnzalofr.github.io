@@ -1,20 +1,16 @@
-// .page: the 12-column grid every band of a page is set on. A variant adds the rules of one kind of band.
+// .page: the 12-column grid every band of a page is set on.
 import type { ReactNode } from 'react';
 import { cx } from '../site.tsx';
 
-const variants = { case: 'cs', section: 'sec', intro: 'intro', builds: 'builds', choose: 'choose__head' } as const;
-export type PageVariant = keyof typeof variants;
-
-export function Page({ as: Tag = 'section', variant, id, children }: {
-  as?: 'section' | 'div';
-  variant?: PageVariant;
+export function Page({ as: Tag = 'section', hook, id, label, labelledBy, children }: {
+  as?: 'section' | 'div' | 'header' | 'nav';
+  /** The class of the component this band belongs to (section.css, chapter.css, …). */
+  hook?: string;
   id?: string;
+  /** Its name for a screen reader, in words or as the id of its heading. */
+  label?: string;
+  labelledBy?: string;
   children: ReactNode;
 }) {
-  return <Tag className={cx('page', variant && variants[variant])} id={id}>{children}</Tag>;
-}
-
-/** A case study's or a log entry's body: a subgrid, so headings, prose, notes and figures keep their placements. */
-export function ProseBlock({ children }: { children: ReactNode }) {
-  return <div className="prose-block col-full">{children}</div>;
+  return <Tag className={cx('page', hook)} id={id} aria-label={label} aria-labelledby={labelledBy}>{children}</Tag>;
 }

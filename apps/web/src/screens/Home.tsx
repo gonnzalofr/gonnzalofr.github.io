@@ -1,53 +1,82 @@
-// Home: an introduction to him, then the work to choose from: one band per project on its own ground, the Daedalus
-// band and the smaller builds.
-import { Bands, BuildList, Choose, Inline, Intro, ProjectBand, TeamBand } from '@portfolio/ui';
-import { builds, person, projects, team, views } from '@portfolio/content';
-import { glimpses } from '../figures/glimpses';
+// Home. On obsidian: what this is, in two lines, beside the board taken apart. Across the horizon, on white: how the work
+// is done, then a chapter for each project, the last of them sharing a row with the student team, and everything smaller
+// as an index. The two instruments come from the route, through slots (only an Astro route can hydrate a component).
+import type { ReactNode } from 'react';
+import { Arrow, Archive, Button, Chapter, Half, Hero, Inline, Pair, Statement } from '@portfolio/ui';
+import { builds, projects, roboticsHackathon, team, views, type Project } from '@portfolio/content';
+import { evidence } from '../figures/plates';
 import { screen } from './screen';
 
-function Home() {
+const facts = (rows: { label: string; value: string }[]) => rows.map((f) => ({ label: f.label, value: <Inline html={f.value} /> }));
+
+/** What a project's chapter says; its plate is in figures/plates.tsx. */
+function chapter(p: Project) {
+  const shown = evidence[p.slug];
+  if (!shown) throw new Error(`no plate for ${p.slug}: add one in src/figures/plates.tsx`);
+  return {
+    text: {
+      id: p.anchor,
+      kicker: <Inline html={views.chapterKicker(p)} />,
+      name: p.shortName,
+      href: `work/${p.slug}.html`,
+      action: 'Read the case study',
+      line: <Inline html={p.band.line} />,
+      facts: facts(views.chapterFacts(p)),
+    },
+    ...shown,
+  };
+}
+
+function Home({ sculpture, ribbon }: { sculpture?: ReactNode; ribbon?: ReactNode }) {
+  const chapters = projects.slice(0, -1), last = chapter(projects.at(-1)!);
   return (
     <main id="main">
-      <Intro
+      <Hero
         kicker={<Inline html={views.homeKicker} />}
-        name={person.name}
-        deck="Second-year Electrical Engineering student at TU/e, Eindhoven. I do circuit and PCB design, Verilog on FPGAs and embedded C, and I write the testbenches that check the result."
-        links={<><a href="cv.html">Read the CV</a> · <a href="assets/Gonzalo-Ferrero-Martin-CV.pdf">PDF, one A4 page</a> · <a href="#contact">Contact</a></>}
-        facts={views.introFacts().map((f) => ({ label: f.label, value: <Inline html={f.value} /> }))}
-      >
-        <p>I like working the whole length of a device rather than one layer of it: the board, the HDL, the firmware on ESP32 and PYNQ boards, and the Python tooling that ties a bench together. Outside the coursework I build things — a DVI transmitter, the design of a battery-powered music player — and inside it I have been on a rover team and a first-year embedded project. At Student Team Daedalus, from January to 14 October 2026, I did PCB design, embedded programming and bench verification for a solar-powered autonomous aircraft for wildfire surveillance.</p>
-        <p>What I care about is verification, not just getting something to blink: a self-checking testbench that decodes every symbol the encoder emits, a simulated frame dumped to a file with seven timing counts checked against constants, a sensor read confirmed by a vote before the robot acts on it.</p>
-      </Intro>
+        title={['Built from silicon', 'to software.']}
+        deck="I study Electrical Engineering at TU/e and build across FPGAs, 4-layer PCBs, embedded C, robotics, AI and software."
+        actions={<><Button solid href="#work">Explore builds</Button><Button href="work/hdmi-dvi-transmitter.html">HDMI case study <Arrow /></Button></>}
+        art={sculpture}
+      />
 
-      <Choose id="work" kicker={views.homeWorkKicker} title="Work">
-        <Bands>
-          {projects.map((p) => {
-            const Glimpse = glimpses[p.slug];
-            if (!Glimpse) throw new Error(`no glimpse for ${p.slug}: add one in src/figures/glimpses.tsx`);
-            return (
-              <ProjectBand
-                key={p.slug}
-                ground={p.ground}
-                no={p.no}
-                name={p.shortName}
-                href={`work/${p.slug}.html`}
-                line={<Inline html={p.band.line} />}
-                meta={<Inline html={views.bandMeta(p)} />}
-                glimpse={<Glimpse />}
-              />
-            );
-          })}
-          <TeamBand
-            ground={team.ground}
+      <Statement kicker="How I work" quiet="What I care about is verification: every project below says what has been checked and what has not.">
+        I like working the whole length of a device rather than one layer of it: the board, the HDL, the firmware, and the software that ties a bench together.
+      </Statement>
+
+      <div id="work">
+        {chapters.map((p) => {
+          const { text, side, chapter: plate } = chapter(p);
+          return <Chapter key={p.slug} {...text} side={side} plate={plate} below={p.slug === 'hdmi-dvi-transmitter' && ribbon} />;
+        })}
+
+        <Pair>
+          <Half {...last.text} plate={last.chapter} />
+          <Half
+            id="team"
+            kicker={<Inline html={views.teamKicker} />}
             name={team.name}
             href={team.path}
+            action="Read the notes"
             line={<Inline html={team.line} />}
-            meta={<Inline html={views.teamBandMeta} />}
-            spec={team.aircraft.map((f) => ({ label: f.label, value: <Inline html={f.value} /> }))}
+            facts={facts(team.aircraft)}
           />
-        </Bands>
-        <BuildList items={builds.map((b) => ({ href: `work/index.html#${b.id}`, title: <Inline html={b.title} />, tag: views.buildTag(b) }))} />
-      </Choose>
+        </Pair>
+
+        <Archive
+          id="builds"
+          kicker={`${views.archiveNo} · Archive`}
+          title="Smaller builds"
+          range={<Inline html={views.archiveRange} />}
+          items={builds.map((b, i) => ({
+            href: `work/index.html#${b.id}`,
+            no: views.chapterNo(i + 1),
+            name: <Inline html={b.title} />,
+            tags: <Inline html={views.buildKicker(b)} />,
+            line: b.line,
+          }))}
+          note={{ label: <Inline html={roboticsHackathon.title} />, when: <Inline html={views.roboticsWhen} />, text: <Inline html={roboticsHackathon.line} /> }}
+        />
+      </div>
     </main>
   );
 }

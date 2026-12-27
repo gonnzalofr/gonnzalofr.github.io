@@ -1,13 +1,23 @@
 ---
+// Home. Its two instruments are islands, passed to the page through named slots, because only an Astro file can give a
+// component a client:* directive: the board's drawing once the page is idle, the ribbon as it comes into view.
+import { PcbSculpture } from '@portfolio/ui/islands/pcb-sculpture';
+import { SignalRibbon } from '@portfolio/ui/islands/signal-ribbon';
 import Document from '../layouts/Document.astro';
 import Home from '../screens/Home';
+import { sculpture } from '../figures/hifi-player';
 import { siteFor } from '../lib/site';
+
+const site = siteFor(Astro.url, Astro.site);
 ---
 <Document
   title="Gonzalo Ferrero Martín — Electrical Engineering student, TU/e"
-  description="Electrical Engineering student at TU/e, Eindhoven. PCB design, Verilog on FPGAs, embedded C, and the testbenches that check the result."
+  description="Built from silicon to software: FPGAs, 4-layer PCBs, embedded C, robotics, AI and software by an Electrical Engineering student at TU/e, Eindhoven, with the checks behind each project."
   current="home"
-  ground="paper"
+  opening
 >
-<Home site={siteFor(Astro.url, Astro.site)} />
+<Home site={site}>
+<PcbSculpture slot="sculpture" client:idle {...sculpture(site.root, 26)} />
+<SignalRibbon slot="ribbon" client:visible />
+</Home>
 </Document>

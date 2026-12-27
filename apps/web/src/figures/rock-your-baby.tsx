@@ -3,19 +3,19 @@ import { ArrowMarker, Diagram, Figure } from '@portfolio/ui';
 
 export function Subsystems() {
   return (
-    <Figure placement="bleed" caption="Four PYNQ-Z2 boards, one subsystem each, talking over UART; the actuator drives two PWM channels, one for frequency and one for amplitude.">
-      <Diagram viewBox="0 0 800 260" fit="start" title="Four subsystems, each on its own PYNQ-Z2: heartbeat and crying feed decision-making over UART, and decision-making commands the actuator over UART; the actuator drives two PWM channels, one for frequency and one for amplitude.">
+    <Figure placement="right" caption="Four PYNQ-Z2 boards, one subsystem each, talking over UART; the actuator drives two PWM channels, one for frequency and one for amplitude.">
+      <Diagram viewBox="0 18 800 234" title="Four subsystems, each on its own PYNQ-Z2: heartbeat and crying feed decision-making over UART, and decision-making commands the actuator over UART; the actuator drives two PWM channels, one for frequency and one for amplitude.">
         <defs>
           <ArrowMarker />
         </defs>
         {/* heartbeat: box (0,20) 230 × 40 */}
-        <rect className="crisp" x="0" y="20" width="230" height="40" />
+        <rect className="crisp" x="1" y="20" width="229" height="40" />
         <text className="t-ink" x="12" y="45">heartbeat</text>
         <text x="0" y="80">ADC → filter → BPM</text>
         <text x="0" y="98">waveform on 240×240 TFT</text>
         <text x="0" y="118">PYNQ-Z2</text>
         {/* crying: box (0,150) 230 × 40 */}
-        <rect className="crisp" x="0" y="150" width="230" height="40" />
+        <rect className="crisp" x="1" y="150" width="229" height="40" />
         <text className="t-ink" x="12" y="175">crying</text>
         <text x="0" y="210">ADC → RMS − noise floor</text>
         <text x="0" y="228">three pthreads</text>

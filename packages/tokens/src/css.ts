@@ -38,7 +38,7 @@ export function tokensCss(): string {
   return `/* tokens.css — generated from packages/tokens/src/tokens.ts by \`pnpm build\`; edit the TypeScript, not this file.
    Contrast of each ink on each ground (in brackets, the lowest on the ground and its two surfaces):
    ${contrastSummary()}
-   Text is any of the three. Link underlines and strokes that mean something use the dim ink; --line, --edge and --hair are
+   Text is any of the three, or --prose, mixed from the ink. Link underlines and strokes that mean something use the dim ink; --line, --edge and --hair are
    under 3:1 everywhere, so they frame things and never carry meaning on their own. */
 :root {
   ${decls(Object.entries(fonts).map(([k, v]) => [`f-${k}`, v]))}

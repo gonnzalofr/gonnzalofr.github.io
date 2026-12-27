@@ -1,0 +1,36 @@
+/* one project after another, with a gallery's room between them */
+.chapter, .pair, .archive { padding-block: var(--rhythm); border-top: 1px solid var(--line); }
+:is(.chapter, .half, .archive) h2 { font-size: var(--t-h2); margin-inline-start: -.03em; }
+:is(.chapter, .half) h2 a { text-decoration: none; }
+@media (hover: hover) { :is(.chapter, .half) h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; } }
+.chapter__line { margin: var(--s3) 0 0; max-width: 54ch; }
+.chapter .facts, .half__more { margin-top: var(--s4); }
+.chapter { align-items: center; }
+.chapter__text { grid-column: 1 / 6; max-width: 30rem; }
+.chapter__plate { grid-column: 6 / -1; }
+.chapter--left .chapter__plate { grid-area: 1 / 1 / auto / 8; }
+.chapter--left .chapter__text { grid-area: 1 / 8 / auto / -1; justify-self: end; width: 100%; }
+@media (max-width: 1199.98px) { .chapter__text { padding-inline-end: var(--s3); } .chapter--left .chapter__text { padding-inline: var(--s3) 0; } }
+.chapter__below { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+/* the wide one: the name and the paragraph over the plates, the facts in a row under them */
+.chapter--below { align-items: end; }
+.chapter--below .chapter__text { grid-column: 1 / 7; max-width: none; }
+.chapter--below .chapter__line { grid-column: 7 / -1; margin: 0; }
+.chapter--below .chapter__plate { grid-column: 1 / -1; margin-top: var(--s4); }
+.chapter--below .facts { grid-column: 1 / -1; margin-top: var(--s3); }
+@media (min-width: 760px) {
+  .chapter--below .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gut); border: 0; }
+  .chapter--below .facts > div { display: block; border: 0; }
+  .chapter--below .facts dt { margin-bottom: .25rem; }
+}
+.chapter--below .act { grid-column: 1 / -1; margin-top: var(--s3); }
+.half { grid-column: 1 / 7; padding-inline-end: var(--s4); display: grid; grid-template-rows: auto auto auto 1fr auto; }
+.half + .half { grid-column: 7 / -1; padding-inline: var(--s4) 0; border-inline-start: 1px solid var(--line); }
+.half h2 { font-size: var(--t-h3); }
+.half .plate + .facts { margin-top: var(--s3); }
+.half .act { margin-top: var(--s3); }
+@media (max-width: 899.98px) {
+  .chapter .chapter__text, .chapter .chapter__plate, .chapter--below .chapter__line, .half, .half + .half { grid-area: auto / 1 / auto / -1; max-width: none; justify-self: auto; padding-inline: 0; }
+  .chapter__plate, .chapter--below .chapter__line { margin-top: var(--s4); }
+  .half + .half { margin-top: var(--s5); padding-top: var(--s5); border: 0; border-top: 1px solid var(--line); }
+}

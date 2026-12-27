@@ -1,0 +1,24 @@
+/* the smaller builds: a numbered index, one hairline row each */
+.archive__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0 2rem; margin-bottom: var(--s4); }
+.archive__head .kicker:last-child { margin-bottom: .5rem; }
+.archive__list { list-style: none; border-top: 1px solid var(--ink); }
+.archive__row { position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, .95fr) minmax(0, .8fr) minmax(0, 1.65fr); gap: 0 var(--gut); align-items: baseline; padding-block: 1.125rem; border-bottom: 1px solid var(--line); transition: border-color calc(.2s * var(--k-motion)) var(--ease); }
+.archive__row :is(.kicker, p) { margin: 0; }
+.archive__name { font: 500 1.0625rem/1.4 var(--f-sans); letter-spacing: -.012em; color: var(--ink); }
+.archive__name a { text-decoration: none; }
+.archive__name a::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens it */
+.archive__name a:focus-visible { outline: 0; }
+.archive__row:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .archive__row:has(a:hover) { border-color: var(--ink); } .archive__row a:hover { text-decoration: underline; } }
+.archive__row > p:last-child { font-size: .9375rem; line-height: 1.5; }
+.archive__note { margin-top: var(--s4); border: 0; }
+@media (max-width: 1099.98px) {
+  .archive__row { grid-template-columns: 2.25rem minmax(0, 1fr) auto; row-gap: .375rem; }
+  .archive__row > p:last-child { grid-column: 2 / -1; }
+}
+@media (max-width: 640px) {
+  .archive__row { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .archive__row > .kicker + .archive__name ~ * { grid-column: 2; }
+  .archive__note { grid-template-columns: minmax(0, 1fr); }
+  .archive__note > *, .archive__note > p:last-child { grid-column: 1; }
+}

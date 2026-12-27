@@ -3,9 +3,11 @@ import { Inline } from '../src/text/Inline.tsx';
 import { html } from './render.tsx';
 
 describe('Inline', () => {
-  test('renders the site\'s marks as elements', () => {
+  test('renders the site\'s marks as elements, keeps dots attached, and wraps hyphenated compounds', () => {
     expect(html(<Inline html={'<span class="nc">TU/e</span> 5EWC0 · <span class="nb">2025 – 26</span>'} />))
-      .toBe('<span class="nc">TU/e</span> 5EWC0 · <span class="nb">2025 – 26</span>');
+      .toBe('<span class="nc">TU/e</span> 5EWC0\u00a0· <span class="nb">2025 – 26</span>');
+    expect(html(<Inline html="matte-black ESP32-S3R8" />))
+      .toBe('<span class="nb">matte-black</span> <span class="nb">ESP32-S3R8</span>');
     expect(html(<Inline html={'<span class="status">in progress</span> — <span class="mono">cnt_r</span>'} />))
       .toBe('<span class="status">in progress</span> — <span class="mono">cnt_r</span>');
     expect(html(<Inline html={'<a href="https://x.eu/" rel="noopener">x.eu <span aria-hidden="true">↗</span></a><br><a href="#contact">Contact</a>'} />))

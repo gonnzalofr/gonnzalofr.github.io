@@ -1,13 +1,14 @@
-// What every case study takes from its project's data: the header (kicker, name, deck, the four metadata cells) and
-// the prev/next links at the end, in case-study order.
+// What every case study takes from its project's data: the first act (kicker, name, deck, the four cells) and the
+// prev/next links at the end, in case-study order.
 import type { ReactNode } from 'react';
-import { CaseHeader, Inline, Turn, type TurnTarget } from '@portfolio/ui';
+import { CaseHero, Inline, Turn, type TurnTarget } from '@portfolio/ui';
 import { views, type Project } from '@portfolio/content';
 
-export function ProjectHeader({ project: p, children }: { project: Project; children: ReactNode }) {
+/** `art`: one piece of evidence beside the name. `lab`: the instrument across the page under both, at #`labId`. */
+export function ProjectOpening({ project: p, art, lab, labId }: { project: Project; art: ReactNode; lab?: ReactNode; labId?: string }) {
   return (
-    <CaseHeader
-      kicker={<Inline html={views.caseKicker(p)} />}
+    <CaseHero
+      kicker={<>{p.no} · <Inline html={views.caseKicker(p)} /></>}
       name={p.name}
       deck={<Inline html={p.case.deck} />}
       cells={[
@@ -16,13 +17,14 @@ export function ProjectHeader({ project: p, children }: { project: Project; chil
         { label: 'Board', value: <Inline html={p.case.board} /> },
         { label: 'Status', value: <Inline html={views.caseStatus(p)} /> },
       ]}
-    >
-      {children}
-    </CaseHeader>
+      art={art}
+      lab={lab}
+      labId={labId}
+    />
   );
 }
 
-const target = (p: Project): TurnTarget => ({ href: `${p.slug}.html`, no: p.no, name: p.shortName, ground: p.ground });
+const target = (p: Project): TurnTarget => ({ href: `${p.slug}.html`, no: p.no, name: p.shortName });
 
 export function ProjectTurn({ project }: { project: Project }) {
   const { prev, next } = views.turn(project.slug);

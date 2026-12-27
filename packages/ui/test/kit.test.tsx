@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import * as ui from '../src/index.ts';
 import pkg from '../package.json' with { type: 'json' };
-import { examples, islandGrounds } from '../src/kit/examples.tsx';
+import { examples, islandGrounds, kitGrounds } from '../src/kit/examples.tsx';
 import { html, site } from './render.tsx';
 
 // Exported components that need no example of their own: the provider every example already sits inside.
@@ -21,14 +21,14 @@ describe('the dev kit', () => {
     expect(unknown).toEqual([]);
   });
 
-  test('shows both islands', () => {
+  test('shows every island', () => {
     const islands = Object.values(pkg.exports).filter((p) => p.startsWith('./src/islands/')).map((p) => p.split('/').pop()!.replace('.tsx', ''));
     expect(islands.sort()).toEqual(Object.keys(islandGrounds).sort());
   });
 
   test('every example renders, on its own, on a page', () => {
     for (const e of examples) {
-      for (const ground of ['black', 'paper'] as const) {
+      for (const ground of kitGrounds) {
         expect(() => html(e.render({ ground, id: (n) => `${ground}-${n}`, root: site.root }), site), e.title).not.toThrow();
       }
     }

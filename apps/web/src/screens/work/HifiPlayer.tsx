@@ -1,69 +1,72 @@
 // The battery-powered HiFi player: a design study, stopped before any board was built.
 import type { ReactNode } from 'react';
-import { Checklist, H2, Nb, Page, Prose, ProseBlock, PullQuote, usePublished } from '@portfolio/ui';
+import { Checklist, Col, Full, Nb, Prose, PullQuote, Section } from '@portfolio/ui';
 import { project } from '@portfolio/content';
-import { AudioPath, BoardFigure, renders, Rev1, Rev2, Rev3, StackUp } from '../../figures/hifi-player';
+import { AudioPath, BoardFigure, Layouts, StackUp } from '../../figures/hifi-player';
+import { BoardPlates } from '../../figures/plates';
 import { screen } from '../screen';
-import { ProjectHeader, ProjectTurn } from './case';
+import { ProjectOpening, ProjectTurn } from './case';
 
 const p = project('hifi-player');
 export const slug = p.slug;
 
-/** `board`: the BoardViewer island, rendered by the route (only an Astro route can hydrate a component). */
-function HifiPlayer({ board }: { board?: ReactNode }) {
-  const shown = usePublished(...renders);
+/** `sculpture` and `board`: the PcbSculpture and BoardViewer islands, rendered by the route (only an Astro route can
+ *  hydrate a component). */
+function HifiPlayer({ sculpture, board }: { sculpture?: ReactNode; board?: ReactNode }) {
   return (
     <main id="main">
-      <ProjectHeader project={p}>
-        <AudioPath />
-      </ProjectHeader>
+      <ProjectOpening project={p} art={sculpture} />
 
-      <Page>
-        <ProseBlock>
-          <H2 id="brief">The brief</H2>
-          <Prose>A battery-powered HiFi music player, started in May 2026 and designed end to end: schematic capture, a four-layer PCB layout, the power path, and firmware on an ESP32-S3R8.</Prose>
+      <Section id="brief" no="01" title="The brief" reading="May – October 2026">
+        <Prose>A battery-powered HiFi music player, started in May 2026 and carried through the design of a real product: schematic capture, a four-layer PCB layout and the power path, around an ESP32-S3R8. It stopped at the design. No board was made, and the firmware is a skeleton.</Prose>
+
+        <Full>
           <Prose>I wanted one project that went through every step of a real product board rather than a dev kit with wires: choosing the parts, drawing the schematic, laying out a 4-layer board with a proper power path for a battery, and then writing the firmware that makes it play music. A music player is a good vehicle for this; it is obvious when it does not work.</Prose>
+        </Full>
 
-          <H2 id="sources">Two sources, one DAC</H2>
-          <Prose>Audio streams in from Bluetooth or from a microSD card. Either source is routed through a MUX into an I2S DAC (Fig.&nbsp;1). The ESP32-S3R8 handles both sources on the same chip.</Prose>
+        <Col span="full"><BoardPlates /></Col>
+      </Section>
+
+      <Section id="sources" no="02" title="Two sources, one DAC" reading="Bluetooth · microSD · I2S">
+        <Prose>As designed, audio streams in from Bluetooth or from a microSD card, and either source is routed through a MUX into an I2S DAC (Fig.&nbsp;1). The ESP32-S3R8 handles both sources on the same chip.</Prose>
+
+        <AudioPath />
+
+        <Full>
           <Prose>The board is four layers (Fig.&nbsp;2). The power path is designed for battery operation, so the whole thing was meant to leave the bench.</Prose>
 
           <StackUp />
+        </Full>
 
-          <H2 id="board">The board</H2>
-          <Prose>This is the current layout as a 3D model, straight from the EasyEDA Pro export: <Nb>70.9 × 50.4 mm</Nb>, and <Nb>8.5 mm</Nb> deep with the parts on. It is the design file, not a photograph; nothing on it was ever assembled.</Prose>
+        <PullQuote kicker="constraint">Four layers, a battery, and two audio sources sharing one DAC.</PullQuote>
+      </Section>
 
-          <BoardFigure>{board}</BoardFigure>
+      <Section id="board" no="03" title="The board" reading="70.9 × 50.4 × 8.5 mm">
+        <Prose>This is the current layout as a 3D model, straight from the EasyEDA Pro export: <Nb>70.9 × 50.4 mm</Nb>, and <Nb>8.5 mm</Nb> deep with the parts on. It is the design file, not a photograph; nothing on it was ever assembled.</Prose>
 
-          <H2 id="revisions">Three revisions</H2>
-          <Prose>The layout has been through three revisions{shown && ', and the renders (Figs. 4–6) show each one'}. Revision 1 is a small board with two buttons, a USB-C connector, a <Nb>3.5 mm</Nb> jack, a large rotary control and a 4-pin header.</Prose>
+        <BoardFigure>{board}</BoardFigure>
+      </Section>
 
-          {shown && <Rev1 />}
+      <Section id="revisions" no="04" title="Three revisions" reading="EasyEDA Pro · Rev 3 is current">
+        <Prose>The layout has been through three revisions; the model and the renders on this page are the third.</Prose>
 
-          <Prose>Revision 2 is a larger board that adds a Bluetooth module with its own crystal, four buttons, a microSD slot and the ESP32-S3R8 with its crystal.</Prose>
+        <Full>
+          <Layouts />
+        </Full>
+      </Section>
 
-          {shown && <Rev2 />}
+      <Section id="not-done" no="05" title="Where it stopped" reading="design only">
+        <Prose>I stopped the project in October 2026 at the design stage, to put the time into a project I find more engaging. It stands as a design exercise without physical verification: the schematic and the layout are done, and nothing was assembled, powered or tested, so nothing on this page is a measured result.</Prose>
+        <Checklist items={[
+          { state: 'done', text: 'Schematic capture' },
+          { state: 'done', text: '4-layer PCB layout, three revisions' },
+          { state: 'not finished', text: 'ESP32-S3R8 firmware, a skeleton only' },
+          { state: 'not built', text: 'Power path bring-up' },
+          { state: 'not built', text: 'Board bring-up' },
+        ]} />
+      </Section>
 
-          <Prose>Revision 3 has four mounting holes, with the module and the ESP32 on the left, the DAC section and the <Nb>3.5 mm</Nb> jack top right, two electrolytic capacitors and the power section in the middle, USB-C, microSD and a JST battery connector along the bottom edge, and a 7-pin screen header at the top.</Prose>
-
-          {shown && <Rev3 />}
-
-          <PullQuote kicker="constraint">Four layers, a battery, and two audio sources sharing one DAC.</PullQuote>
-
-          <H2 id="not-done">Where it stopped</H2>
-          <Prose>I stopped the project in October 2026 at the design stage, to put the time into a project I find more engaging. It stands as a design exercise without physical verification: the schematic and the layout are done, and nothing was assembled, powered or tested, so nothing on this page is a measured result.</Prose>
-          <Checklist items={[
-            { state: 'done', text: 'schematic capture' },
-            { state: 'done', text: '4-layer PCB layout (three revisions)' },
-            { state: 'not built', text: 'power path bring-up' },
-            { state: 'not finished', text: 'ESP32-S3R8 firmware' },
-            { state: 'not built', text: 'board bring-up' },
-          ]} />
-          <Prose>The layout exists in three revisions{shown && ' (Figs. 4–6)'}. No board was assembled or powered, so there are no photographs of a built board.</Prose>
-        </ProseBlock>
-
-        <ProjectTurn project={p} />
-      </Page>
+      <ProjectTurn project={p} />
     </main>
   );
 }

@@ -1,43 +1,46 @@
 /* ---------- 20. Print: ink on white, whatever the ground ---------- */
+/* No rule here is marked important: this file comes last, and where that is not enough its selectors are the more specific */
+@page { size: A4; margin: 11mm 12mm; }
 @media print {
   :root, [data-ground] { --g: #fff; --ink: #000; --dim: #444; }
-  body { background: #fff; color: #000; }
-  .head { position: static; }
-  .head::after, .skip, .head__nav { display: none; }
-  .fig__scroll { overflow: visible; }
-  .fig svg { min-width: 0; }
-  a { color: inherit; text-decoration: none; }
-  .fig, .row, .rec__entry, .meta, .pull { break-inside: avoid; }
-  h2, h3 { break-after: avoid; }
-  .turn, .tmds__ctl, .board__bar { display: none; }
-  .envelope, .status::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root { --side: 0px; --rhythm: 18pt; --s5: 18pt; --s4: 12pt; }
+  .head__nav, .skip, .horizon, .act, .depth, .depth-note, .turn, .foot { display: none; }
+  .head { min-height: 0; padding-bottom: 6pt; }
   .head__name::after { content: " · gonnzalofr.github.io"; }
+  .opening { display: block; }
+  .fig__scroll, .listing pre { overflow: visible; }
+  .fig svg { min-width: 0; }
+  a { text-decoration: none; }
+  .fig, .plate, .row, .cv__entry, .pull, .check li, .facts > div { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .envelope, .status::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sec__rail { position: static; }
   .col-prose a[href^="http"]::after { content: " (" attr(href) ")"; font: 400 8pt/1 var(--f-mono); color: #444; }
-  .board__stage.is-live .board__poster { visibility: visible; } .board__stage canvas { display: none; }
 }
-/* CV print (cv.html): no chrome or footer, A4 with 12mm margins, one page at 10pt */
-@page { size: A4; margin: 12mm; }
+/* The CV (cv.html) on one A4 page: the same two columns, set in points */
 @media print {
-  body:has(.cv) .head, body:has(.cv) .foot, .cv__pdf, .cv .sec__reading { display: none; }
-  .cv { font-size: 10pt; line-height: 1.22; }
-  .cv .page { display: block; max-width: none; padding-inline: 0; }
-  .cv .col-prose { max-width: none; }
-  .cv .cs { padding-top: 0; }
-  .cv .kicker { font-size: 7.5pt; margin: 0; }
-  .cv h1 { font-size: 20pt; margin: 2pt 0 3pt; }
-  .cv .deck { font-size: 10pt; margin: 0; }
-  .cv .meta { display: flex; flex-wrap: wrap; gap: 2pt 14pt; margin-top: 3pt; padding-block: 3pt; font-size: 7.5pt; line-height: 1.3; border-bottom: 1px solid #999; }
-  .cv .meta dt { font-size: 7pt; margin-bottom: 0; }
-  .cv .sec { margin-top: 3pt; }
-  .cv .sec__rule { display: none; }
-  .cv h2 { font-size: 11pt; margin: 3pt 0 0; }
-  .cv .rec { margin-bottom: 0; }
-  .cv .rec__entry { grid-template-columns: 100pt 1fr; padding-block: 1pt; border-top: 0; }
-  .cv .rec__date { font-size: 7.5pt; padding: 1pt 6pt 0 0; }
-  .cv .rec__role { font-size: 10pt; line-height: 1.2; }
-  .cv .rec__org { margin-top: 0; }
-  .cv .kit { margin-bottom: 0; }
-  .cv .kit__row { grid-template-columns: 100pt 1fr; padding-block: 1pt; border: 0; }
-  .cv .kit__label { font-size: 7pt; padding-top: 2pt; }
-  .cv .kit__parts { font-size: 7.5pt; line-height: 1.3; margin-top: 2pt; }
+  body:has(.cv) .head { display: none; }
+  .page.cv-head, .page.cv { padding: 0; }
+  .page.cv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: 14pt; padding-bottom: 7pt; }
+  .cv-head .cv-head__name, .cv-head .cv-head__reach { grid-column: auto; margin: 0; padding: 0; }
+  .cv-head .kicker { margin-bottom: 3pt; }
+  .cv-head h1 { font-size: 20pt; }
+  .cv-head .deck { font-size: 8.6pt; line-height: 1.35; margin-top: 3pt; max-width: none; }
+  .cv-head .meta { grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: 3.5pt 10pt; padding-top: 0; border-top: 0; font-size: 8pt; line-height: 1.35; }
+  .cv-head .meta dt { margin: 0; padding: 0; }
+  .page.cv { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); column-gap: 0; padding-top: 8pt; border-top: .75pt solid #000; }
+  .cv .cv__main, .cv .cv__side { grid-column: auto; margin: 0; }
+  .cv .cv__main { padding: 0 11pt 0 0; }
+  .cv .cv__side { padding: 0 0 0 11pt; border-inline-start: .5pt solid #bbb; }
+  .cv__block + .cv__block { margin-top: 8pt; }
+  .cv__title { padding-bottom: 2pt; border-bottom-width: .75pt; }
+  .cv__title h2 { font-size: 10.5pt; }
+  .cv .cv__entry { padding-block: 3.2pt; font-size: 8pt; line-height: 1.34; border-bottom: .5pt solid #ccc; }
+  .cv .cv__entry:last-child { border: 0; }
+  .cv .cv__entry h3 { font-size: 8.7pt; line-height: 1.3; }
+  .cv .cv__entry p { margin-top: 1pt; }
+  .cv .cv__main .cv__entry { display: grid; grid-template-columns: 58pt minmax(0, 1fr); }
+  .cv .cv__main .cv__date { grid-row: 1 / span 2; margin: 0; padding-inline-end: 6pt; }
+  .cv .cv__main .cv__entry > :not(.cv__date) { grid-column: 2; }
+  .cv .cv__date, .cv__title span, .cv-head .kicker, .cv-head .meta dt, .cv .cv__rows dt { font-size: 6.9pt; line-height: 1.5; }
 }

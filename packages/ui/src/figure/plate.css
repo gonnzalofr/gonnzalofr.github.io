@@ -1,0 +1,28 @@
+/* a plate: one print or drawing in a square frame, its caption in a bar under it */
+.plate { display: grid; grid-template: 1fr auto / minmax(0, 1fr); border: var(--frame); }
+.plate__body { display: grid; align-items: center; padding: clamp(1rem, 2.6vw, 2.25rem); }
+.plate__body > * { min-width: 0; }
+.plate__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: .75rem clamp(1rem, 1.6vw, 1.25rem); border-top: var(--frame); font-size: var(--t-mono-s); }
+.plate--3x2 .plate__body { place-self: stretch; aspect-ratio: 3 / 2; min-height: 0; grid-template-rows: minmax(0, 1fr); overflow: clip; }
+.print { width: 100%; height: 100%; object-fit: contain; scale: 1.26; }
+.print--low { translate: 0 -5.5%; }
+.sec .plates { margin-top: var(--s3); }
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gut); }
+@media (max-width: 760px) { .plates { grid-template-columns: minmax(0, 1fr); } }
+
+/* a plate's drawing. It is 800 units wide and scales with the plate; --k is how many of those units make one pixel, so
+   words set in it stay the size they are everywhere else */
+.draw { container-type: inline-size; }
+.draw svg { --drawn: 100cqi; --k: tan(atan2(800px, var(--drawn))); display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1; }
+.draw text { font: 400 calc(var(--t-mono-s) * var(--k)) / 1 var(--f-mono); fill: var(--dim); stroke: none; }
+.draw .t-ink { fill: var(--ink); }
+.draw .f-box { fill: var(--surface-1); }
+.draw .f-ink { fill: var(--ink); }
+.draw .s-dim { stroke: var(--dim); }
+.draw .s-beam { stroke: var(--dim); stroke-dasharray: 4 4; }
+.draw .s-hatch { stroke: var(--edge); }
+.draw .s-watch { stroke: var(--signal); stroke-dasharray: 6 4; }
+.draw .t-watch { fill: var(--signal); }
+.draw .t-hang { dominant-baseline: hanging; }
+.draw .t-mid { dominant-baseline: central; }
+@container (max-width: 480px) { .draw .t-sub { display: none; } }

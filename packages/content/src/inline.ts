@@ -3,8 +3,8 @@
 // styles, or an unescaped "&":
 //   <span class="nb">…</span>      keep together (quantities, date ranges)
 //   <span class="nc">…</span>      an acronym set as written
-//   <span class="mono">…</span>    an identifier in Azeret Mono (hex, signal names, code)
-//   <span class="status">…</span>  a status in words, with the small open square
+//   <span class="mono">…</span>    an identifier in Geist Mono (hex, signal names, code)
+//   <span class="status">…</span>  a status still open, with a small square and the signal color
 //   <span class="vh">…</span>      visually hidden, read by screen readers
 //   <span aria-hidden="true">…</span>   decorative glyphs (↗ ← →)
 //   <a href="…">…</a>, <a href="…" rel="noopener">…</a>, <br>
@@ -44,5 +44,5 @@ export const mono = (s: string) => `<span class="mono">${s}</span>`;
 export const link = (label: string, href: string, opts: { external?: boolean } = {}) =>
   `<a href="${href}"${opts.external ? ' rel="noopener"' : ''}>${label}</a>`;
 
-/** A date range or quantity is kept on one line only when it has a space to break at. */
-export const keep = (s: string) => (s.includes(' ') ? nb(s) : s);
+/** A date range or quantity is kept on one line only when it has a space to break at (one inside a tag is not). */
+export const keep = (s: string) => (s.replace(TAG, '').includes(' ') ? nb(s) : s);

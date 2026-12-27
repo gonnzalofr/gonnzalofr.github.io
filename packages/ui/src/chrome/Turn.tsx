@@ -1,13 +1,15 @@
-// Prev / next at the end of a case study: the neighboring projects, each on its own ground.
-import type { Ground } from '@portfolio/tokens';
+// Prev / next at the end of a case study: the neighboring projects.
+import { Page } from '../layout/Page.tsx';
+import { Arrow } from '../text/Button.tsx';
+import { Kicker } from '../text/Voice.tsx';
 
-export interface TurnTarget { href: string; no: string; name: string; ground: Ground }
+export interface TurnTarget { href: string; no: string; name: string }
 
 export function Turn({ prev, next }: { prev: TurnTarget; next: TurnTarget }) {
   return (
-    <nav className="turn col-full" aria-label="Previous and next project">
-      <a data-ground={prev.ground} href={prev.href} rel="prev"><span className="mono">{prev.no}</span> <span aria-hidden="true">←</span>{` ${prev.name}`}</a>
-      <a data-ground={next.ground} className="turn__next" href={next.href} rel="next"><span className="mono">{next.no}</span>{` ${next.name} `}<span aria-hidden="true">→</span></a>
-    </nav>
+    <Page as="nav" hook="turn" label="Previous and next project">
+      <a href={prev.href} rel="prev"><Kicker><Arrow to="prev" /> Previous · {prev.no}</Kicker><span className="turn__name">{prev.name}</span></a>
+      <a href={next.href} rel="next"><Kicker>Next · {next.no} <Arrow /></Kicker><span className="turn__name">{next.name}</span></a>
+    </Page>
   );
 }

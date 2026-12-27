@@ -3,42 +3,54 @@ import { SiteHeader } from '../src/chrome/SiteHeader.tsx';
 import { Turn } from '../src/chrome/Turn.tsx';
 import { Section } from '../src/layout/Section.tsx';
 import { Col } from '../src/layout/Col.tsx';
-import { Checklist, MetaRow } from '../src/text/Lists.tsx';
+import { Checklist, MetaCells } from '../src/text/Lists.tsx';
 import { Status } from '../src/text/Marks.tsx';
 import { Curriculum } from '../src/work/Curriculum.tsx';
 import { html } from './render.tsx';
 
+const cases = [{ label: 'HDMI', path: 'work/hdmi-dvi-transmitter.html' }, { label: 'Venus', path: 'work/venus-rover.html' }];
+
 describe('SiteHeader', () => {
-  test('marks the current page, and a case study as inside Work', () => {
-    expect(html(<SiteHeader current="cv" hasLog={false} />)).toContain('<a class="head__mid" href="../cv.html" aria-current="page">CV</a>');
-    const work = html(<SiteHeader current="work-case" hasLog={false} />);
-    expect(work).toContain('<a class="head__mid" href="index.html" aria-current="true">Work</a>');
-    expect(work).not.toContain('Log');
+  test('marks the current page, and a case study as inside Work when it has no link of its own', () => {
+    const cv = html(<SiteHeader ground="obsidian" current="cv" cases={cases} hasLog={false} />);
+    expect(cv).toContain('<header class="head" data-ground="obsidian">');
+    expect(cv).toContain('<a href="../cv.html" aria-current="page">CV</a>');
+    expect(cv).not.toContain('Log');
+
+    const work = html(<SiteHeader ground="obsidian" current="work-case" cases={cases} hasLog={false} />);
+    expect(work).toContain('<a href="../work/index.html" aria-current="true">Work</a>');
+
+    const named = html(<SiteHeader ground="obsidian" current="work-case" cases={[{ ...cases[0]!, current: true }, cases[1]!]} hasLog={false} />);
+    expect(named).toContain('<a href="../work/hdmi-dvi-transmitter.html" aria-current="page">HDMI</a>');
+    expect(named).toContain('<a href="../work/index.html">Work</a>');
   });
 
   test('links Log once an entry is published; an entry is inside Log', () => {
-    expect(html(<SiteHeader current="log" entry hasLog />)).toContain('<a class="head__mid" href="../log/index.html" aria-current="true">Log</a>');
+    expect(html(<SiteHeader ground="white" current="log" cases={cases} entry hasLog />))
+      .toContain('<a href="../log/index.html" aria-current="true">Log</a>');
   });
 });
 
 describe('Section', () => {
-  test('a titled section has the rule, the reading and the heading', () => {
-    expect(html(<Section id="skills" reading="3 rows" title="Skills"><p>x</p></Section>))
-      .toBe('<section class="page sec" id="skills"><hr class="sec__rule col-full"/><p class="sec__reading col-margin">3 rows</p><h2 class="col-head">Skills</h2><p>x</p></section>');
+  test('a titled section has the rail, the reading and the heading', () => {
+    expect(html(<Section id="skills" no="01" reading="3 rows · checked" title="Skills"><p>x</p></Section>))
+      .toBe('<section class="page sec" id="skills" aria-labelledby="skills-h"><div class="sec__rail col-rail"><p class="kicker">01</p><p class="sec__reading"><span class="nb">3 rows</span>\u00a0· <span class="nb">checked</span></p></div><h2 class="sec__title col-main" id="skills-h">Skills</h2><p>x</p></section>');
   });
   test('an untitled one is only the band', () => {
     expect(html(<Section><p>x</p></Section>)).toBe('<section class="page sec"><p>x</p></section>');
   });
 });
 
-test('Col places by span only, with a listed hook after it', () => {
-  expect(html(<Col span="prose" hook="cv__pdf">PDF</Col>)).toBe('<p class="col-prose cv__pdf">PDF</p>');
+test('Col places by span only, as div or p', () => {
+  expect(html(<Col span="prose">PDF</Col>)).toBe('<div class="col-prose">PDF</div>');
+  expect(html(<Col as="p" span="rail" id="note">Note</Col>)).toBe('<p class="col-rail" id="note">Note</p>');
 });
 
 test('Checklist ticks only what is done, and says every state in words', () => {
   const out = html(<Checklist items={[{ state: 'done', text: 'timing' }, { state: 'in progress', text: 'serializer' }]} />);
   expect(out.match(/<path /g)).toHaveLength(1);
-  expect(out).toContain('<span class="check__state">in progress</span>serializer');
+  expect(out).toContain('<span>serializer</span><span class="check__state is-open">');
+  expect(out).toContain('in progress</span>');
 });
 
 test('Status: words, with the open square only while in progress', () => {
@@ -46,14 +58,14 @@ test('Status: words, with the open square only while in progress', () => {
   expect(html(<Status value="complete" />)).toBe('complete');
 });
 
-test('MetaRow: one cell per item', () => {
-  expect(html(<MetaRow items={[{ label: 'Role', value: 'All' }]} />)).toBe('<dl class="meta col-full"><div class="meta__cell"><dt>Role</dt><dd>All</dd></div></dl>');
+test('MetaCells: one pair per item', () => {
+  expect(html(<MetaCells items={[{ label: 'Role', value: 'All' }]} />)).toBe('<dl class="meta"><div><dt>Role</dt><dd>All</dd></div></dl>');
 });
 
-test('Turn: the neighbors on their grounds', () => {
-  const out = html(<Turn prev={{ href: 'a.html', no: '01', name: 'A', ground: 'black' }} next={{ href: 'b.html', no: '03', name: 'B', ground: 'paper' }} />);
-  expect(out).toContain('<a data-ground="black" href="a.html" rel="prev"><span class="mono">01</span> <span aria-hidden="true">←</span> A</a>');
-  expect(out).toContain('<a data-ground="paper" class="turn__next" href="b.html" rel="next"><span class="mono">03</span> B <span aria-hidden="true">→</span></a>');
+test('Turn: links the previous and next projects', () => {
+  const out = html(<Turn prev={{ href: 'a.html', no: '01', name: 'A' }} next={{ href: 'b.html', no: '03', name: 'B' }} />);
+  expect(out).toContain('<a href="a.html" rel="prev"><p class="kicker"><span aria-hidden="true">←</span> Previous · 01</p><span class="turn__name">A</span></a>');
+  expect(out).toContain('<a href="b.html" rel="next"><p class="kicker">Next · 03 <span aria-hidden="true">→</span></p><span class="turn__name">B</span></a>');
 });
 
 test('Curriculum: credits read as "5 ECTS", continued courses have none', () => {

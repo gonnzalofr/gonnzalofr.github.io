@@ -1,8 +1,6 @@
-/* ---------- 6. Page header (case studies, index pages) ---------- */
-.cs { padding-top: var(--s6); }
-.kicker { font-size: var(--t-mono); line-height: 1.4; color: var(--dim); margin: 0 0 var(--s2); }
-h1 { font-size: var(--t-name); line-height: .9; }
-.cs h1 { margin-bottom: var(--s4); }
-.deck { font: 400 var(--t-lead)/1.35 var(--f-sans); letter-spacing: -.01em; max-width: 40ch; }
-.cs .deck { margin-bottom: var(--s4); }
-.cs .fig { margin-block: var(--s3) 0; }
+/* ---------- 6. The head of a page that opens on its own ground (Work, Notes, Log, the 404) ---------- */
+h1 { font-size: var(--t-name); margin-inline-start: -.035em; }   /* large capitals start on the same edge as the text under them */
+.kicker { margin: 0 0 var(--s2); }
+.deck { font: 400 var(--t-lead)/1.5 var(--f-sans); letter-spacing: -.008em; max-width: 39ch; margin: var(--s3) 0 0; }
+[data-ground="obsidian"] .deck { color: var(--dim); }
+.cover { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(3.5rem, 7vw, 6rem); }

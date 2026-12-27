@@ -12,4 +12,6 @@
 .pcb .lab__ctl { column-gap: 1rem; }
 .pcb .lab__range { flex-basis: 11rem; }
 .pcb .pcb__percent { min-width: 4ch; text-align: end; }
+@container (max-width: 699.98px) { .pcb .lab__ctl > span:first-of-type { flex-basis: 100%; } }
+@container (max-width: 499.98px) { .pcb .lab__ctl .lab__range { flex-basis: calc(100% - 4ch - 1rem); } }   /* the slider and its reading, then the buttons */
 @media print { .pcb__canvas { display: none; } .is-live .pcb__poster { opacity: 1; visibility: visible; } }

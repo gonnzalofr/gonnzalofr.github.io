@@ -5,8 +5,9 @@ import type { ComponentType, ReactNode } from 'react';
 import { projects } from '@portfolio/content';
 import type { Site } from '@portfolio/ui';
 
-/** `encoder` and `board` are the islands a route passes in through slots (see work/[slug].astro). */
-type CaseScreen = ComponentType<{ site: Site; encoder?: ReactNode; board?: ReactNode }>;
+/** The islands a route passes in through slots, to the pages that have a place for them (see work/[slug].astro). */
+export type Slots = 'encoder' | 'ribbon' | 'arena' | 'sculpture' | 'board';
+type CaseScreen = ComponentType<{ site: Site } & Partial<Record<Slots, ReactNode>>>;
 
 const modules = import.meta.glob<{ slug?: string; default: CaseScreen }>('../screens/work/*.tsx', { eager: true });
 

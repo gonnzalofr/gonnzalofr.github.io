@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AA, contrast, luminance } from '../src/contrast.ts';
-import { groundNames, grounds, inks } from '../src/tokens.ts';
+import { derived, groundNames, grounds, inks } from '../src/tokens.ts';
 
 test('the contrast formula matches the WCAG reference values', () => {
   assert.equal(contrast('#000000', '#FFFFFF').toFixed(2), '21.00');
@@ -38,5 +38,18 @@ test('the edge of a control is stronger than a hairline on every ground', () => 
   for (const name of groundNames) {
     const { g, line, edge } = grounds[name];
     assert.ok(contrast(edge, g) > contrast(line, g), `${name}: edge ${edge}, line ${line}`);
+  }
+});
+
+// --prose is mixed by the browser: worked out here the same way, and held to AAA, because it sets the long texts
+test('paragraphs read at 7:1 or more on every ground and surface', () => {
+  const share = Number(/var\(--ink\) (\d+)%/.exec(derived.prose)?.[1]) / 100;
+  assert.ok(share > 0, derived.prose);
+  const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  for (const name of groundNames) {
+    const { g, surface1, surface2, ink } = grounds[name];
+    const under = channels(g);
+    const prose = '#' + channels(inks[ink].ink).map((v, i) => Math.round(v * share + under[i]! * (1 - share)).toString(16).padStart(2, '0')).join('');
+    for (const on of [g, surface1, surface2]) assert.ok(contrast(prose, on) >= 7, `${name}: ${prose} on ${on} is ${contrast(prose, on).toFixed(2)}:1`);
   }
 });

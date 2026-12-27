@@ -1,6 +1,7 @@
 // All work: the four case studies as rows, then the smaller builds in two columns (the first half, rounded up, left).
 import { EntryList, Inline, PageHeader, ProjectRow, Section } from '@portfolio/ui';
 import { builds, projects, views } from '@portfolio/content';
+import { evidence } from '../figures/plates';
 import { screen } from './screen';
 
 function WorkIndex() {
@@ -20,7 +21,8 @@ function WorkIndex() {
             href={`${p.slug}.html`}
             deck={<Inline html={p.row.deck} />}
             notice={<Inline html={p.row.notice} />}
-            meta={[p.row.stack, <Inline html={views.rowWhen(p)} />, <Inline html={views.statusMark(p.status)} />]}
+            meta={[<Inline html={p.row.stack} />, <Inline html={views.rowWhen(p)} />, <Inline html={views.statusMark(p.status)} />]}
+            plate={evidence[p.slug]?.row}
           />
         ))}
       </Section>
